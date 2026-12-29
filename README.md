@@ -8,7 +8,8 @@
 
 A desktop simulation application modeling Hajj operational logistics across the **Armuzna** area (Arafah – Muzdalifah – Mina). Players act as command-post operators managing pilgrim movement across 4 core nodes (**Hotel Makkah**, **Arafah**, **Muzdalifah**, and **Mina**) and 3 maktabs (**A**, **B**, **C**) while balancing **Worship Accuracy** (45%), **Safety** (35%), and **Efficiency** (20%).
 
-<img width="1365" height="714" alt="image" src="https://github.com/user-attachments/assets/6436da9d-b52b-4622-ac23-399f6ca5e4c4" />
+<img width="1349" height="671" alt="masyairops" src="https://github.com/user-attachments/assets/676a42e4-0922-4e66-867a-f0bc29abde25" />
+
 
 ## Key Features
 
