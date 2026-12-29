@@ -47,7 +47,6 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
   - *Fleet Crisis Master*
   - *Optimal Commander*
 
----
 
 ## Tech Stack
 
@@ -55,7 +54,6 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
 - **IDE & UI Framework:** Lazarus (`LCLVersion 4.8.0.0`, LCL — tuned for Windows/Win32 palette and rendering behavior)
 - **2D Graphics Engine:** `BGRABitmap` (`BGRABitmap`, `BGRABitmapTypes`) separating a cached static background layer from the dynamic frame buffer (targeting `~30 FPS`)
 - **Data & Configuration:** `fpjson` & `jsonparser` (scenarios, event director, and `data/logbook.json`), `app.ini` configuration, and bilingual ID/EN localization (`uLocaleManager`)
-
 
 
 ## How to Build
@@ -70,6 +68,9 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
 1. Clone this repository or download the source archive.
 2. Open the project `MasyairOps.lpi` file in Lazarus IDE.
 3. Run **Run → Build** (`Shift+F9`) to compile, then **Run → Run** (`F9`) to launch the simulation.
+
+## Release
+
 
 ## License
 
