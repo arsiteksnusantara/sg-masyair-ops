@@ -3,51 +3,81 @@
 ![FPC Supported](https://img.shields.io/badge/FPC-Supported-yellow.svg)
 ![BGRABitmap](https://img.shields.io/badge/Dependency-BGRABitmap-brightgreen.svg)
 
-**Masyair Ops** is a desktop simulation built with **Lazarus / Free Pascal** and **BGRABitmap** that puts you in the role of a Hajj command-post operator managing the **Armuzna (Arafah–Muzdalifah–Mina)** corridor. You coordinate *taraddudi* shuttle bus fleets, *maktab* tent blocks, regular and high-risk (*Risti*) pilgrim groups, field support units, and emergency decisions to balance **Worship Accuracy**, **Safety**, and **Efficiency**.
+# Masyair Ops: Armuzna Operator Simulation
 
+A desktop simulation application modeling Hajj operational logistics across the **Armuzna** area (Arafah – Muzdalifah – Mina). Players act as command-post operators managing pilgrim movement across 4 core nodes (**Hotel Makkah**, **Arafah**, **Muzdalifah**, and **Mina**) and 3 maktabs (**A**, **B**, **C**) while balancing **Worship Accuracy** (45%), **Safety** (35%), and **Efficiency** (20%).
 
-<img width="793" height="421" alt="image" src="https://github.com/user-attachments/assets/1dccce22-9c0f-4bdc-8b09-c838f86a71c2" />
+---
 
 ## Key Features
 
-* **Interactive Armuzna Topological Map (BGRABitmap)**
-  * Displays 4 core nodes (**Hotel Makkah**, **Arafah**, **Muzdalifah**, and **Mina**), 4 *taraddudi* corridors (`H-A`, `A-Z`, `Z-M`, `M-H`), and the **Murur Lane** dedicated to *Risti* pilgrims.
-  * Includes illustrated Holy Land topography: 3D-shaded mountain relief, desert valley contours, the **Ka'bah**, **Al-Khaif Mosque**, **Al-Mash'ar Al-Haram Mosque**, **Jabal Rahmah**, and **Namirah Mosque**.
-  * Visualizes tent blocks for **Maktab A, B, and C**, token queues at Muzdalifah (regular pills vs. *Risti* diamonds), moving buses, bus breakdowns, and active ambulances.
-* **Dynamic Day–Night Cycle & Desert Weather**
-  * The map canvas transitions smoothly based on simulation time into **dark mode** during *Mabit* night (`19:45–04:30`), moving through dawn (`04:30–06:30`), daytime (`06:30–17:30`), and dusk (`17:30–19:45`).
-  * The night layer adds a deeper northern sky gradient, 18 twinkling stars, and a crescent moon, while node cards, buses, corridor labels, the legend, and surrounding LCL UI panels stay bright and legible with subtle warm glows around stations and vehicles.
-  * Includes a heat haze tint and 40 animated desert sand particles that intensify as field temperatures climb.
-* **Phase Timeline Bar & Incident Markers**
-  * Tracks segmented progress across every pilgrimage phase (`Tarwiyah`, `Arafah`, `Muzdalifah - Mina`, `Nahar`, `Tasyrik 1–3`, through `Completed`), a time/weather period badge (*Mabit Night*, *Dawn*, *Daytime*, *Extreme Heat*, *Dusk*), and up to 16 diamond markers for triggered incidents and emergency escalations.
-* **Scenario Selector (3 Challenge Presets)**
-  * **Standard Armuzna Operations** (*NORMAL*): balanced capacity parameters for standard workflow practice.
-  * **Extreme Heatwave** (*HARD*): tighter comfort limits across nodes (`90%` of base comfort capacity).
-  * **Fleet & Congestion Crisis** (*EXTREME*): stricter comfort capacities at Muzdalifah (`80%`), Mina (`82%`), and Mina *maktab* tents (`85%`).
-* **Fleet, Support Units & PKO Emergency Actions**
-  * Bus reallocation/addition, **Murur Lane (*Risti*)** toggling, deployment of **Flow Marshals**, **Medical Teams**, and **Ambulances**, **Hydration Unit** activation, and **PKO** emergency interventions (*Reserve Bus*, *Priority Lane*, *Emergency Water*, *Extra Medical*, *Tanazul Wave*, *Quick Tow*).
-* **Field Radio & Dispatch Log**
-  * Toggleable bottom panel using a ring buffer of up to **120 timestamped entries** (phase transitions, operator actions, triggered events, and density escalations/stabilizations).
-  * Supports an **Alerts Only** filter, click-to-jump selection that opens the contextual inspector for the referenced node/corridor/maktab, and exporting the chronological log to a `.txt` file.
-* **Live Quality Trend Chart**
-  * Embedded card filling the lower left sidebar, plotting up to **90 recent telemetry samples** across the three core indices (**Worship**, **Safety**, **Efficiency**) with 25%, 50%, and 75% reference lines.
-* **Floating Inspector & *Risti* Highlighting**
-  * Contextual info popup when clicking nodes, tent blocks, corridors, or *maktab* cards (can be toggled on/off), plus quick filtering and highlighting for *Risti* pilgrims.
-* **Event Director & Debrief**
-  * Dynamic field incidents that pause the simulation for trade-off decisions, an end-of-session debrief grading outcomes (*Optimal*, *Partial*, *Critical Failure*), and a rewind option back to the crisis snapshot.
-* **Operations Logbook & Best Records**
-  * Saves up to **100 completed sessions** locally to `data/logbook.json` next to the executable.
-  * Displays best-score cards per scenario, a full session history grid, and **5 operator achievement badges**: *Zero Missed Wukuf*, *Risti Guardian*, *Heat Survivor*, *Fleet Crisis Master*, and *Optimal Commander*.
-* **Bilingual UI (ID / EN) & Audio**
-  * Live switching between Indonesian and English with an integrated glossary of Hajj and logistics terms, alongside ambient desert audio and sound effects with mute support.
+### 1. Armuzna Logistics Simulation & Operational Controls
+- **Taraddudi Routes & Murur Lane:** 4 bus corridors (`H-A`, `A-Z`, `Z-M`, `M-H`) plus a dedicated **Murur Risti** bypass lane (for high-risk pilgrim groups) from Arafah toward Mina.
+- **Fleet & Support Unit Allocation:** Bus additions and cross-maktab reallocation (`+1 Bus`), deployment of **Flow Marshals**, **Medical Teams**, **Ambulances**, and **Hydration Units**, along with **Emergency PKO** actions (*Reserve Bus*, *Priority Lane*, *Emergency Water*, *Extra Medical*, *Tanazul Wave*, and *Quick Tow*).
+- **Time Controls & Dynamic Events:** Pause/resume, simulation speed controls (`1x`, `2x`, `4x`) driven by a fixed-timestep loop, field incident decision dialogs (*Event Director*), **Risti** filtering/highlighting, and crisis-point *snapshot & rewind* from the final debrief screen.
+- **Bilingual UI & Audio:** Live **Indonesian / English** switching (`ID` / `EN`), built-in glossary (`F1`), and muteable ambience/SFX (`M`).
 
-## Scoring System
+### 2. Scenario Selector (`S`)
+Three difficulty presets accessible from **Application → Select Scenario...**:
+- **Standard Armuzna Operations** (*Normal*) — Balanced weather, fleet, water reserves, and comfort capacities.
+- **Extreme Heatwave** (*Hard*) — Tighter comfort capacities across Arafah, Muzdalifah, and Mina under harsher desert heat.
+- **Fleet & Congestion Crisis** (*Extreme*) — Reduced comfort capacities at Muzdalifah, Mina, and individual maktab tent zones for heavier queue pressure.
 
-| Evaluation Index | Weight | Focus Area |
-| :--- | :---: | :--- |
-| **Worship Accuracy** | 45% | Validity of *Wukuf*, *Mabit*, and *Murur* / *Nafar* compliance |
-| **Safety** | 35% | Medical response, heat/crowd wait times, and *Risti* protection |
-| **Efficiency** | 20% | Bus rotation flow, Muzdalifah queuing, and resource usage |
+### 3. Topographic Visuals & Day–Night Cycle (Map *Dark Mode*)
+- **2D Holy Land Landscape:** Relief-shaded desert hills, valley contour lines, and stylized landmarks (Ka'bah, Al-Khaif Mosque, Al-Mash'ar Al-Haram Mosque, Namirah Mosque, and Jabal Rahmah).
+- **Time-Driven Atmospheric Transitions:** The map shifts smoothly with the simulation clock (Dawn → Daytime → Dusk → Night). During night hours (~19:45–04:30), the map canvas transitions into a dark mode complete with twinkling stars and a crescent moon, while operational objects (nodes, tents, buses, ambulances, Murur lane, legend, and timeline) stay bright with subtle warm glows. Standard LCL panels keep their light desert palette for consistent readability.
+- **Desert Weather Atmosphere:** Heat haze begins above `36.5°C`, accompanied by wind-blown sand particles that intensify in extreme heat (`>= 38°C`).
+- **Phase Timeline:** A segmented progress bar from *Tarwiyah* through *Completed / Final Evaluation*, displaying crisis markers and the active time-of-day badge.
 
+### 4. Field Radio & Dispatch Log (`L`)
+- Backed by a static ring buffer (`120` entries) to avoid repeated heap allocations during simulation ticks.
+- Automatically records phase transitions, operator actions, node/corridor congestion escalations and recoveries, incidents, and operator decisions.
+- Includes an **Alerts Only** filter, **click-to-locate** navigation (selects the related node/corridor/maktab and opens the Inspector), and chronological **`.TXT` Export**.
+
+### 5. Real-Time Quality Trend Chart
+- A compact sidebar panel below the Maktab cards plotting **Worship Accuracy**, **Safety**, and **Efficiency** over time (up to `90` ring-buffer samples), paired with the current combined score and 25%, 50%, and 75% guide lines.
+
+### 6. Operations Logbook & Best Records (`B`)
+- Automatically persists completed runs locally to `data/logbook.json` (up to `100` most recent sessions).
+- Displays **Best Records by Scenario**, a **Session History** grid, and **5 Operator Achievement Badges**:
+  - *Zero Missed Wukuf*
+  - *Risti Guardian*
+  - *Heat Survivor*
+  - *Fleet Crisis Master*
+  - *Optimal Commander*
+
+---
+
+## Tech Stack
+
+- **Language:** Object Pascal (`{$mode objfpc}{$H+}`) / Free Pascal Compiler (FPC)
+- **IDE & UI Framework:** Lazarus (`LCLVersion 4.8.0.0`, LCL — tuned for Windows/Win32 palette and rendering behavior)
+- **2D Graphics Engine:** `BGRABitmap` (`BGRABitmap`, `BGRABitmapTypes`) separating a cached static background layer from the dynamic frame buffer (targeting `~30 FPS`)
+- **Data & Configuration:** `fpjson` & `jsonparser` (scenarios, event director, and `data/logbook.json`), `app.ini` configuration, and bilingual ID/EN localization (`uLocaleManager`)
+
+---
+
+
+
+## How to Build
+
+### Prerequisites
+1. **Lazarus IDE** with Free Pascal Compiler (the form metadata uses LCL `4.8.0.0`).
+2. **`BGRABitmap`** installed in Lazarus:
+   - Open **Package → Online Package Manager** in Lazarus.
+   - Search for **BGRABitmap** (`bgrabitmappack.lpk`), click **Install**, and rebuild the IDE if prompted.
+
+### Building in Lazarus IDE
+1. Clone this repository or download the source archive.
+2. Open the project `.lpi` file in Lazarus IDE.
+3. Verify that all added units are registered under **Project → Project Inspector** (specifically `uFrameDispatchLog.pas`, `uFormScenarioSelect.pas`, `uFrameQualityChart.pas`, `uLogbookStore.pas`, and `uFormLogbook.pas`).
+4. Place the runtime configuration files (`app.ini`, scenario/event JSON files, and any localization or audio assets) in the same directory as the compiled executable, since paths are loaded relative to `ExtractFilePath(ParamStr(0))`.
+5. Run **Run → Build** (`Shift+F9`) to compile, then **Run → Run** (`F9`) to launch the simulation.
+
+### CLI Build (`lazbuild`)
+If `lazbuild` is available on your `PATH`, you can compile from a terminal by pointing it to the project's `.lpi` file (e.g., `lazbuild project_name.lpi`). The `data/logbook.json` file is created automatically next to the executable after the first completed run.
+
+### Platform Notes
+LCL color constants in `uThemePalette.pas` use the Win32 `$00BBGGRR` format, and the `TTopoRenderer` pipeline is tuned for Windows/Win32. Cross-platform builds through Lazarus/LCL are generally possible with additional verification of fonts, audio, and double buffering.
 
 
