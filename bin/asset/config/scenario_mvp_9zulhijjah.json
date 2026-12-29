@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "id": "mvp_9zulhijjah_crisis",
+    "version": "1.0.0-mvp",
+    "mode": "vertical_slice_crisis",
+    "title_key": "phase.muzdalifah_mina",
+    "target_real_duration_min": 15,
+    "batch_size_pilgrims": 45,
+    "total_groups": 200,
+    "total_pilgrims": 9000,
+    "events_file": "events_mvp.json"
+  },
+  "clock": {
+    "start_day": 9,
+    "start_hour": 19,
+    "start_minute": 0,
+    "end_day": 10,
+    "end_hour": 10,
+    "end_minute": 0,
+    "default_speed": 1,
+    "start_paused": true
+  },
+  "deadlines": {
+    "wukuf_zawal": { "day": 9, "hour": 12, "minute": 20 },
+    "arafah_depart_maghrib": { "day": 9, "hour": 18, "minute": 45 },
+    "mabit_muzdalifah_start": { "day": 10, "hour": 0, "minute": 0 },
+    "wukuf_fajr_cutoff": { "day": 10, "hour": 4, "minute": 15 },
+    "nafar_awal_maghrib_cutoff": { "day": 12, "hour": 18, "minute": 45 }
+  },
+  "phases": [
+    {
+      "id": "muzdalifah_mina",
+      "label_key": "phase.muzdalifah_mina",
+      "start_day": 9,
+      "start_minute_of_day": 1140,
+      "end_day": 10,
+      "end_minute_of_day": 450,
+      "game_hours_per_real_min": 1.05,
+      "snapshot_on_enter": true
+    },
+    {
+      "id": "nahar",
+      "label_key": "phase.nahar",
+      "start_day": 10,
+      "start_minute_of_day": 450,
+      "end_day": 10,
+      "end_minute_of_day": 600,
+      "game_hours_per_real_min": 1.25,
+      "snapshot_on_enter": true
+    }
+  ],
+  "temperature_curve": [
+    { "day": 9, "minute_of_day": 1140, "temp_c": 37 },
+    { "day": 9, "minute_of_day": 1200, "temp_c": 36 },
+    { "day": 9, "minute_of_day": 1300, "temp_c": 34 },
+    { "day": 9, "minute_of_day": 1410, "temp_c": 32 },
+    { "day": 10, "minute_of_day": 120, "temp_c": 30 },
+    { "day": 10, "minute_of_day": 300, "temp_c": 29 },
+    { "day": 10, "minute_of_day": 450, "temp_c": 35 },
+    { "day": 10, "minute_of_day": 540, "temp_c": 41 },
+    { "day": 10, "minute_of_day": 600, "temp_c": 43 }
+  ],
+  "maktabs": [
+    {
+      "id": "A",
+      "name_key": "sidebar.maktab_a",
+      "zone_key": "sidebar.maktab_a_zone",
+      "total_groups": 68,
+      "risti_groups": 15,
+      "regular_groups": 53,
+      "initial_buses": 8,
+      "mina_comfort_cap": 62,
+      "hotel_loading_bays": 2,
+      "ha_extra_travel_min": 0,
+      "initial_stamina_regular": 84,
+      "initial_stamina_risti": 74,
+      "initial_hydration": 82
+    },
+    {
+      "id": "B",
+      "name_key": "sidebar.maktab_b",
+      "zone_key": "sidebar.maktab_b_zone",
+      "total_groups": 64,
+      "risti_groups": 23,
+      "regular_groups": 41,
+      "initial_buses": 9,
+      "mina_comfort_cap": 54,
+      "hotel_loading_bays": 2,
+      "ha_extra_travel_min": 0,
+      "initial_stamina_regular": 78,
+      "initial_stamina_risti": 60,
+      "initial_hydration": 76
+    },
+    {
+      "id": "C",
+      "name_key": "sidebar.maktab_c",
+      "zone_key": "sidebar.maktab_c_zone",
+      "total_groups": 68,
+      "risti_groups": 10,
+      "regular_groups": 58,
+      "initial_buses": 7,
+      "mina_comfort_cap": 64,
+      "hotel_loading_bays": 2,
+      "ha_extra_travel_min": 8,
+      "initial_stamina_regular": 82,
+      "initial_stamina_risti": 70,
+      "initial_hydration": 80
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hotel_makkah",
+      "name_key": "node.hotel_makkah",
+      "comfort_cap": 200,
+      "max_cap": 200,
+      "parallel_slots": 6,
+      "open_area": false,
+      "heat_stamina_factor": 0.0,
+      "recovery_allowed": true
+    },
+    {
+      "id": "arafah",
+      "name_key": "node.arafah",
+      "comfort_cap": 200,
+      "max_cap": 200,
+      "parallel_slots": 6,
+      "open_area": false,
+      "heat_stamina_factor": 0.30,
+      "recovery_allowed": true
+    },
+    {
+      "id": "muzdalifah",
+      "name_key": "node.muzdalifah",
+      "comfort_cap": 90,
+      "crowd_drain_threshold": 105,
+      "crowd_board_penalty_factor": 1.40,
+      "max_cap": 130,
+      "parallel_slots": 4,
+      "open_area": true,
+      "heat_stamina_factor": 1.0,
+      "recovery_allowed": false
+    },
+    {
+      "id": "mina",
+      "name_key": "node.mina",
+      "comfort_cap": 180,
+      "max_cap": 200,
+      "parallel_slots": 6,
+      "open_area": false,
+      "heat_stamina_factor": 0.35,
+      "recovery_allowed": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "ha",
+      "from_node": "hotel_makkah",
+      "to_node": "arafah",
+      "label_key": "corridor.ha",
+      "travel_min_base": 20,
+      "travel_min_max": 25,
+      "parallel_cap": 10,
+      "supports_murur": false
+    },
+    {
+      "id": "az",
+      "from_node": "arafah",
+      "to_node": "muzdalifah",
+      "label_key": "corridor.az",
+      "travel_min_base": 15,
+      "travel_min_max": 20,
+      "parallel_cap": 8,
+      "supports_murur": false
+    },
+    {
+      "id": "zm",
+      "from_node": "muzdalifah",
+      "to_node": "mina",
+      "label_key": "corridor.zm",
+      "travel_min_base": 18,
+      "travel_min_max": 22,
+      "parallel_cap": 6,
+      "supports_murur": true
+    },
+    {
+      "id": "mh",
+      "from_node": "mina",
+      "to_node": "hotel_makkah",
+      "label_key": "corridor.mh",
+      "travel_min_base": 22,
+      "travel_min_max": 28,
+      "parallel_cap": 8,
+      "supports_murur": false
+    }
+  ],
+  "initial_distribution": {
+    "all_wukuf_valid": true,
+    "nodes": {
+      "hotel_makkah": {
+        "A": { "regular": 0, "risti": 0 },
+        "B": { "regular": 0, "risti": 0 },
+        "C": { "regular": 0, "risti": 0 }
+      },
+      "arafah": {
+        "A": { "regular": 26, "risti": 8 },
+        "B": { "regular": 19, "risti": 13 },
+        "C": { "regular": 29, "risti": 5 }
+      },
+      "muzdalifah": {
+        "A": { "regular": 24, "risti": 6 },
+        "B": { "regular": 19, "risti": 9 },
+        "C": { "regular": 26, "risti": 4 }
+      },
+      "mina": {
+        "A": { "regular": 3, "risti": 1 },
+        "B": { "regular": 3, "risti": 1 },
+        "C": { "regular": 3, "risti": 1 }
+      }
+    }
+  },
+  "fleet": {
+    "active_buses": 24,
+    "reserve_pool_max": 6,
+    "fatigued_ratio": 0.30,
+    "fatigued_bus_count": 7,
+    "fatigued_condition_min": 55,
+    "fatigued_condition_max": 68,
+    "fatigued_initial_loops": 11,
+    "healthy_condition_min": 88,
+    "healthy_condition_max": 100,
+    "healthy_initial_loops": 4,
+    "reposition_empty_min": 12,
+    "crew_fatigue_loop_threshold": 14,
+    "breakdown_condition_threshold": 45,
+    "breakdown_risk_multiplier": 2.0,
+    "regular_mechanic_min": 35,
+    "quick_tow_min": 10,
+    "crew_rest_ratio": 0.30,
+    "crew_rest_duration_min": 45,
+    "initial_home_node": "arafah"
+  },
+  "group_profiles": {
+    "regular": {
+      "boarding_min": 6,
+      "alighting_min": 5,
+      "marshal_boarding_min": 4,
+      "marshal_alighting_min": 3,
+      "open_heat_stamina_loss_per_hr": 6.0,
+      "open_heat_hydration_loss_per_hr": 7.0,
+      "tent_comfort_recovery_per_hr": 8.0,
+      "medical_risk_stamina_threshold": 25.0,
+      "murur_eligible": false,
+      "tanazul_priority": false
+    },
+    "risti": {
+      "boarding_min": 11,
+      "alighting_min": 10,
+      "marshal_boarding_min": 5,
+      "marshal_alighting_min": 5,
+      "open_heat_stamina_loss_per_hr": 11.0,
+      "open_heat_hydration_loss_per_hr": 10.0,
+      "tent_comfort_recovery_per_hr": 4.0,
+      "medical_risk_stamina_threshold": 40.0,
+      "murur_eligible": true,
+      "tanazul_priority": true
+    }
+  },
+  "support_units": {
+    "flow_marshal_total": 9,
+    "flow_marshal_max_per_node": 2,
+    "flow_marshal_speedup_factor": 0.40,
+    "medical_team_total": 6,
+    "medical_treat_duration_min": 20,
+    "medical_transit_min": 15,
+    "medical_transit_max": 25,
+    "ambulance_total": 4,
+    "ambulance_referral_min": 35,
+    "ambulance_referral_max": 45,
+    "severe_response_deadline_min": 40
+  },
+  "resources": {
+    "initial_hydration_units": 96,
+    "full_campaign_hydration_units": 120,
+    "scheduled_resupply_day": 10,
+    "scheduled_resupply_minute_of_day": 1380,
+    "scheduled_resupply_hydration": 40,
+    "hydration_activation_cost": 12,
+    "hydration_loss_multiplier": 0.50,
+    "hydration_duration_min": 360,
+    "initial_pko": 100,
+    "reserve_pko_efficiency_target": 10,
+    "pko_costs": {
+      "reserve_bus": 15,
+      "priority_lane": 12,
+      "emergency_water": 8,
+      "extra_medical": 18,
+      "tanazul_wave": 10,
+      "quick_tow": 6
+    },
+    "pko_effects": {
+      "priority_lane_duration_min": 180,
+      "priority_lane_regular_slot_penalty": 1,
+      "emergency_water_gain": 25,
+      "extra_medical_duration_min": 1440,
+      "extra_medical_max_uses": 2,
+      "tanazul_max_groups_per_wave": 8,
+      "tanazul_stamina_trigger": 35.0
+    }
+  },
+  "policies": {
+    "murur_default_enabled": false,
+    "murur_base_quota_groups": 48,
+    "murur_cycle_min": 35,
+    "normal_cycle_min": 50,
+    "murur_extra_escort_pko": 12,
+    "murur_non_risti_worship_penalty": 4.0,
+    "heat_open_threshold_c": 40.0
+  },
+  "scoring": {
+    "weights": {
+      "worship": 0.45,
+      "safety": 0.35,
+      "efficiency": 0.20
+    },
+    "outcomes": {
+      "optimal_score_min": 85,
+      "optimal_each_index_min": 75,
+      "partial_score_min": 60,
+      "critical_missing_wukuf_min": 1,
+      "critical_severe_delayed_gt": 5,
+      "critical_safety_below": 30
+    },
+    "penalties": {
+      "missing_wukuf_per_group": 18.0,
+      "late_nafar_awal_per_group": 1.5,
+      "severe_medical_delayed": 6.0,
+      "gridlock_grace_min": 30,
+      "gridlock_efficiency_per_10min": 1.5
+    }
+  }
+}

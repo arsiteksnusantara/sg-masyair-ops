@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "id": "events_mvp_9zulhijjah",
+    "version": "1.0.0-mvp",
+    "scenario_id": "mvp_9zulhijjah_crisis",
+    "supported_langs": ["id", "en"]
+  },
+  "director": {
+    "enabled": true,
+    "min_interval_game_min": 65,
+    "max_active_dialogs": 1,
+    "max_notify_cards": 3,
+    "max_events_per_session": 5,
+    "auto_pause_on_event": true,
+    "grace_period_start_game_min": 30,
+    "seed_deterministic": true
+  },
+  "events": [
+    {
+      "id": "evt_zm_lane_closure",
+      "enabled": true,
+      "category": "traffic",
+      "severity": "critical",
+      "priority": 100,
+      "max_occurrences": 1,
+      "cooldown_game_min": 240,
+      "phases": ["muzdalifah_mina"],
+      "target_type": "corridor",
+      "target_id": "zm",
+      "trigger": {
+        "window_start_day": 9,
+        "window_start_min": 1260,
+        "window_end_day": 10,
+        "window_end_min": 120,
+        "corridor_id": "zm",
+        "corridor_density_gte": 0.80,
+        "probability": 0.85
+      },
+      "title": {
+        "id": "Penutupan Lajur Sementara Lintas-Sektor",
+        "en": "Temporary Cross-Sector Lane Closure"
+      },
+      "description": {
+        "id": "Kepadatan tinggi di koridor Muzdalifah menuju Mina memicu penutupan sementara sebagian lajur lintas-sektor selama 90 menit waktu simulasi.",
+        "en": "Heavy congestion along the Muzdalifah-to-Mina corridor forces a temporary closure of cross-sector lanes for 90 simulation minutes."
+      },
+      "impact_summary": {
+        "id": "Kapasitas paralel Jalur Z-M turun dari 6 menjadi 3 bus selama 90 menit.",
+        "en": "Parallel capacity on Corridor Z-M drops from 6 to 3 buses for 90 minutes."
+      },
+      "direct_effects": {
+        "corridor_id": "zm",
+        "corridor_parallel_cap_override": 3,
+        "duration_game_min": 90
+      },
+      "choices": [
+        {
+          "id": "priority_escort",
+          "cost_pko": 12,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Alihkan ke Jalur Pengawalan Prioritas",
+            "en": "Divert to Priority Escort Lane"
+          },
+          "tradeoff": {
+            "id": "Arus pulih 3 jam (-12 PKO), namun 1 slot koridor reguler tertahan di tepi jalur.",
+            "en": "Restores flow for 3 hours (-12 OCP), but 1 regular corridor slot is held aside."
+          },
+          "effects": {
+            "activate_priority_lane_corridor": "zm",
+            "priority_lane_duration_min": 180,
+            "priority_lane_slot_penalty": 1,
+            "override_cap_cancel": true
+          }
+        },
+        {
+          "id": "hold_arafah",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Tahan Pelepasan dari Arafah Sementara",
+            "en": "Hold Departures from Arafah Temporarily"
+          },
+          "tradeoff": {
+            "id": "Jalur Z-M tetap terkendali tanpa biaya PKO, tetapi antrean Arafah menebal mendekati fajar.",
+            "en": "Keeps Z-M clear with no OCP cost, but Arafah queues build up toward dawn."
+          },
+          "effects": {
+            "hold_departure_node": "arafah",
+            "hold_duration_min": 45,
+            "corridor_cap_bonus": 1
+          }
+        },
+        {
+          "id": "murur_only",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Prioritaskan Hanya Armada Murur Risti",
+            "en": "Prioritize Murur High-Risk Fleet Only"
+          },
+          "tradeoff": {
+            "id": "Melindungi rombongan paling rentan, tetapi antrean reguler di Arafah meluap.",
+            "en": "Protects vulnerable groups, but regular queues spill over at Arafah."
+          },
+          "effects": {
+            "enable_murur_risti": true,
+            "restrict_regular_boarding_node": "arafah",
+            "restrict_duration_min": 60,
+            "risti_stamina_shield": 0.50
+          }
+        }
+      ]
+    },
+    {
+      "id": "evt_heatwave_nahar",
+      "enabled": true,
+      "category": "weather",
+      "severity": "critical",
+      "priority": 90,
+      "max_occurrences": 1,
+      "cooldown_game_min": 240,
+      "phases": ["nahar"],
+      "target_type": "node",
+      "target_id": "mina",
+      "trigger": {
+        "window_start_day": 10,
+        "window_start_min": 510,
+        "window_end_day": 10,
+        "window_end_min": 600,
+        "temp_c_gte": 40,
+        "probability": 0.80
+      },
+      "title": {
+        "id": "Gelombang Panas Ekstrem (>= 46°C)",
+        "en": "Extreme Heatwave Spike (>= 46°C)"
+      },
+      "description": {
+        "id": "Suhu pagi menjelang siang melonjak tajam di kawasan Mina dan area tunggu terbuka, mempercepat dehidrasi jemaah.",
+        "en": "Late-morning temperatures surge sharply across Mina and open waiting areas, accelerating pilgrim dehydration."
+      },
+      "impact_summary": {
+        "id": "Laju penurunan hidrasi naik 2x lipat; risiko insiden medis ringan pada Risti meningkat.",
+        "en": "Hydration loss doubles; mild medical incident risk rises for High-Risk groups."
+      },
+      "direct_effects": {
+        "temp_spike_delta_c": 5,
+        "hydration_loss_multiplier": 2.0,
+        "risti_medical_risk_multiplier": 2.0,
+        "duration_game_min": 180
+      },
+      "choices": [
+        {
+          "id": "massive_hydration",
+          "cost_pko": 0,
+          "cost_water": 30,
+          "requires_marshal": false,
+          "label": {
+            "id": "Gunakan Pasokan Air & Pendingin Masif",
+            "en": "Deploy Massive Water & Cooling Supply"
+          },
+          "tradeoff": {
+            "id": "Meredam penuh penalti panas di 3 maktab (-30 Air), namun stok sisa menjadi tipis.",
+            "en": "Fully offsets heat penalty across all 3 maktabs (-30 Water), leaving thin reserves."
+          },
+          "effects": {
+            "hydrate_all_maktabs": true,
+            "cancel_weather_penalty": true,
+            "hydration_duration_min": 240
+          }
+        },
+        {
+          "id": "delay_outdoor_movement",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Tunda Pergerakan Terbuka & Jumrah ke Sore",
+            "en": "Defer Open Movement & Stoning to Afternoon"
+          },
+          "tradeoff": {
+            "id": "Menghemat air dan menjaga stamina, tetapi memadatkan jadwal sore/malam.",
+            "en": "Saves water and preserves stamina, but compresses evening schedules."
+          },
+          "effects": {
+            "defer_open_activity_min": 180,
+            "open_heat_penalty_factor": 0.40,
+            "efficiency_delta": -3.0
+          }
+        },
+        {
+          "id": "focus_maktab_b",
+          "cost_pko": 0,
+          "cost_water": 12,
+          "requires_marshal": false,
+          "label": {
+            "id": "Fokuskan Pendingin Hanya di Maktab B",
+            "en": "Focus Cooling on Maktab B Only"
+          },
+          "tradeoff": {
+            "id": "Melindungi jemaah Risti terbanyak (-12 Air), tetapi Maktab A & C turun stamina -15%.",
+            "en": "Protects the largest HR group (-12 Water), but Maktab A & C lose 15% stamina."
+          },
+          "effects": {
+            "hydrate_maktab": "B",
+            "hydration_duration_min": 240,
+            "stamina_delta_maktab_a": -15.0,
+            "stamina_delta_maktab_c": -15.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evt_cold_night_muzdalifah",
+      "enabled": true,
+      "category": "weather",
+      "severity": "caution",
+      "priority": 60,
+      "max_occurrences": 1,
+      "cooldown_game_min": 300,
+      "phases": ["muzdalifah_mina"],
+      "target_type": "node",
+      "target_id": "muzdalifah",
+      "trigger": {
+        "window_start_day": 10,
+        "window_start_min": 60,
+        "window_end_day": 10,
+        "window_end_min": 240,
+        "node_id": "muzdalifah",
+        "node_groups_gte": 40,
+        "probability": 0.25
+      },
+      "title": {
+        "id": "Penurunan Suhu Malam & Angin Dingin Lokal",
+        "en": "Sudden Night Temperature Drop & Cold Wind"
+      },
+      "description": {
+        "id": "Angin dingin pasca-hujan lokal melintas di hamparan terbuka Muzdalifah pada dini hari dan memengaruhi daya tahan jemaah Risti.",
+        "en": "A cool breeze following localized rain sweeps across open Muzdalifah early morning, straining High-Risk pilgrims."
+      },
+      "impact_summary": {
+        "id": "Rombongan Risti yang menunggu terbuka > 60 menit kehilangan stamina lebih cepat.",
+        "en": "High-Risk groups waiting outdoors over 60 minutes lose stamina faster."
+      },
+      "direct_effects": {
+        "node_id": "muzdalifah",
+        "temp_spike_delta_c": -6,
+        "risti_wait_threshold_min": 60,
+        "risti_stamina_loss_extra_per_hr": 5.0,
+        "duration_game_min": 150
+      },
+      "choices": [
+        {
+          "id": "prioritize_risti_murur",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Percepat Murur & Prioritaskan Bus bagi Risti",
+            "en": "Accelerate Murur & Prioritize Buses for HR"
+          },
+          "tradeoff": {
+            "id": "Melindungi kelompok paling rentan, tetapi waktu tunggu rombongan reguler bertambah.",
+            "en": "Protects the most vulnerable groups at the cost of longer regular wait times."
+          },
+          "effects": {
+            "enable_murur_risti": true,
+            "boarding_priority": "risti",
+            "regular_wait_penalty_min": 18,
+            "cancel_weather_penalty_for_risti": true
+          }
+        },
+        {
+          "id": "deploy_two_med_muzdalifah",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Kirim 2 Tim Medis ke Hamparan Muzdalifah",
+            "en": "Deploy 2 Medical Teams to Muzdalifah"
+          },
+          "tradeoff": {
+            "id": "Menahan dampak kesehatan di lokasi, tetapi kesiagaan medis di Arafah & Mina menipis.",
+            "en": "Stabilizes health on site, thinning medical coverage at Arafah and Mina."
+          },
+          "effects": {
+            "deploy_medical_teams_count": 2,
+            "deploy_target_node": "muzdalifah",
+            "cancel_weather_penalty": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "evt_bus_breakdown",
+      "enabled": true,
+      "category": "fleet",
+      "severity": "critical",
+      "priority": 85,
+      "max_occurrences": 2,
+      "cooldown_game_min": 180,
+      "phases": ["muzdalifah_mina", "nahar"],
+      "target_type": "corridor",
+      "target_id": "dynamic_bus_corridor",
+      "trigger": {
+        "window_start_day": 9,
+        "window_start_min": 1185,
+        "window_end_day": 10,
+        "window_end_min": 570,
+        "any_bus_condition_lt": 45,
+        "probability": 0.70
+      },
+      "title": {
+        "id": "Bus Mogok di Koridor Sempit",
+        "en": "Bus Breakdown in Narrow Corridor"
+      },
+      "description": {
+        "id": "Satu armada mengalami gangguan mekanis dan berhenti penuh di koridor dengan pendingin kabin melemah.",
+        "en": "One shuttle suffers a mechanical failure and halts in the corridor with weakened cabin cooling."
+      },
+      "impact_summary": {
+        "id": "1 slot paralel koridor tertutup selama 35 menit; stamina penumpang turun lebih cepat.",
+        "en": "1 parallel corridor slot is blocked for 35 minutes; onboard stamina drops faster."
+      },
+      "direct_effects": {
+        "breakdown_bus_count": 1,
+        "corridor_slot_penalty": 1,
+        "block_duration_min": 35,
+        "onboard_stamina_loss_extra_per_hr": 8.0
+      },
+      "choices": [
+        {
+          "id": "quick_tow",
+          "cost_pko": 6,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Derek Prioritas Instan (10 Menit)",
+            "en": "Instant Priority Tow (10 Min)"
+          },
+          "tradeoff": {
+            "id": "Jalur bersih cepat dan bus pengganti masuk (-6 PKO), tidak memulihkan lelah kru.",
+            "en": "Clears the lane quickly (-6 OCP), without resetting crew fatigue."
+          },
+          "effects": {
+            "block_duration_override_min": 10,
+            "restore_bus_condition_to": 70
+          }
+        },
+        {
+          "id": "transfer_passengers",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Pindahkan Penumpang ke Bus Kosong Terdekat",
+            "en": "Transfer Passengers to Nearest Empty Bus"
+          },
+          "tradeoff": {
+            "id": "Menyelamatkan stamina tanpa biaya PKO, tetapi memotong 1 putaran maktab lain ~25 menit.",
+            "en": "Protects stamina with no OCP cost, but interrupts another maktab loop for ~25 min."
+          },
+          "effects": {
+            "rescue_onboard_immediately": true,
+            "loan_empty_bus_delay_min": 25,
+            "block_duration_override_min": 25
+          }
+        },
+        {
+          "id": "wait_mechanic",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Tunggu Mekanik Reguler (35 Menit)",
+            "en": "Wait for Regular Mechanic (35 Min)"
+          },
+          "tradeoff": {
+            "id": "Hemat PKO, tetapi koridor menyempit lebih lama dan risiko medis penumpang naik.",
+            "en": "Saves OCP, but narrows the corridor longer and raises onboard medical risk."
+          },
+          "effects": {
+            "block_duration_override_min": 35,
+            "onboard_stamina_delta": -10.0,
+            "spawn_medical_risk_chance": 0.40
+          }
+        }
+      ]
+    },
+    {
+      "id": "evt_mina_ac_failure",
+      "enabled": true,
+      "category": "fleet",
+      "severity": "critical",
+      "priority": 88,
+      "max_occurrences": 1,
+      "cooldown_game_min": 240,
+      "phases": ["nahar"],
+      "target_type": "node",
+      "target_id": "mina",
+      "trigger": {
+        "window_start_day": 10,
+        "window_start_min": 480,
+        "window_end_day": 10,
+        "window_end_min": 600,
+        "maktab_id": "B",
+        "maktab_occupancy_ratio_gte": 0.90,
+        "probability": 0.75
+      },
+      "title": {
+        "id": "Gangguan Pendingin (AC) pada 2 Tenda Maktab B",
+        "en": "AC Failure in 2 Maktab B Tents at Mina"
+      },
+      "description": {
+        "id": "Beban puncak hunian memicu gangguan pendingin udara pada 2 blok tenda Maktab B yang dihuni rombongan Risti.",
+        "en": "Peak occupancy causes air-conditioning failure in 2 Maktab B tent blocks housing High-Risk groups."
+      },
+      "impact_summary": {
+        "id": "Pemulihan terhenti menjadi penurunan stamina -8%/jam pada hingga 12 rombongan Risti.",
+        "en": "Recovery halts and shifts to -8%/hr stamina loss for up to 12 High-Risk groups."
+      },
+      "direct_effects": {
+        "node_id": "mina",
+        "maktab_id": "B",
+        "affected_groups_count": 12,
+        "stamina_loss_per_hr": 8.0,
+        "duration_game_min": 240
+      },
+      "choices": [
+        {
+          "id": "tanazul_early",
+          "cost_pko": 10,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Aktifkan Tanazul Awal (8 Rombongan Risti)",
+            "en": "Authorize Early Tanazul (8 HR Groups)"
+          },
+          "tradeoff": {
+            "id": "Meredam beban tenda permanen (-10 PKO), tetapi mengikat 2 bus pulang-pergi ke Hotel.",
+            "en": "Permanently relieves tent crowding (-10 OCP), tying up 2 round-trip buses to Hotel."
+          },
+          "effects": {
+            "trigger_tanazul_groups": 8,
+            "target_maktab": "B",
+            "bind_buses_count": 2,
+            "cancel_ac_penalty": true
+          }
+        },
+        {
+          "id": "shift_to_maktab_a",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Alihkan 6 Rombongan ke Tenda Cadangan Maktab A",
+            "en": "Relocate 6 Groups to Maktab A Reserve Tents"
+          },
+          "tradeoff": {
+            "id": "Tanpa biaya PKO, tetapi mendorong Maktab A melewati batas nyaman.",
+            "en": "No OCP cost, but pushes Maktab A past its comfortable capacity."
+          },
+          "effects": {
+            "relocate_groups_count": 6,
+            "from_maktab": "B",
+            "to_maktab": "A",
+            "mina_comfort_penalty_a": 4,
+            "cancel_ac_penalty": true
+          }
+        },
+        {
+          "id": "portable_cooling_water",
+          "cost_pko": 0,
+          "cost_water": 15,
+          "requires_marshal": false,
+          "label": {
+            "id": "Kirim Pendingin Portabel & Air (-15 Air)",
+            "en": "Send Portable Cooling & Water (-15 Water)"
+          },
+          "tradeoff": {
+            "id": "Menahan dampak 4 jam tanpa memindah jemaah, namun menguras stok air sektor.",
+            "en": "Holds heat stress for 4 hours without moving pilgrims, draining sector water stock."
+          },
+          "effects": {
+            "cancel_ac_penalty": true,
+            "duration_game_min": 240
+          }
+        }
+      ]
+    },
+    {
+      "id": "evt_crew_fatigue_alert",
+      "enabled": true,
+      "category": "fleet",
+      "severity": "caution",
+      "priority": 75,
+      "max_occurrences": 1,
+      "cooldown_game_min": 240,
+      "phases": ["muzdalifah_mina"],
+      "target_type": "sector",
+      "target_id": "fleet",
+      "trigger": {
+        "window_start_day": 10,
+        "window_start_min": 120,
+        "window_end_day": 10,
+        "window_end_min": 300,
+        "fatigued_bus_ratio_gte": 0.50,
+        "loop_threshold": 14,
+        "probability": 0.80
+      },
+      "title": {
+        "id": "Kelelahan Serentak Pengemudi Bus",
+        "en": "Widespread Bus Driver Fatigue Alert"
+      },
+      "description": {
+        "id": "Lebih dari separuh armada terus berputar tanpa jeda istirahat sejak pagi 9 Zulhijjah.",
+        "en": "Over half of the active fleet has looped continuously without rest since the morning of 9 Dhulhijjah."
+      },
+      "impact_summary": {
+        "id": "Kecepatan armada lelah turun 20% dan risiko gangguan mekanis meningkat tajam.",
+        "en": "Fatigued buses slow by 20% with sharply higher mechanical breakdown risk."
+      },
+      "direct_effects": {
+        "fatigued_speed_multiplier": 0.80,
+        "breakdown_risk_multiplier": 2.0
+      },
+      "choices": [
+        {
+          "id": "staggered_rest",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Rotasi Istirahat Bergilir (30% Armada / 45 Mnt)",
+            "en": "Staggered Rest Rotation (30% Fleet / 45 Min)"
+          },
+          "tradeoff": {
+            "id": "Memulihkan keselamatan penuh setelah rotasi, tetapi memangkas kapasitas sementara.",
+            "en": "Restores full safety and speed after rest while cutting short-term capacity."
+          },
+          "effects": {
+            "rest_fleet_ratio": 0.30,
+            "rest_duration_min": 45,
+            "reset_fatigued_loops": true
+          }
+        },
+        {
+          "id": "hire_two_reserve",
+          "cost_pko": 30,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Aktifkan 2 Bus Cadangan Pengganti",
+            "en": "Deploy 2 Relief Reserve Buses"
+          },
+          "tradeoff": {
+            "id": "Ritme pengangkutan terjaga penuh tanpa memaksa kru lelah, namun biaya sangat tinggi (-30 PKO).",
+            "en": "Sustains throughput without overworking crews, at a steep contingency cost (-30 OCP)."
+          },
+          "effects": {
+            "spawn_reserve_buses": 2,
+            "rest_fleet_ratio": 0.25,
+            "rest_duration_min": 45
+          }
+        },
+        {
+          "id": "push_until_dawn",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Lanjutkan Tanpa Jeda Hingga Subuh",
+            "en": "Continue Without Break Until Dawn"
+          },
+          "tradeoff": {
+            "id": "Angka angkut per jam tetap tinggi, namun berisiko memicu 1–2 mogok beruntun.",
+            "en": "Maintains hourly throughput, but risks 1–2 consecutive breakdowns."
+          },
+          "effects": {
+            "breakdown_risk_multiplier": 2.5,
+            "fleet_condition_delta": -12,
+            "efficiency_delta": -2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evt_medical_cluster",
+      "enabled": true,
+      "category": "human",
+      "severity": "critical",
+      "priority": 95,
+      "max_occurrences": 1,
+      "cooldown_game_min": 180,
+      "phases": ["muzdalifah_mina", "nahar"],
+      "target_type": "node",
+      "target_id": "muzdalifah",
+      "trigger": {
+        "window_start_day": 9,
+        "window_start_min": 1290,
+        "window_end_day": 10,
+        "window_end_min": 540,
+        "node_id": "muzdalifah",
+        "max_wait_min_gte": 90,
+        "probability": 0.85
+      },
+      "title": {
+        "id": "Klaster Kelelahan & Dehidrasi di Area Tunggu",
+        "en": "Exhaustion & Dehydration Cluster in Waiting Zone"
+      },
+      "description": {
+        "id": "Waktu tunggu panjang memicu 3 insiden medis serentak (1 sedang berisiko memburuk dalam 30 menit, 2 ringan).",
+        "en": "Prolonged waiting triggers 3 simultaneous medical cases (1 moderate risking escalation in 30 min, 2 mild)."
+      },
+      "impact_summary": {
+        "id": "3 insiden medis aktif sekaligus membutuhkan stabilisasi tim medis atau rujukan ambulans.",
+        "en": "3 active medical cases require immediate field stabilization or ambulance referral."
+      },
+      "direct_effects": {
+        "spawn_medical_mild": 2,
+        "spawn_medical_moderate": 1,
+        "escalate_deadline_min": 30,
+        "node_id": "muzdalifah"
+      },
+      "choices": [
+        {
+          "id": "full_med_amb_response",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Kerahkan 2 Ambulans & 1 Tim Medis",
+            "en": "Dispatch 2 Ambulances & 1 Medical Team"
+          },
+          "tradeoff": {
+            "id": "Menangani seluruh kasus dengan cepat, tetapi menyisakan cadangan medis tipis 40 menit.",
+            "en": "Resolves all cases quickly, leaving thin medical coverage for 40 minutes."
+          },
+          "effects": {
+            "dispatch_ambulances": 2,
+            "dispatch_medical_teams": 1,
+            "resolve_incidents_quickly": true,
+            "safety_delta": 3.0
+          }
+        },
+        {
+          "id": "stabilize_onsite",
+          "cost_pko": 0,
+          "cost_water": 10,
+          "requires_marshal": false,
+          "label": {
+            "id": "Stabilkan di Tempat (2 Tim Medis & 10 Air)",
+            "en": "Stabilize On Site (2 Medical Teams & 10 Water)"
+          },
+          "tradeoff": {
+            "id": "Ambulans tetap siaga untuk kasus berat (-10 Air), tetapi boarding sedikit melambat.",
+            "en": "Keeps ambulances free for severe cases (-10 Water), slightly delaying boarding."
+          },
+          "effects": {
+            "dispatch_medical_teams": 2,
+            "treat_duration_override_min": 25,
+            "node_boarding_delay_min": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "evt_separated_group",
+      "enabled": true,
+      "category": "human",
+      "severity": "caution",
+      "priority": 70,
+      "max_occurrences": 1,
+      "cooldown_game_min": 210,
+      "phases": ["muzdalifah_mina", "nahar"],
+      "target_type": "node",
+      "target_id": "dynamic_crowded_node",
+      "trigger": {
+        "window_start_day": 9,
+        "window_start_min": 1200,
+        "window_end_day": 10,
+        "window_end_min": 540,
+        "requires_no_marshal_at_target": true,
+        "node_occupancy_ratio_gte": 0.70,
+        "probability": 0.65
+      },
+      "title": {
+        "id": "Rombongan Terpisah / Kehilangan Koordinasi Pemandu",
+        "en": "Separated Group / Guide Coordination Loss"
+      },
+      "description": {
+        "id": "Kepadatan peron tanpa Tim Pengarah Alur menyebabkan 1 rombongan tertahan dalam status Menunggu Verifikasi.",
+        "en": "Platform crowding without a Flow Marshal leaves 1 group stalled awaiting guide verification."
+      },
+      "impact_summary": {
+        "id": "1 rombongan tidak dapat naik bus selama 45 menit dan mengganjal urutan peron maktab.",
+        "en": "1 group cannot board for 45 minutes and blocks the maktab platform queue."
+      },
+      "direct_effects": {
+        "blocked_group_count": 1,
+        "block_duration_min": 45
+      },
+      "choices": [
+        {
+          "id": "assign_marshal_escort",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": true,
+          "label": {
+            "id": "Tugaskan Tim Pengarah Alur Menyisir",
+            "en": "Assign Flow Marshal Team to Escort"
+          },
+          "tradeoff": {
+            "id": "Masalah selesai rapi dalam 15 menit, tetapi memperlambat boarding maktab lain.",
+            "en": "Resolves cleanly in 15 minutes, slowing boarding at another maktab."
+          },
+          "effects": {
+            "block_duration_override_min": 15,
+            "deploy_marshal_count": 1
+          }
+        },
+        {
+          "id": "bypass_queue",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Geser Antrean Rombongan Berikutnya",
+            "en": "Advance Next Queueing Group Past Them"
+          },
+          "tradeoff": {
+            "id": "Arus bus tetap lancar, namun rombongan terpisah turun stamina dan mengurangi Indeks Layanan.",
+            "en": "Keeps buses moving, but the separated group loses stamina and impacts Care score."
+          },
+          "effects": {
+            "platform_unblock_now": true,
+            "group_wait_penalty_min": 45,
+            "group_stamina_delta": -10.0,
+            "safety_delta": -2.5
+          }
+        },
+        {
+          "id": "pause_platform_search",
+          "cost_pko": 0,
+          "cost_water": 0,
+          "requires_marshal": false,
+          "label": {
+            "id": "Hentikan Peron 10 Menit untuk Pencarian Terpadu",
+            "en": "Halt Platform 10 Min for Coordinated Search"
+          },
+          "tradeoff": {
+            "id": "Rombongan ditemukan cepat dan aman, namun seluruh jadwal maktab mundur 1 putaran pendek.",
+            "en": "Group is located quickly and safely, pushing the maktab schedule back 1 short cycle."
+          },
+          "effects": {
+            "block_duration_override_min": 10,
+            "pause_maktab_platform_min": 10
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "lang": "en",
+    "version": "1.0.0-mvp",
+    "disclaimer": "Term definitions reflect the operational guidelines and jurisprudential references adopted in the Masyair Ops scenario for educational purposes, not comprehensive religious rulings."
+  },
+  "categories": {
+    "syari": "Rites & Sharia",
+    "logistics": "Logistics & Fleet",
+    "support": "Services & Medical",
+    "metric": "Operational Governance"
+  },
+  "terms": [
+    {
+      "id": "wukuf",
+      "term": "Wuquf at Arafah",
+      "category": "syari",
+      "phase": "arafah",
+      "short": "The central pillar of Hajj performed within Arafah between zenith (9 Dhulhijjah) and dawn (10 Dhulhijjah).",
+      "operational": "Groups inside the Arafah boundary from ±12:20 (9 Dhulhijjah) automatically record Valid Wuquf. Groups still at Makkah Hotel or en route after Maghrib trigger Wuquf Deadline Risk until the hard cutoff at ±04:15 (10 Dhulhijjah).",
+      "syari_note": "Wuquf is a non-negotiable sacred deadline. Missing Arafah before dawn on 10 Dhulhijjah for even a single group triggers an operational review.",
+      "related_nodes": ["arafah"],
+      "related_actions": ["btn_add_bus", "btn_priority_lane"]
+    },
+    {
+      "id": "mabit_muzdalifah",
+      "term": "Mabit at Muzdalifah",
+      "category": "syari",
+      "phase": "muzdalifah_mina",
+      "short": "Staying overnight or stopping briefly at Muzdalifah on the night of 10 Dhulhijjah before proceeding to Mina.",
+      "operational": "Muzdalifah is an open area with a comfort capacity of 90 groups, a maximum of 130 groups, and only 4 parallel boarding/alighting slots. Overcrowding drains stamina and causes back-pressure toward Arafah's gate.",
+      "syari_note": "The scenario's target mabit window runs from midnight until before dawn on 10 Dhulhijjah. For vulnerable groups, the Murur scheme may be enabled per guidelines.",
+      "related_nodes": ["muzdalifah"],
+      "related_actions": ["btn_murur_risti", "btn_flow_marshal", "btn_medical_team"]
+    },
+    {
+      "id": "murur",
+      "term": "Murur Scheme",
+      "category": "syari",
+      "phase": "muzdalifah_mina",
+      "short": "An operational dispensation allowing buses to cross the Muzdalifah boundary without disembarking, heading straight to Mina.",
+      "operational": "Cuts the shuttle bus cycle from ~50 min to ~35 min, frees open-area slots, and preserves High-Risk pilgrim stamina. However, each bus stays committed along the corridor, and usage above base quota consumes OCP for escort management.",
+      "syari_note": "Murur is a measured concession based on health and crowding for High-Risk pilgrims (and limited companions), not an unrestricted shortcut. Routing regular non-HR groups through Murur incurs a Rite Accuracy penalty.",
+      "related_nodes": ["muzdalifah", "mina"],
+      "related_actions": ["btn_murur_risti"]
+    },
+    {
+      "id": "mabit_mina",
+      "term": "Mabit at Mina",
+      "category": "syari",
+      "phase": "tasyrik_1",
+      "short": "Overnight stay in Mina during the Days of Tashriq as part of the obligatory Hajj rites.",
+      "operational": "Total comfortable tent capacity across the sector is 180 groups (Maktab A: 62, B: 54, C: 64) out of 200 groups. This 20-group deficit requires balancing stoning schedules, hydration, Nafar departure splits, and Tanazul.",
+      "syari_note": "Dignified tent management safeguards pilgrim rest, particularly for elderly pilgrims and wheelchair users in Maktab B.",
+      "related_nodes": ["mina"],
+      "related_actions": ["btn_hydration", "btn_tanazul"]
+    },
+    {
+      "id": "jumrah",
+      "term": "Jamarat Stoning (Jumrah)",
+      "category": "syari",
+      "phase": "nahar",
+      "short": "Rites performed at the Jamarat from 10–13 Dhulhijjah, represented abstractly in this simulation.",
+      "operational": "During scheduled stoning, groups switch to Outside-Tent Activity. Choosing midday windows finishes faster but sharply drains hydration; late afternoon or evening slots protect stamina but can compress departure readiness.",
+      "syari_note": "The Jamarat area intentionally omits micro-level crowd simulation to respect the sanctity of the rite and keep the schematic map clear.",
+      "related_nodes": ["mina"],
+      "related_actions": ["btn_hydration", "btn_medical_team"]
+    },
+    {
+      "id": "nafar_awal",
+      "term": "Nafar Awal",
+      "category": "syari",
+      "phase": "tasyrik_2",
+      "short": "Early departure from Mina to Makkah Hotel on 12 Dhulhijjah before sunset after completing that day's stoning.",
+      "operational": "Clears Mina tents sooner, but concentrates bus demand on corridor M-H between midday and late afternoon on 12 Dhulhijjah. The scenario exit cutoff is approximately 18:45.",
+      "syari_note": "Nafar Awal groups failing to exit Mina before Maghrib on 12 Dhulhijjah are automatically reassigned to Nafar Tsani with a schedule compliance penalty.",
+      "related_nodes": ["mina", "hotel_makkah"],
+      "related_actions": ["btn_add_bus", "btn_priority_lane"]
+    },
+    {
+      "id": "nafar_tsani",
+      "term": "Nafar Tsani",
+      "category": "syari",
+      "phase": "tasyrik_3",
+      "short": "Completing the full stay and stoning in Mina through 13 Dhulhijjah before returning to Makkah Hotel.",
+      "operational": "Eases road congestion on 12 Dhulhijjah, but extends tent occupancy, water consumption, and cumulative fatigue by one additional day.",
+      "syari_note": "Balancing Nafar Awal and Nafar Tsani helps sustain both traffic flow and calm worship across the sector.",
+      "related_nodes": ["mina", "hotel_makkah"],
+      "related_actions": ["btn_hydration"]
+    },
+    {
+      "id": "tanazul",
+      "term": "Tanazul Scheme",
+      "category": "syari",
+      "phase": "tasyrik_1",
+      "short": "Controlled relocation or early return of vulnerable groups to Makkah Hotel based on health conditions.",
+      "operational": "Can be triggered when Maktab B exceeds comfort capacity or average High-Risk stamina drops below 35%. Costs 10 OCP to authorize a wave of up to 8 HR groups and ties up 1–2 shuttle buses.",
+      "syari_note": "Tanazul is an operational measure grounded in medical need and religious-guide verification, not a free tool to empty tents.",
+      "related_nodes": ["mina", "hotel_makkah"],
+      "related_actions": ["btn_tanazul", "btn_pko_emergency"]
+    },
+    {
+      "id": "taraddudi",
+      "term": "Taraddudi Shuttle Bus",
+      "category": "logistics",
+      "phase": "arafah",
+      "short": "One-way looping shuttle fleet moving groups continuously between Armuzna nodes.",
+      "operational": "Capacity is strictly 1 group (45 pilgrims) per bus with no overloading. The sector starts with 24 active buses and up to 6 reserve buses. Running more than 14 consecutive loops without rest doubles breakdown risk.",
+      "syari_note": "Cross-maktab bus loans require ~12 min of empty repositioning and can lengthen queues at the originating maktab.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_add_bus", "btn_rest_rotation", "btn_quick_tow"]
+    },
+    {
+      "id": "rombongan",
+      "term": "Group (Batch)",
+      "category": "logistics",
+      "phase": "tarwiyah",
+      "short": "The core operational unit in the simulation representing 45 pilgrims traveling together.",
+      "operational": "One sector holds 200 groups (9,000 pilgrims), each tracking 4 dynamic attributes: composition (Regular/High-Risk), stamina, hydration, and rite status. Batch modeling keeps the map immediately legible.",
+      "syari_note": "Every marker represents a trust of 45 lives to be guided validly, safely, and with dignity.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_release_batch"]
+    },
+    {
+      "id": "maktab",
+      "term": "Maktab",
+      "category": "logistics",
+      "phase": "tarwiyah",
+      "short": "Service grouping unit managing tents, boarding platforms, and assigned shuttle buses within a sector.",
+      "operational": "The sector consists of Maktab A (68 groups, 15 HR, 8 buses), Maktab B (64 groups, 23 HR, 9 buses, tightest Mina tents), and Maktab C (68 groups, 10 HR, 7 buses, longest route).",
+      "syari_note": "All maktabs are generic and non-national to keep the humanitarian and logistical focus universal.",
+      "related_nodes": ["hotel_makkah", "arafah", "mina"],
+      "related_actions": ["btn_add_bus"]
+    },
+    {
+      "id": "risti",
+      "term": "High-Risk Group (HR)",
+      "category": "support",
+      "phase": "tarwiyah",
+      "short": "Diamond-marked groups primarily comprising elderly pilgrims, wheelchair users, and companions.",
+      "operational": "Accounts for 48 groups (24% of the sector). Boarding takes 11 min and alighting 10 min (5 min with Flow Marshals). Stamina drops -11%/hr in open extreme heat, with medical risk starting below 40%.",
+      "syari_note": "Protecting High-Risk groups is both a core empathy priority and the primary eligibility basis for Murur and Tanazul.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_murur_risti", "btn_flow_marshal", "btn_tanazul"]
+    },
+    {
+      "id": "pengarah_alur",
+      "term": "Flow Marshal Team",
+      "category": "support",
+      "phase": "arafah",
+      "short": "Field personnel managing boarding platforms and queue discipline at nodes.",
+      "operational": "9 teams are available across the sector (max 2 per node/maktab block). Cuts boarding and alighting times by ~35–45%, especially for HR groups, and lowers the risk of separated groups.",
+      "syari_note": "Pre-positioning teams ahead of surging demand is more effective than reacting after bottlenecks form.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_flow_marshal"]
+    },
+    {
+      "id": "tim_medis",
+      "term": "Field Medical Team",
+      "category": "support",
+      "phase": "muzdalifah_mina",
+      "short": "Mobile response unit stabilizing heat exhaustion and mild-to-moderate dehydration on site.",
+      "operational": "6 teams serve the sector, resolving mild-to-moderate cases in ~20 game min without disrupting bus loops. Transit between nodes in heavy traffic takes 15–25 min.",
+      "syari_note": "Early stabilization prevents deteriorating conditions from escalating into severe emergencies.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_medical_team"]
+    },
+    {
+      "id": "ambulans",
+      "term": "Emergency Ambulance Unit",
+      "category": "support",
+      "phase": "muzdalifah_mina",
+      "short": "Priority vehicle referring severe medical cases to off-map healthcare facilities.",
+      "operational": "4 units operate on an outer priority lane unaffected by full gridlock. Each referral commits a unit for 35–45 min. Unaddressed severe cases passing the 40-minute deadline sharply reduce the Safety index.",
+      "syari_note": "Medical incidents are represented abstractly and respectfully without visual dramatization.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_ambulance"]
+    },
+    {
+      "id": "unit_hidrasi",
+      "term": "Hydration & Portable Cooling Unit",
+      "category": "support",
+      "phase": "arafah",
+      "short": "Electrolyte water packs and portable mist fans that mitigate extreme heat stress.",
+      "operational": "Starts with 120 units plus a scheduled +40-unit resupply at the end of 10 Dhulhijjah. Each activation cuts hydration loss by 50% for 6 game hours in one tent block or waiting zone.",
+      "syari_note": "Overusing stock during Arafah midday leaves Mina vulnerable during subsequent heatwaves.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_hydration"]
+    },
+    {
+      "id": "pko",
+      "term": "Operational Contingency Points (OCP)",
+      "category": "metric",
+      "phase": "tarwiyah",
+      "short": "Emergency decision quota representing the Field Operations Chief's crisis authority.",
+      "operational": "Starts at 100 OCP for reserve buses (15), priority lanes (12), emergency water (8), extra medical teams (18), extra Tanazul (10), and quick tow (6). Keeping at least ~10 OCP without ignoring crises is rewarded in Efficiency.",
+      "syari_note": "OCP is not commercial money or profit; it models the finite contingency capacity of public-service operations.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_pko_emergency"]
+    }
+  ]
+}

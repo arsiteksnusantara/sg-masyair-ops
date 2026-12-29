@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "lang": "id",
+    "version": "1.0.0-mvp",
+    "disclaimer": "Penjelasan istilah merujuk pada ketetapan operasional dan rujukan fikih yang diadopsi dalam skenario simulasi Masyair Ops sebagai bahan edukasi, bukan fatwa hukum menyeluruh."
+  },
+  "categories": {
+    "syari": "Ibadah & Syar'i",
+    "logistics": "Logistik & Armada",
+    "support": "Layanan & Medis",
+    "metric": "Tata Kelola Operasi"
+  },
+  "terms": [
+    {
+      "id": "wukuf",
+      "term": "Wukuf di Arafah",
+      "category": "syari",
+      "phase": "arafah",
+      "short": "Rukun utama haji yang dilaksanakan di kawasan Arafah mulai zawal (9 Zulhijjah) hingga terbit fajar (10 Zulhijjah).",
+      "operational": "Rombongan yang telah berada di dalam batas Arafah sejak ±12.20 (9 Zulhijjah) otomatis tercatat Wukuf Sah. Jika ada rombongan tertinggal di Hotel Makkah atau di jalan selepas Maghrib, status Siaga Wukuf Kritis aktif hingga batas akhir ±04.15 (10 Zulhijjah).",
+      "syari_note": "Wukuf merupakan batas waktu sakral yang tidak dapat ditawar. Satu saja rombongan gagal mencapai Arafah sebelum fajar 10 Zulhijjah menyebabkan evaluasi ulang operasi sektor.",
+      "related_nodes": ["arafah"],
+      "related_actions": ["btn_add_bus", "btn_priority_lane"]
+    },
+    {
+      "id": "mabit_muzdalifah",
+      "term": "Mabit di Muzdalifah",
+      "category": "syari",
+      "phase": "muzdalifah_mina",
+      "short": "Bermalam atau singgah sejenak di Muzdalifah pada malam 10 Zulhijjah sebelum bertolak ke Mina.",
+      "operational": "Muzdalifah adalah hamparan terbuka dengan kapasitas nyaman 90 rombongan dan maksimum 130 rombongan, serta hanya 4 slot bus bongkar-muat paralel. Antrean berlebih memicu pengurasan stamina dan efek back-pressure ke gerbang Arafah.",
+      "syari_note": "Target jendela mabit dalam skenario berada antara tengah malam hingga sebelum fajar 10 Zulhijjah. Untuk kelompok rentan, skema Murur dapat diaktifkan sesuai ketetapan.",
+      "related_nodes": ["muzdalifah"],
+      "related_actions": ["btn_murur_risti", "btn_flow_marshal", "btn_medical_team"]
+    },
+    {
+      "id": "murur",
+      "term": "Skema Murur",
+      "category": "syari",
+      "phase": "muzdalifah_mina",
+      "short": "Keringanan operasional melintasi batas Muzdalifah di atas bus tanpa turun ke hamparan, langsung menuju Mina.",
+      "operational": "Memangkas siklus putaran bus dari ~50 menit menjadi ~35 menit, membebaskan slot hamparan, dan menjaga stamina jemaah Risti. Namun 1 bus tetap terikat melintasi koridor dan pemakaian di atas kuota dasar memerlukan PKO pengawalan.",
+      "syari_note": "Murur merupakan kebijakan keringanan terukur berdasarkan kondisi kesehatan dan kepadatan bagi jemaah Risti (serta kuota pendamping terbatas), bukan jalan pintas bebas. Memasukkan rombongan reguler non-Risti dikenai penalti Indeks Ketepatan Ibadah.",
+      "related_nodes": ["muzdalifah", "mina"],
+      "related_actions": ["btn_murur_risti"]
+    },
+    {
+      "id": "mabit_mina",
+      "term": "Mabit di Mina",
+      "category": "syari",
+      "phase": "tasyrik_1",
+      "short": "Bermalam di kawasan Mina selama hari-hari Tasyrik sebagai bagian dari rangkaian wajib haji.",
+      "operational": "Total kapasitas nyaman tenda sektor di Mina adalah 180 rombongan (Maktab A: 62, B: 54, C: 64) dari 200 rombongan sektor. Defisit 20 rombongan ini menuntut pengelolaan waktu jumrah, hidrasi, serta pemisahan arus pulang Nafar dan opsi Tanazul.",
+      "syari_note": "Pengelolaan tenda yang bermartabat menjaga kenyamanan istirahat jemaah, khususnya lansia dan pengguna kursi roda di Maktab B.",
+      "related_nodes": ["mina"],
+      "related_actions": ["btn_hydration", "btn_tanazul"]
+    },
+    {
+      "id": "jumrah",
+      "term": "Lempar Jumrah",
+      "category": "syari",
+      "phase": "nahar",
+      "short": "Rangkaian ibadah di Jamarat pada 10–13 Zulhijjah yang dalam simulasi direpresentasikan secara abstrak.",
+      "operational": "Saat jadwal jumrah berlangsung, rombongan berstatus Aktivitas Luar Tenda. Memilih jendela siang mempercepat selesai tetapi menguras hidrasi drastis; memilih sore/malam lebih aman bagi stamina tetapi berisiko menumpuk kesiapan kepulangan.",
+      "syari_note": "Area Jamarat sengaja tidak disimulasikan secara kerumunan fisik mikro demi menjaga kesakralan ibadah dan kejelasan peta skematis.",
+      "related_nodes": ["mina"],
+      "related_actions": ["btn_hydration", "btn_medical_team"]
+    },
+    {
+      "id": "nafar_awal",
+      "term": "Nafar Awal",
+      "category": "syari",
+      "phase": "tasyrik_2",
+      "short": "Kepulangan dari Mina ke Hotel Makkah pada 12 Zulhijjah sebelum terbenam matahari setelah menyelesaikan jumrah hari tersebut.",
+      "operational": "Membantu mengosongkan tenda Mina lebih awal, tetapi memadatkan beban bus di koridor M-H pada siang hingga sore 12 Zulhijjah. Batas keluar Mina dalam skenario adalah pukul ~18.45.",
+      "syari_note": "Rombongan Nafar Awal yang terlambat melewati batas Mina sebelum Maghrib 12 Zulhijjah otomatis dialihkan statusnya menjadi Nafar Tsani dengan penalti ketepatan jadwal.",
+      "related_nodes": ["mina", "hotel_makkah"],
+      "related_actions": ["btn_add_bus", "btn_priority_lane"]
+    },
+    {
+      "id": "nafar_tsani",
+      "term": "Nafar Tsani",
+      "category": "syari",
+      "phase": "tasyrik_3",
+      "short": "Penyelesaian penuh mabit dan lempar jumrah di Mina hingga 13 Zulhijjah sebelum kembali ke Hotel Makkah.",
+      "operational": "Menurunkan kepadatan jalan pada 12 Zulhijjah, namun memperpanjang beban kapasitas tenda, stok air, serta kelelahan kumulatif selama satu hari tambahan.",
+      "syari_note": "Pemisahan proporsional antara Nafar Awal dan Nafar Tsani membantu menjaga kelancaran lalu lintas sekaligus ketenangan ibadah seluruh sektor.",
+      "related_nodes": ["mina", "hotel_makkah"],
+      "related_actions": ["btn_hydration"]
+    },
+    {
+      "id": "tanazul",
+      "term": "Skema Tanazul",
+      "category": "syari",
+      "phase": "tasyrik_1",
+      "short": "Relokasi atau pemulangan terkontrol rombongan rentan menuju Hotel Makkah berpedoman kondisi kesehatan.",
+      "operational": "Dapat diaktifkan bila kepadatan Maktab B melewati batas nyaman atau stamina rata-rata rombongan Risti turun di bawah 35%. Memerlukan 10 PKO untuk otorisasi gelombang hingga 8 rombongan Risti serta mengikat 1–2 bus antar-jemput.",
+      "syari_note": "Tanazul adalah kebijakan operasional berbasis alasan kesehatan dan rujukan petugas pembimbing ibadah, bukan sarana bebas untuk mengosongkan tenda.",
+      "related_nodes": ["mina", "hotel_makkah"],
+      "related_actions": ["btn_tanazul", "btn_pko_emergency"]
+    },
+    {
+      "id": "taraddudi",
+      "term": "Bus Putaran (Taraddudi)",
+      "category": "logistics",
+      "phase": "arafah",
+      "short": "Armada shuttle satu arah berulang yang mengangkut rombongan antar-simpul Armuzna secara berkelanjutan.",
+      "operational": "Kapasitas tepat 1 rombongan (45 jemaah) per bus tanpa toleransi kelebihan muatan. Sektor memiliki 24 bus aktif awal dan hingga 6 bus cadangan. Memaksa kru melewati 14 putaran tanpa jeda menggandakan peluang kerusakan teknis.",
+      "syari_note": "Realokasi bus lintas maktab memerlukan waktu penyesuaian rute ~12 menit tanpa penumpang dan dapat memanjangkan antrean di maktab asal.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_add_bus", "btn_rest_rotation", "btn_quick_tow"]
+    },
+    {
+      "id": "rombongan",
+      "term": "Rombongan (Batch)",
+      "category": "logistics",
+      "phase": "tarwiyah",
+      "short": "Unit operasional dasar simulasi yang mewakili 45 jemaah dalam satu kelompok perjalanan.",
+      "operational": "Satu sektor terdiri dari 200 rombongan (9.000 jemaah) dengan 4 atribut utama: komposisi (Reguler/Risti), stamina, hidrasi, dan status rukun. Disimulasikan secara batch agar keterbacaan peta tetap tinggi.",
+      "syari_note": "Setiap penanda mewakili amanah 45 jiwa yang harus tiba secara sah, aman, dan bermartabat.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_release_batch"]
+    },
+    {
+      "id": "maktab",
+      "term": "Maktab",
+      "category": "logistics",
+      "phase": "tarwiyah",
+      "short": "Unit pengelompokan layanan tenda, peron boarding, dan armada bus dalam satu sektor.",
+      "operational": "Sektor terbagi atas Maktab A (68 rombongan, 15 Risti, 8 bus), Maktab B (64 rombongan, 23 Risti, 9 bus, tenda Mina paling cepat padat), dan Maktab C (68 rombongan, 10 Risti, 7 bus, rute terpanjang).",
+      "syari_note": "Seluruh maktab bersifat generik-representatif tanpa atribusi kebangsaan tertentu guna menjaga pesan pelayanan yang universal.",
+      "related_nodes": ["hotel_makkah", "arafah", "mina"],
+      "related_actions": ["btn_add_bus"]
+    },
+    {
+      "id": "risti",
+      "term": "Rombongan Risiko Tinggi (Risti)",
+      "category": "support",
+      "phase": "tarwiyah",
+      "short": "Rombongan berikon berlian yang didominasi lansia, pengguna kursi roda, dan pendamping.",
+      "operational": "Berjumlah 48 rombongan (24% sektor). Waktu naik 11 menit dan turun 10 menit (dapat dipangkas menjadi 5 menit dengan Tim Pengarah Alur). Stamina turun -11%/jam di panas ekstrem terbuka dengan ambang risiko medis < 40%.",
+      "syari_note": "Melindungi kelompok Risti adalah prioritas empati operasional sekaligus syarat utama kebijakan Murur dan Tanazul.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_murur_risti", "btn_flow_marshal", "btn_tanazul"]
+    },
+    {
+      "id": "pengarah_alur",
+      "term": "Tim Pengarah Alur",
+      "category": "support",
+      "phase": "arafah",
+      "short": "Petugas lapangan pengatur peron naik-turun bus dan disiplin antrean di simpul.",
+      "operational": "Tersedia 9 tim untuk seluruh sektor (maks. 2 tim per simpul/blok maktab). Memangkas waktu boarding/alighting sekitar 35–45% terutama pada rombongan Risti dan menekan risiko rombongan terpisah.",
+      "syari_note": "Penempatan prediktif pada simpul yang akan padat lebih efektif dibandingkan reaksi setelah antrean menumpuk.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_flow_marshal"]
+    },
+    {
+      "id": "tim_medis",
+      "term": "Tim Medis Lapangan",
+      "category": "support",
+      "phase": "muzdalifah_mina",
+      "short": "Tim respons kesehatan bergerak untuk stabilisasi kelelahan panas dan dehidrasi ringan-sedang di tempat.",
+      "operational": "Tersedia 6 tim sektor. Menyelesaikan insiden ringan-sedang dalam ~20 menit waktu game tanpa memotong jadwal bus. Perpindahan antar-simpul saat jalan macet membutuhkan waktu 15–25 menit.",
+      "syari_note": "Penanganan dini mencegah penurunan kondisi jemaah berkembang menjadi insiden berat.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_medical_team"]
+    },
+    {
+      "id": "ambulans",
+      "term": "Unit Ambulans Darurat",
+      "category": "support",
+      "phase": "muzdalifah_mina",
+      "short": "Kendaraan prioritas untuk merujuk kasus medis berat ke fasilitas kesehatan di luar peta.",
+      "operational": "Tersedia 4 unit sektor dengan jalur tepi bebas macet penuh. Satu perjalanan rujukan mengikat unit selama 35–45 menit. Kasus berat tanpa tanggap melewati batas 40 menit game akan menekan keras Indeks Keselamatan.",
+      "syari_note": "Simulasi menampilkan kondisi medis secara abstrak dan bermartabat tanpa dramatisasi visual.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_ambulance"]
+    },
+    {
+      "id": "unit_hidrasi",
+      "term": "Unit Hidrasi & Pendingin Portabel",
+      "category": "support",
+      "phase": "arafah",
+      "short": "Paket air elektrolit dan unit semprot kabut (mist fan) untuk meredam dampak panas ekstrem.",
+      "operational": "Stok awal 120 unit dengan pasokan tambahan +40 unit pada akhir 10 Zulhijjah. Satu pengaktifan memperlambat laju penurunan hidrasi 50% selama 6 jam waktu game pada satu blok tenda atau zona tunggu.",
+      "syari_note": "Penggunaan berlebih di siang Arafah membuat fase Mina rawan kekurangan stok saat gelombang panas susulan.",
+      "related_nodes": ["arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_hydration"]
+    },
+    {
+      "id": "pko",
+      "term": "Poin Kontingensi Operasional (PKO)",
+      "category": "metric",
+      "phase": "tarwiyah",
+      "short": "Kuota otoritas darurat Kepala Operasi Lapangan untuk mengaktifkan intervensi krisis lintas sektor.",
+      "operational": "Stok awal 100 PKO untuk biaya bus cadangan (15), jalur prioritas (12), air darurat (8), tim medis ekstra (18), Tanazul tambahan (10), dan derek cepat (6). Menyisakan cadangan minimal ~10 PKO tanpa mengabaikan krisis dihargai pada Indeks Efisiensi.",
+      "syari_note": "PKO bukan uang komersial maupun target keuntungan finansial, melainkan representasi batas sumber daya kontingensi pelayanan.",
+      "related_nodes": ["hotel_makkah", "arafah", "muzdalifah", "mina"],
+      "related_actions": ["btn_pko_emergency"]
+    }
+  ]
+}
