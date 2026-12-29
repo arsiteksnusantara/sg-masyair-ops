@@ -73,7 +73,9 @@ type
     FOnActivateHydration: TNotifyEvent;
     FOnPKOAction: TOnPKOActionSelected;
 
-    function TrSafe(const AKey, AFallback: string): string; inline;
+    function IsID: Boolean; inline;
+    function TrSafe(const AKey, AFallback: string): string; overload; inline;
+    function TrSafe(const AKey, AFallbackID, AFallbackEN: string): string; overload;
     procedure UpdateMururVisual(AEnabled: Boolean);
     procedure UpdateContextLabel(const AState: TSimState;
       const AScenario: TScenarioConfig);
@@ -134,12 +136,38 @@ begin
   FFeedbackTimerSec := 0.0;
 end;
 
+function TFrameActionBar.IsID: Boolean;
+begin
+  Result := (FLocale = nil) or FLocale.IsIndonesian;
+end;
+
 function TFrameActionBar.TrSafe(const AKey, AFallback: string): string;
 begin
+  Result := TrSafe(AKey, AFallback, AFallback);
+end;
+
+function TFrameActionBar.TrSafe(const AKey, AFallbackID,
+  AFallbackEN: string): string;
+var
+  Val: string;
+begin
   if (FLocale <> nil) and FLocale.HasKey(AKey) then
-    Result := FLocale.Tr(AKey)
+  begin
+    Val := FLocale.Tr(AKey);
+    // Jika mode EN aktif tetapi nilai dari kamus masih identik dengan teks ID
+    // (misalnya akibat fallback bahasa default) atau masih berupa nama key mentah,
+    // gunakan fallback bahasa Inggris.
+    if (not IsID) and (SameText(Val, AFallbackID) or SameText(Val, AKey)) then
+      Result := AFallbackEN
+    else if IsID and SameText(Val, AKey) then
+      Result := AFallbackID
+    else
+      Result := Val;
+  end
+  else if IsID then
+    Result := AFallbackID
   else
-    Result := AFallback;
+    Result := AFallbackEN;
 end;
 
 procedure TFrameActionBar.Initialize(ALocale: TLocaleManager;
@@ -183,32 +211,72 @@ end;
 
 procedure TFrameActionBar.RefreshLocale;
 begin
-  btnAddBus.Caption := TrSafe('actionbar.add_bus', '+1 Bus');
-  btnAddBus.Hint := TrSafe('actionbar.add_bus_hint', 'Alihkan 1 bus dari maktab paling longgar');
+  btnAddBus.Caption := TrSafe('actionbar.add_bus', '+1 Bus', '+1 Bus');
+  btnAddBus.Hint := TrSafe('actionbar.add_bus_hint',
+    'Alihkan 1 bus dari maktab paling longgar',
+    'Reassign 1 bus from the least-loaded maktab');
 
-  btnMururRisti.Caption := '   ' + TrSafe('actionbar.murur_risti', 'Murur Risti');
-  btnMururRisti.Hint := TrSafe('actionbar.murur_hint', 'Aktifkan jalur bypass Murur khusus Risti');
+  btnMururRisti.Caption := '   ' + TrSafe('actionbar.murur_risti',
+    'Murur Risti', 'Murur Risti');
+  btnMururRisti.Hint := TrSafe('actionbar.murur_hint',
+    'Aktifkan jalur bypass Murur khusus Risti',
+    'Toggle the Murur bypass lane for high-risk pilgrims');
 
-  btnFlowMarshal.Hint := TrSafe('actionbar.marshal_hint', 'Kerahkan Tim Pengarah Alur ke simpul terpilih');
-  btnMedicalTeam.Hint := TrSafe('actionbar.medical_hint', 'Kerahkan Tim Medis Lapangan ke simpul terpilih');
-  btnAmbulance.Hint := TrSafe('actionbar.ambulance_hint', 'Kirim Ambulans Darurat untuk rujukan kasus berat');
-  btnHydration.Hint := TrSafe('actionbar.hydration_hint', 'Aktifkan Unit Hidrasi & Pendingin (-12 Air)');
+  btnFlowMarshal.Hint := TrSafe('actionbar.marshal_hint',
+    'Kerahkan Tim Pengarah Alur ke simpul terpilih',
+    'Deploy Flow Marshal team to the selected node');
+  btnMedicalTeam.Hint := TrSafe('actionbar.medical_hint',
+    'Kerahkan Tim Medis Lapangan ke simpul terpilih',
+    'Deploy Field Medical Team to the selected node');
+  btnAmbulance.Hint := TrSafe('actionbar.ambulance_hint',
+    'Kirim Ambulans Darurat untuk rujukan kasus berat',
+    'Dispatch Emergency Ambulance for severe cases');
+  btnHydration.Hint := TrSafe('actionbar.hydration_hint',
+    'Aktifkan Unit Hidrasi & Pendingin (-12 Air)',
+    'Activate Hydration & Cooling Unit (-12 Water)');
 
-  btnPKOEmergency.Caption := TrSafe('actionbar.pko_emergency', 'PKO Darurat');
-  btnPKOEmergency.Hint := TrSafe('actionbar.pko_hint', 'Gunakan Poin Kontingensi Operasional');
+  btnPKOEmergency.Caption := TrSafe('actionbar.pko_emergency',
+    'PKO Darurat', 'Emergency PKO');
+  btnPKOEmergency.Hint := TrSafe('actionbar.pko_hint',
+    'Gunakan Poin Kontingensi Operasional',
+    'Spend Operational Contingency Points (PKO)');
 
   miPKOReserveBus.Caption := Format('%s (-%d PKO)', [
-    TrSafe('pko.reserve_bus', 'Aktifkan 1 Bus Cadangan'), PKO_COST_RESERVE_BUS]);
+    TrSafe('pko.reserve_bus', 'Aktifkan 1 Bus Cadangan', 'Activate 1 Reserve Bus'),
+    PKO_COST_RESERVE_BUS]);
   miPKOPriorityLane.Caption := Format('%s (-%d PKO)', [
-    TrSafe('pko.priority_lane', 'Buka Jalur Prioritas 3 Jam'), PKO_COST_PRIORITY_LANE]);
+    TrSafe('pko.priority_lane', 'Buka Jalur Prioritas 3 Jam', 'Open Priority Lane 3 Hours'),
+    PKO_COST_PRIORITY_LANE]);
   miPKOEmergWater.Caption := Format('%s (-%d PKO)', [
-    TrSafe('pko.emergency_water', 'Pasokan Air Darurat (+25)'), PKO_COST_EMERG_WATER]);
+    TrSafe('pko.emergency_water', 'Pasokan Air Darurat (+25)', 'Emergency Water Supply (+25)'),
+    PKO_COST_EMERG_WATER]);
   miPKOExtraMed.Caption := Format('%s (-%d PKO)', [
-    TrSafe('pko.extra_medical', 'Tim Medis Ekstra 24 Jam'), PKO_COST_EXTRA_MED]);
+    TrSafe('pko.extra_medical', 'Tim Medis Ekstra 24 Jam', 'Extra Medical Team 24 Hours'),
+    PKO_COST_EXTRA_MED]);
   miPKOTanazul.Caption := Format('%s (-%d PKO)', [
-    TrSafe('pko.tanazul_wave', 'Otorisasi Tanazul Risti'), PKO_COST_TANAZUL]);
+    TrSafe('pko.tanazul_wave', 'Otorisasi Tanazul Risti', 'Authorize Risti Tanazul'),
+    PKO_COST_TANAZUL]);
   miPKOQuickTow.Caption := Format('%s (-%d PKO)', [
-    TrSafe('pko.quick_tow', 'Derek Prioritas Bus Mogok'), PKO_COST_QUICK_TOW]);
+    TrSafe('pko.quick_tow', 'Derek Prioritas Bus Mogok', 'Priority Tow Breakdown Bus'),
+    PKO_COST_QUICK_TOW]);
+
+  // Perbarui langsung caption tombol berangka jika cache kuota sudah terisi
+  if FLastFreeMarshal >= 0 then
+    btnFlowMarshal.Caption := Format('%s (%d)', [
+      TrSafe('actionbar.flow_marshal', 'Pengarah Alur', 'Flow Marshal'),
+      FLastFreeMarshal]);
+  if FLastFreeMed >= 0 then
+    btnMedicalTeam.Caption := Format('%s (%d)', [
+      TrSafe('actionbar.medical_team', 'Tim Medis', 'Medical Team'),
+      FLastFreeMed]);
+  if FLastFreeAmb >= 0 then
+    btnAmbulance.Caption := Format('%s (%d)', [
+      TrSafe('actionbar.ambulance', 'Ambulans', 'Ambulance'),
+      FLastFreeAmb]);
+  if FLastWater >= 0 then
+    btnHydration.Caption := Format('%s (-%d)', [
+      TrSafe('actionbar.hydration', 'Unit Hidrasi', 'Hydration Unit'),
+      HYDRATION_ACT_COST]);
 
   FFirstSync := True;
 end;
@@ -245,7 +313,7 @@ begin
         AScenario.Maktabs[AState.SelectedMaktab].NameKey,
         'Maktab ' + MaktabIDToStr(AState.SelectedMaktab));
   else
-    lblContextTitle.Caption := TrSafe('node.muzdalifah', 'Muzdalifah');
+    lblContextTitle.Caption := TrSafe('node.muzdalifah', 'Muzdalifah', 'Muzdalifah');
   end;
 end;
 
@@ -300,7 +368,8 @@ begin
     FLastFreeMarshal := AFreeMarshal;
     FLastTotalMarshal := ATotalMarshal;
     btnFlowMarshal.Caption := Format('%s (%d)', [
-      TrSafe('actionbar.flow_marshal', 'Pengarah Alur'), AFreeMarshal]);
+      TrSafe('actionbar.flow_marshal', 'Pengarah Alur', 'Flow Marshal'),
+      AFreeMarshal]);
   end;
 
   if FFirstSync or (AFreeMed <> FLastFreeMed) or (ATotalMed <> FLastTotalMed) then
@@ -308,7 +377,8 @@ begin
     FLastFreeMed := AFreeMed;
     FLastTotalMed := ATotalMed;
     btnMedicalTeam.Caption := Format('%s (%d)', [
-      TrSafe('actionbar.medical_team', 'Tim Medis'), AFreeMed]);
+      TrSafe('actionbar.medical_team', 'Tim Medis', 'Medical Team'),
+      AFreeMed]);
   end;
 
   if FFirstSync or (AFreeAmb <> FLastFreeAmb) or (ATotalAmb <> FLastTotalAmb) then
@@ -316,7 +386,8 @@ begin
     FLastFreeAmb := AFreeAmb;
     FLastTotalAmb := ATotalAmb;
     btnAmbulance.Caption := Format('%s (%d)', [
-      TrSafe('actionbar.ambulance', 'Ambulans'), AFreeAmb]);
+      TrSafe('actionbar.ambulance', 'Ambulans', 'Ambulance'),
+      AFreeAmb]);
     btnAmbulance.Enabled := ActiveOps and (AFreeAmb > 0);
   end;
 
@@ -326,7 +397,8 @@ begin
   begin
     FLastWater := AState.HydrationStock;
     btnHydration.Caption := Format('%s (-%d)', [
-      TrSafe('actionbar.hydration', 'Unit Hidrasi'), HYDRATION_ACT_COST]);
+      TrSafe('actionbar.hydration', 'Unit Hidrasi', 'Hydration Unit'),
+      HYDRATION_ACT_COST]);
     btnHydration.Enabled := ActiveOps and (AState.HydrationStock >= HYDRATION_ACT_COST);
   end;
 
@@ -437,4 +509,3 @@ begin
 end;
 
 end.
-

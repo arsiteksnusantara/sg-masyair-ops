@@ -198,6 +198,7 @@ object MainForm: TMainForm
       Caption = 'Application'
       object mnSelectScenario: TMenuItem
         Caption = 'Pilih Skenario... (S)'
+        OnClick = mnSelectScenarioClick
       end
       object Separator3: TMenuItem
         Caption = '-'
@@ -216,18 +217,25 @@ object MainForm: TMainForm
       end
       object mnTerminate: TMenuItem
         Caption = 'Exit'
+        OnClick = mnTerminateClick
       end
     end
     object MenuItem2: TMenuItem
       Caption = 'Help'
       object MenuItem3: TMenuItem
         Caption = 'Tutorial ID'
+        OnClick = MenuItem3Click
+      end
+      object mnTutorialEn: TMenuItem
+        Caption = 'Tutorial EN'
+        OnClick = mnTutorialEnClick
       end
       object Separator1: TMenuItem
         Caption = '-'
       end
       object mnAbout: TMenuItem
         Caption = 'About Me'
+        OnClick = mnAboutClick
       end
     end
   end

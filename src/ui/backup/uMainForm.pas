@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Types, Math, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, Buttons, LCLType, Menus,
+  StdCtrls, Buttons, LCLType, Menus,LCLIntf,  UnitAbout,
   uMasyairConst, uMasyairTypes, uConfigLoader, uLocaleManager,
   uSimEngine, uAudioManager, uLogbookStore, uThemePalette, uTopoLayout,
   uTopoHitTest, uTopoRenderer, uFrameTopBar, uFrameMaktabCard,
@@ -26,8 +26,10 @@ type
     MenuItem1: TMenuItem;
     MenuItem2: TMenuItem;
     MenuItem3: TMenuItem;
+    mnTutorialEn: TMenuItem;
     mnAbout: TMenuItem;
     mnExportLog: TMenuItem;
+    mnOpenLogbook: TMenuItem;
     mnSelectScenario: TMenuItem;
     mnTerminate: TMenuItem;
     mnToggleLog: TMenuItem;
@@ -51,6 +53,11 @@ type
     procedure FormDestroy(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
+    procedure MenuItem3Click( Sender: TObject) ;
+    procedure mnAboutClick( Sender: TObject) ;
+    procedure mnSelectScenarioClick( Sender: TObject) ;
+    procedure mnTerminateClick( Sender: TObject) ;
+    procedure mnTutorialEnClick( Sender: TObject) ;
     procedure pbMapMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
     procedure pbMapMouseLeave(Sender: TObject);
@@ -81,7 +88,6 @@ type
     FFrameDispatchLog: TFrameDispatchLog;
     FBtnToggleInspector: TSpeedButton;
     FBtnToggleLog: TSpeedButton;
-    FMnOpenLogbook: TMenuItem;
     FInspectorEnabled: Boolean;
 
     // Cache status lapangan untuk mendeteksi transisi eskalasi/pemulihan ke Log Radio
@@ -119,12 +125,14 @@ type
     function GetTargetNodeForAction: TNodeID; inline;
     function HasCriticalAlert: Boolean;
 
-    // Handler dari Frame UI
+    // Handler dari Frame UI & Menu Utama
     procedure HandleTogglePause(Sender: TObject);
     procedure HandleSpeedSelected(Sender: TObject; ASpeed: Integer);
     procedure HandleToggleMute(Sender: TObject);
     procedure HandleToggleLang(Sender: TObject);
     procedure HandleOpenGlossary(Sender: TObject);
+    procedure HandleOpenAbout(Sender: TObject);
+    procedure HandleTerminate(Sender: TObject);
 
     procedure HandleSelectMaktab(Sender: TObject; AMaktab: TMaktabID);
     procedure HandleToggleHighlightRisti(Sender: TObject; AMaktab: TMaktabID);
@@ -168,13 +176,10 @@ implementation
 {$R *.lfm}
 
 const
-  FIXED_SIM_STEP_MIN = 0.5;
   MAX_STEPS_PER_TICK = 12;
   MAX_TELEMETRY_PTS  = 600;
 
 procedure TMainForm.FormCreate(Sender: TObject);
-var
-  LogMenuIdx: Integer;
 begin
   FIsInitialized := False;
   FInModalDialog := False;
@@ -215,21 +220,15 @@ begin
 
   FLogbook := TLogbookStore.Create(FBaseDir);
 
-  // 3. Bangun & pasang seluruh Frame GUI
+  // 3. Bangun & pasang seluruh Frame GUI serta Menu Utama
   SetupFrames;
   mnSelectScenario.OnClick := @HandleOpenScenarioSelect;
   mnToggleLog.OnClick      := @HandleToggleDispatchLog;
   mnExportLog.OnClick      := @HandleExportDispatchLog;
-
-  // Item menu Buku Catatan dibuat dinamis agar uMainForm.lfm tidak perlu diubah
-  FMnOpenLogbook := TMenuItem.Create(Self);
-  FMnOpenLogbook.Name := 'mnOpenLogbook';
-  FMnOpenLogbook.OnClick := @HandleOpenLogbook;
-  LogMenuIdx := MenuItem1.IndexOf(mnExportLog);
-  if LogMenuIdx >= 0 then
-    MenuItem1.Insert(LogMenuIdx + 1, FMnOpenLogbook)
-  else
-    MenuItem1.Add(FMnOpenLogbook);
+  mnOpenLogbook.OnClick    := @HandleOpenLogbook;
+  mnTerminate.OnClick      := @HandleTerminate;
+ // MenuItem3.OnClick        := @HandleOpenGlossary;
+ // mnAbout.OnClick          := @HandleOpenAbout;
 
   ApplyTheme;
   RefreshLocaleAll;
@@ -257,6 +256,56 @@ begin
   pbMap.Invalidate;
 
   FAudio.StartAmbience(FEngine.State.Paused);
+end;
+
+procedure TMainForm.MenuItem3Click( Sender: TObject) ;
+begin
+  OpenDocument(ExtractFilePath(Application.ExeName) + 'asset/help/MasyairOps_TutorialID.pdf');
+end;
+
+procedure TMainForm.mnAboutClick( Sender: TObject) ;
+var
+  WasPaused, Chosen: Boolean;
+  FAbout : TFormAbout;
+begin
+  if FEngine = nil then
+    Exit;
+
+  PlayUISfx(sfxClick);
+  WasPaused := FEngine.State.Paused;
+  FEngine.SetPaused(True);
+  FAudio.SetPausedMode(True);
+  try
+  FAbout := TFormAbout.Create(self);
+  FAbout.ShowModal;
+  finally
+    begin
+        FAbout.Free;
+        FEngine.SetPaused(false);
+        FAudio.SetPausedMode(false);
+    end;
+
+
+  end;
+
+
+
+end;
+
+procedure TMainForm.mnSelectScenarioClick( Sender: TObject) ;
+begin
+
+end;
+
+procedure TMainForm.mnTerminateClick( Sender: TObject) ;
+begin
+   FormDestroy(sender);
+   Application.Terminate;
+end;
+
+procedure TMainForm.mnTutorialEnClick( Sender: TObject) ;
+begin
+    OpenDocument(ExtractFilePath(Application.ExeName) + 'asset/help/MasyairOps_TutorialEN.pdf');
 end;
 
 procedure TMainForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -417,31 +466,49 @@ end;
 procedure TMainForm.ApplyScenarioPreset(APreset: TScenarioPreset);
 var
   Mk: TMaktabID;
+  I: Integer;
 begin
   FActivePreset := APreset;
   FScenario := FBaseScenario;
+  // Salin array dinamis secara terpisah agar FBaseScenario tidak ikut termodifikasi
+  FScenario.Phases := Copy(FBaseScenario.Phases);
+  FScenario.TempCurve := Copy(FBaseScenario.TempCurve);
 
   case APreset of
     spExtremeHeat:
       begin
-        // Tekanan kenyamanan lebih ketat akibat suhu gurun ekstrem
+        // Suhu gurun lebih terik (+3.0°C), stok Air lebih ketat, stamina turun sedikit lebih cepat
+        for I := 0 to High(FScenario.TempCurve) do
+          FScenario.TempCurve[I].TempC := FScenario.TempCurve[I].TempC + 3.0;
+        FScenario.InitialHydration :=
+          Max(60, Round(FBaseScenario.InitialHydration * 0.80));
+        FScenario.GroupProfiles[gtRegular].OpenHeatStaminaLossPerHr :=
+          FBaseScenario.GroupProfiles[gtRegular].OpenHeatStaminaLossPerHr * 1.15;
+        FScenario.GroupProfiles[gtRisti].OpenHeatStaminaLossPerHr :=
+          FBaseScenario.GroupProfiles[gtRisti].OpenHeatStaminaLossPerHr * 1.15;
         FScenario.Nodes[ndArafah].ComfortCap :=
-          Max(60, Round(FBaseScenario.Nodes[ndArafah].ComfortCap * 0.90));
+          Max(60, Round(FBaseScenario.Nodes[ndArafah].ComfortCap * 0.92));
         FScenario.Nodes[ndMuzdalifah].ComfortCap :=
-          Max(50, Round(FBaseScenario.Nodes[ndMuzdalifah].ComfortCap * 0.90));
+          Max(55, Round(FBaseScenario.Nodes[ndMuzdalifah].ComfortCap * 0.92));
         FScenario.Nodes[ndMina].ComfortCap :=
-          Max(60, Round(FBaseScenario.Nodes[ndMina].ComfortCap * 0.90));
+          Max(120, Round(FBaseScenario.Nodes[ndMina].ComfortCap * 0.92));
       end;
     spFleetCrisis:
       begin
-        // Kapasitas kenyamanan ketat di titik kritis Muzdalifah & Mina
+        // PKO terbatas, kapasitas Z-M lebih ketat, lebih banyak bus lelah, & batas nyaman ketat
+        FScenario.InitialPKO :=
+          Max(55, Round(FBaseScenario.InitialPKO * 0.75));
+        FScenario.Corridors[crZM].ParallelCap :=
+          Max(5, FBaseScenario.Corridors[crZM].ParallelCap - 1);
+        FScenario.FatiguedBusCount :=
+          Min(INITIAL_ACTIVE_BUSES - 6, FBaseScenario.FatiguedBusCount + 3);
         FScenario.Nodes[ndMuzdalifah].ComfortCap :=
-          Max(45, Round(FBaseScenario.Nodes[ndMuzdalifah].ComfortCap * 0.80));
+          Max(55, Round(FBaseScenario.Nodes[ndMuzdalifah].ComfortCap * 0.85));
         FScenario.Nodes[ndMina].ComfortCap :=
-          Max(60, Round(FBaseScenario.Nodes[ndMina].ComfortCap * 0.82));
+          Max(120, Round(FBaseScenario.Nodes[ndMina].ComfortCap * 0.88));
         for Mk := Low(TMaktabID) to High(TMaktabID) do
           FScenario.Maktabs[Mk].MinaComfortCap :=
-            Max(12, Round(FBaseScenario.Maktabs[Mk].MinaComfortCap * 0.85));
+            Max(24, Round(FBaseScenario.Maktabs[Mk].MinaComfortCap * 0.88));
       end;
   end;
 end;
@@ -496,18 +563,22 @@ begin
   if FLocale.IsIndonesian then
   begin
     mnSelectScenario.Caption := 'Pilih Skenario... (S)';
-    mnToggleLog.Caption := 'Radio & Log Kronologi (L)';
-    mnExportLog.Caption := 'Ekspor Log Kronologi...';
-    if FMnOpenLogbook <> nil then
-      FMnOpenLogbook.Caption := 'Buku Catatan && Rekor... (B)';
+    mnToggleLog.Caption      := 'Radio && Log Kronologi (L)';
+    mnExportLog.Caption      := 'Ekspor Log Kronologi...';
+    mnOpenLogbook.Caption    := 'Buku Catatan && Rekor... (B)';
+    mnTerminate.Caption      := 'Keluar';
+    MenuItem3.Caption        := 'Panduan && Glosarium (F1)';
+    mnAbout.Caption          := 'Tentang Masyair Ops';
   end
   else
   begin
     mnSelectScenario.Caption := 'Select Scenario... (S)';
-    mnToggleLog.Caption := 'Field Radio & Dispatch Log (L)';
-    mnExportLog.Caption := 'Export Dispatch Log...';
-    if FMnOpenLogbook <> nil then
-      FMnOpenLogbook.Caption := 'Logbook && Best Records... (B)';
+    mnToggleLog.Caption      := 'Field Radio && Dispatch Log (L)';
+    mnExportLog.Caption      := 'Export Dispatch Log...';
+    mnOpenLogbook.Caption    := 'Logbook && Best Records... (B)';
+    mnTerminate.Caption      := 'Exit';
+    MenuItem3.Caption        := 'Guide && Glossary (F1)';
+    mnAbout.Caption          := 'About Masyair Ops';
   end;
 
   if FFrameTopBar <> nil then FFrameTopBar.RefreshLocale;
@@ -787,7 +858,7 @@ end;
 procedure TMainForm.tmrMainLoopTimer(Sender: TObject);
 var
   NowMs: QWord;
-  RealDeltaSec, GameMinPerSec: Double;
+  RealDeltaSec, GameMinPerSec, StepSizeMin: Double;
   Steps: Integer;
 begin
   if (not FIsInitialized) or FInModalDialog then
@@ -805,18 +876,19 @@ begin
   FAnimTimeSec := FAnimTimeSec + RealDeltaSec;
   FCurrentFPS := (FCurrentFPS * 0.85) + ((1.0 / RealDeltaSec) * 0.15);
 
-  // Langkah simulasi fixed-timestep saat tidak dijeda
+  // Langkah simulasi fixed-timestep saat tidak dijeda (selaras dengan app.ini)
   if (not FEngine.State.Paused) and (not FEngine.State.IsFinished) and
      (FEngine.State.ActiveEventIndex < 0) then
   begin
+    StepSizeMin := EnsureRange(FConfig.FixedStepGameMin, 0.25, 1.0);
     GameMinPerSec := FEngine.GetAdaptivePhaseRate * FEngine.State.SpeedMultiplier;
     FSimAccumMin := FSimAccumMin + (RealDeltaSec * GameMinPerSec);
 
     Steps := 0;
-    while (FSimAccumMin >= FIXED_SIM_STEP_MIN) and (Steps < MAX_STEPS_PER_TICK) do
+    while (FSimAccumMin >= StepSizeMin) and (Steps < MAX_STEPS_PER_TICK) do
     begin
-      FEngine.Step(FIXED_SIM_STEP_MIN);
-      FSimAccumMin := FSimAccumMin - FIXED_SIM_STEP_MIN;
+      FEngine.Step(StepSizeMin);
+      FSimAccumMin := FSimAccumMin - StepSizeMin;
       Inc(Steps);
       if FEngine.State.Paused or FEngine.State.IsFinished or
          (FEngine.State.ActiveEventIndex >= 0) then
@@ -908,19 +980,16 @@ begin
       htNode:
         begin
           FEngine.SelectNode(Hit.Node);
-          PlayUISfx(sfxClick);
           ShowInspectorNear(RectFToRect(FRenderer.Layout.NodeRects[Hit.Node]));
         end;
       htTentBlock:
         begin
           FEngine.SelectMaktab(Hit.Maktab);
-          PlayUISfx(sfxClick);
           ShowInspectorNear(RectFToRect(FRenderer.Layout.TentRects[Hit.Node, Hit.Maktab]));
         end;
       htCorridor:
         begin
           FEngine.SelectCorridor(Hit.Corridor);
-          PlayUISfx(sfxClick);
           ShowInspectorNear(Rect(X - 18, Y - 18, X + 18, Y + 18));
         end;
       htMururLane:
@@ -929,7 +998,6 @@ begin
           MsgTxt := FLocale.Tr(MsgKey);
           FFrameActionBar.ShowFeedback(MsgTxt, False);
           LogDispatch(slSafe, MsgTxt, skNode, ndMuzdalifah);
-          PlayUISfx(sfxRoutine);
         end;
     end;
     SyncAllUI(False);
@@ -953,7 +1021,6 @@ procedure TMainForm.btnFilterRistiClick(Sender: TObject);
 begin
   if FEngine <> nil then
   begin
-    PlayUISfx(sfxClick);
     FEngine.ToggleFilterRisti;
     SyncAllUI(False);
   end;
@@ -961,7 +1028,6 @@ end;
 
 procedure TMainForm.HandleTogglePause(Sender: TObject);
 begin
-  PlayUISfx(sfxClick);
   FEngine.TogglePause;
   FAudio.SetPausedMode(FEngine.State.Paused);
   SyncAllUI(False);
@@ -969,7 +1035,6 @@ end;
 
 procedure TMainForm.HandleSpeedSelected(Sender: TObject; ASpeed: Integer);
 begin
-  PlayUISfx(sfxClick);
   FEngine.SetSpeed(ASpeed);
   SyncAllUI(False);
 end;
@@ -1014,9 +1079,48 @@ begin
   end;
 end;
 
-procedure TMainForm.HandleSelectMaktab(Sender: TObject; AMaktab: TMaktabID);
+procedure TMainForm.HandleOpenAbout(Sender: TObject);
+var
+  WasPaused: Boolean;
+  TitleTxt, BodyTxt: string;
 begin
   PlayUISfx(sfxClick);
+  WasPaused := FEngine.State.Paused;
+  FEngine.SetPaused(True);
+  FAudio.SetPausedMode(True);
+  FInModalDialog := True;
+  try
+    if FLocale.IsIndonesian then
+    begin
+      TitleTxt := 'Tentang Masyair Ops';
+      BodyTxt := APP_NAME_DEFAULT + LineEnding +
+        'Versi: ' + APP_VERSION + LineEnding + LineEnding +
+        'Simulasi manajemen operasi pergerakan jemaah Armuzna ' +
+        '(Arafah - Muzdalifah - Mina).';
+    end
+    else
+    begin
+      TitleTxt := 'About Masyair Ops';
+      BodyTxt := 'Masyair Ops: Armuzna Operations Simulator' + LineEnding +
+        'Version: ' + APP_VERSION + LineEnding + LineEnding +
+        'Operations management simulation for Arafah - Muzdalifah - Mina pilgrim flows.';
+    end;
+    MessageDlg(TitleTxt, BodyTxt, mtInformation, [mbOK], 0);
+  finally
+    FInModalDialog := False;
+    FLastTickMs := GetTickCount64;
+    FEngine.SetPaused(WasPaused);
+    FAudio.SetPausedMode(WasPaused);
+  end;
+end;
+
+procedure TMainForm.HandleTerminate(Sender: TObject);
+begin
+  Close;
+end;
+
+procedure TMainForm.HandleSelectMaktab(Sender: TObject; AMaktab: TMaktabID);
+begin
   FEngine.SelectMaktab(AMaktab);
   ShowInspectorNear(GetSelectionAnchorRect);
   SyncAllUI(False);
@@ -1025,7 +1129,6 @@ end;
 procedure TMainForm.HandleToggleHighlightRisti(Sender: TObject;
   AMaktab: TMaktabID);
 begin
-  PlayUISfx(sfxClick);
   FEngine.ToggleHighlightRisti(AMaktab);
   SyncAllUI(False);
 end;
@@ -1037,7 +1140,6 @@ var
 begin
   if FEngine.AutoAddBusToSelected(SrcMk, DstMk, MsgKey) then
   begin
-    PlayUISfx(sfxRoutine);
     MsgTxt := FLocale.TrFmt(MsgKey, [MaktabIDToStr(SrcMk), MaktabIDToStr(DstMk)]);
     FFrameActionBar.ShowFeedback(MsgTxt, False);
     LogDispatch(slSafe, MsgTxt, skMaktab, ndMuzdalifah, crZM, DstMk);
@@ -1055,7 +1157,6 @@ var
   MsgKey, MsgTxt: string;
 begin
   FEngine.SetMururEnabled(not FEngine.State.MururEnabled, MsgKey);
-  PlayUISfx(sfxRoutine);
   MsgTxt := FLocale.Tr(MsgKey);
   FFrameActionBar.ShowFeedback(MsgTxt, False);
   LogDispatch(slSafe, MsgTxt, skNode, ndMuzdalifah);
@@ -1070,7 +1171,6 @@ begin
   Nd := GetTargetNodeForAction;
   if FEngine.DeployFlowMarshal(Nd, MsgKey) then
   begin
-    PlayUISfx(sfxRoutine);
     MsgTxt := FLocale.TrFmt(MsgKey, [FLocale.Tr(FScenario.Nodes[Nd].NameKey)]);
     FFrameActionBar.ShowFeedback(MsgTxt, False);
     LogDispatch(slSafe, MsgTxt, skNode, Nd);
@@ -1091,7 +1191,6 @@ begin
   Nd := GetTargetNodeForAction;
   if FEngine.DeployMedicalTeam(Nd, MsgKey) then
   begin
-    PlayUISfx(sfxRoutine);
     MsgTxt := FLocale.TrFmt(MsgKey, [FLocale.Tr(FScenario.Nodes[Nd].NameKey)]);
     FFrameActionBar.ShowFeedback(MsgTxt, False);
     LogDispatch(slSafe, MsgTxt, skNode, Nd);
@@ -1113,7 +1212,6 @@ begin
   Nd := GetTargetNodeForAction;
   if FEngine.DispatchAmbulance(Nd, ETAMin, MsgKey) then
   begin
-    PlayUISfx(sfxRoutine);
     MsgTxt := FLocale.TrFmt(MsgKey, [FLocale.Tr(FScenario.Nodes[Nd].NameKey), ETAMin]);
     FFrameActionBar.ShowFeedback(MsgTxt, False);
     LogDispatch(slSafe, MsgTxt, skNode, Nd);
@@ -1134,7 +1232,6 @@ begin
   Nd := GetTargetNodeForAction;
   if FEngine.ActivateHydration(Nd, MsgKey) then
   begin
-    PlayUISfx(sfxRoutine);
     MsgTxt := FLocale.TrFmt(MsgKey, [FLocale.Tr(FScenario.Nodes[Nd].NameKey)]);
     FFrameActionBar.ShowFeedback(MsgTxt, False);
     LogDispatch(slSafe, MsgTxt, skNode, Nd);
@@ -1153,7 +1250,6 @@ var
 begin
   if FEngine.ExecutePKOAction(AAction, MsgKey) then
   begin
-    PlayUISfx(sfxRoutine);
     MsgTxt := FLocale.Tr(MsgKey);
     FFrameActionBar.ShowFeedback(MsgTxt, False);
     LogDispatch(slCaution, '[PKO] ' + MsgTxt);
@@ -1168,7 +1264,6 @@ end;
 
 procedure TMainForm.HandleNotifyClick(Sender: TObject; const ACard: TNotifyCard);
 begin
-  PlayUISfx(sfxClick);
   case ACard.TargetKind of
     skNode:     FEngine.SelectNode(ACard.TargetNode);
     skCorridor: FEngine.SelectCorridor(ACard.TargetCorridor);
@@ -1180,7 +1275,6 @@ end;
 
 procedure TMainForm.HandleInspectorClose(Sender: TObject);
 begin
-  PlayUISfx(sfxClick);
   if FEngine <> nil then
     FEngine.ClearSelection;
   SyncAllUI(False);
@@ -1307,7 +1401,6 @@ begin
   if (FEngine = nil) or (AEntry.TargetKind = skNone) then
     Exit;
 
-  PlayUISfx(sfxClick);
   case AEntry.TargetKind of
     skNode:     FEngine.SelectNode(AEntry.TargetNode);
     skCorridor: FEngine.SelectCorridor(AEntry.TargetCorridor);
@@ -1380,7 +1473,6 @@ begin
       FLocale, FConfig);
     if ChoiceIdx >= 0 then
     begin
-      PlayUISfx(sfxClick);
       FEngine.ResolveActiveEvent(ChoiceIdx, PKODelta, WaterDelta);
       if FLocale.IsIndonesian then
         ChoiceText := EvtDef.Choices[ChoiceIdx].LabelID
@@ -1473,6 +1565,7 @@ begin
       if (FCrisisSnapshotJSON <> '') and
          FEngine.RestoreSnapshotJSON(FCrisisSnapshotJSON) then
       begin
+        SetLength(FTelemetry, 0);
         if FFrameQualityChart <> nil then
           FFrameQualityChart.ClearSamples;
         ResetStatusTrackers;
