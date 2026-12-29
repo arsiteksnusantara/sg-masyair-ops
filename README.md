@@ -70,7 +70,7 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
 3. Run **Run → Build** (`Shift+F9`) to compile, then **Run → Run** (`F9`) to launch the simulation.
 
 ## Release
-
+[Release v.01](https://github.com/arsiteksnusantara/sg-masyair-ops/releases/tag/Release0.1)
 
 ## License
 
