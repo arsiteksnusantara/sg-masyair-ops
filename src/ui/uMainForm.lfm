@@ -1,0 +1,234 @@
+object MainForm: TMainForm
+  Left = 180
+  Height = 720
+  Top = 100
+  Width = 1280
+  Caption = 'Masyair Ops: Simulasi Operator Armuzna'
+  ClientHeight = 720
+  ClientWidth = 1280
+  Color = 15134706
+  Constraints.MinHeight = 640
+  Constraints.MinWidth = 1024
+  KeyPreview = True
+  Menu = MainMenu1
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  WindowState = wsMaximized
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  object pnlTopHost: TPanel
+    Left = 0
+    Height = 52
+    Top = 0
+    Width = 1280
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15528950
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+  end
+  object pnlSidebar: TPanel
+    Left = 0
+    Height = 668
+    Top = 52
+    Width = 229
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 668
+    ClientWidth = 229
+    Color = 15528950
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object shpSidebarRight: TShape
+      Left = 228
+      Height = 628
+      Top = 40
+      Width = 1
+      Align = alRight
+      Brush.Color = 12767189
+      Pen.Color = 12767189
+    end
+    object pnlSidebarHeader: TPanel
+      Left = 0
+      Height = 40
+      Top = 0
+      Width = 229
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 40
+      ClientWidth = 229
+      Color = 15528950
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblSidebarTitle: TLabel
+        Left = 12
+        Height = 15
+        Top = 12
+        Width = 97
+        Caption = 'MAKTAB SEKTOR'
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object btnResetSession: TSpeedButton
+        Left = 167
+        Height = 24
+        Top = 8
+        Width = 24
+        Anchors = [akTop, akRight]
+        Caption = 'R'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ShowHint = True
+        ParentFont = False
+        ParentShowHint = False
+        OnClick = btnResetSessionClick
+      end
+      object btnFilterRisti: TSpeedButton
+        Left = 195
+        Height = 24
+        Top = 8
+        Width = 24
+        AllowAllUp = True
+        Anchors = [akTop, akRight]
+        Caption = 'F'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        GroupIndex = 1
+        ShowHint = True
+        ParentFont = False
+        ParentShowHint = False
+        OnClick = btnFilterRistiClick
+      end
+    end
+  end
+  object pnlMainArea: TPanel
+    Left = 229
+    Height = 668
+    Top = 52
+    Width = 1051
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 668
+    ClientWidth = 1051
+    Color = 15397879
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object pnlActionHost: TPanel
+      Left = 0
+      Height = 104
+      Top = 564
+      Width = 1051
+      Align = alBottom
+      BevelOuter = bvNone
+      BorderWidth = 10
+      Color = 15397879
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+    end
+    object pnlLogHost: TPanel
+      Left = 0
+      Height = 152
+      Top = 412
+      Width = 1051
+      Align = alBottom
+      BevelOuter = bvNone
+      BorderWidth = 10
+      Color = 15397879
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      Visible = False
+    end
+    object pnlMapHost: TPanel
+      Left = 0
+      Height = 412
+      Top = 0
+      Width = 1051
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 412
+      ClientWidth = 1051
+      Color = 15397879
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object pbMap: TPaintBox
+        Left = 0
+        Height = 412
+        Top = 0
+        Width = 1051
+        Align = alClient
+        OnMouseDown = pbMapMouseDown
+        OnMouseLeave = pbMapMouseLeave
+        OnMouseMove = pbMapMouseMove
+        OnPaint = pbMapPaint
+        OnResize = pbMapResize
+      end
+    end
+  end
+  object tmrMainLoop: TTimer
+    Enabled = False
+    Interval = 33
+    OnTimer = tmrMainLoopTimer
+    Left = 264
+    Top = 76
+  end
+  object MainMenu1: TMainMenu
+    Left = 523
+    Top = 495
+    object MenuItem1: TMenuItem
+      Caption = 'Application'
+      object mnSelectScenario: TMenuItem
+        Caption = 'Pilih Skenario... (S)'
+      end
+      object Separator3: TMenuItem
+        Caption = '-'
+      end
+      object mnToggleLog: TMenuItem
+        Caption = 'Radio & Log Kronologi (L)'
+      end
+      object mnExportLog: TMenuItem
+        Caption = 'Ekspor Log Kronologi...'
+      end
+      object mnOpenLogbook: TMenuItem
+        Caption = 'Buku Catatan && Rekor... (B)'
+      end
+      object Separator2: TMenuItem
+        Caption = '-'
+      end
+      object mnTerminate: TMenuItem
+        Caption = 'Exit'
+      end
+    end
+    object MenuItem2: TMenuItem
+      Caption = 'Help'
+      object MenuItem3: TMenuItem
+        Caption = 'Tutorial ID'
+      end
+      object Separator1: TMenuItem
+        Caption = '-'
+      end
+      object mnAbout: TMenuItem
+        Caption = 'About Me'
+      end
+    end
+  end
+end

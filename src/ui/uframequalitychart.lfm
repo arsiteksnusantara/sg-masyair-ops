@@ -1,0 +1,157 @@
+object FrameQualityChart: TFrameQualityChart
+  Left = 0
+  Height = 148
+  Top = 0
+  Width = 204
+  ClientHeight = 148
+  ClientWidth = 204
+  Color = 14872565
+  ParentBackground = False
+  ParentColor = False
+  TabOrder = 0
+  DesignLeft = 240
+  DesignTop = 180
+  object pnlBorder: TPanel
+    Left = 0
+    Height = 148
+    Top = 0
+    Width = 204
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 148
+    ClientWidth = 204
+    Color = 11978962
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object pnlCard: TPanel
+      Left = 1
+      Height = 146
+      Top = 1
+      Width = 202
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 146
+      ClientWidth = 202
+      Color = 16251900
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblTitle: TLabel
+        Left = 10
+        Height = 15
+        Top = 8
+        Width = 96
+        Caption = 'TREN KUALITAS'
+        Font.Color = 2762531
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblScore: TLabel
+        Left = 146
+        Height = 15
+        Top = 8
+        Width = 46
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = '100'
+        Font.Color = 7773277
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object pbChart: TPaintBox
+        Left = 10
+        Height = 92
+        Top = 28
+        Width = 182
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        OnPaint = pbChartPaint
+      end
+      object pnlLegend: TPanel
+        Left = 10
+        Height = 20
+        Top = 123
+        Width = 182
+        Anchors = [akLeft, akRight, akBottom]
+        BevelOuter = bvNone
+        ClientHeight = 20
+        ClientWidth = 182
+        Color = 16251900
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object shpLegWor: TShape
+          Left = 0
+          Height = 6
+          Top = 7
+          Width = 8
+          Brush.Color = 11041339
+          Pen.Color = 11041339
+          Shape = stRoundRect
+        end
+        object lblLegendWor: TLabel
+          Left = 11
+          Height = 13
+          Top = 3
+          Width = 36
+          Caption = 'Ibadah'
+          Font.Color = 6446679
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object shpLegSaf: TShape
+          Left = 60
+          Height = 6
+          Top = 7
+          Width = 8
+          Brush.Color = 7773277
+          Pen.Color = 7773277
+          Shape = stRoundRect
+        end
+        object lblLegendSaf: TLabel
+          Left = 71
+          Height = 13
+          Top = 3
+          Width = 30
+          Caption = 'Aman'
+          Font.Color = 6446679
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object shpLegEff: TShape
+          Left = 116
+          Height = 6
+          Top = 7
+          Width = 8
+          Brush.Color = 5550038
+          Pen.Color = 5550038
+          Shape = stRoundRect
+        end
+        object lblLegendEff: TLabel
+          Left = 127
+          Height = 13
+          Top = 3
+          Width = 34
+          Caption = 'Efisien'
+          Font.Color = 6446679
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+    end
+  end
+end

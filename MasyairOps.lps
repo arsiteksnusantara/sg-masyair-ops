@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="MasyairOps.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="3"/>
+        <CursorPos Y="29"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="MainForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="10"/>
+        <TopLine Value="1520"/>
+        <CursorPos X="5" Y="1546"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uFrameTopBar.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameTopBar"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UsageCount Value="28"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uFrameMaktabCard.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameMaktabCard"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <EditorIndex Value="3"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uFrameActionBar.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameActionBar"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UsageCount Value="28"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uFrameNotifyStack.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameNotifyStack"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <EditorIndex Value="24"/>
+        <TopLine Value="171"/>
+        <CursorPos X="16" Y="183"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uFormEventDialog.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormEventDialog"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="25"/>
+        <TopLine Value="454"/>
+        <CursorPos X="5" Y="481"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uFormDebrief.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormDebrief"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UsageCount Value="28"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\render\uTopoLayout.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="23"/>
+        <TopLine Value="463"/>
+        <CursorPos X="5" Y="490"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\render\uTopoHitTest.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UsageCount Value="28"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\render\uTopoRenderer.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="1627"/>
+        <CursorPos X="5" Y="1654"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\core\uSimEngine.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="16"/>
+        <TopLine Value="1911"/>
+        <CursorPos X="10" Y="1924"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\core\uMetricsCalculator.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UsageCount Value="28"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\core\uEventDirector.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="21"/>
+        <TopLine Value="1088"/>
+        <CursorPos X="5" Y="1115"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\data\uRepoSQLite.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UsageCount Value="28"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\i18n\uLocaleManager.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="15"/>
+        <TopLine Value="330"/>
+        <CursorPos X="22" Y="347"/>
+        <UsageCount Value="28"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\render\uThemePalette.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="17"/>
+        <TopLine Value="392"/>
+        <CursorPos X="5" Y="419"/>
+        <UsageCount Value="27"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\audio\bass.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="BASS"/>
+        <EditorIndex Value="22"/>
+        <TopLine Value="263"/>
+        <CursorPos X="5" Y="290"/>
+        <UsageCount Value="25"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\audio\uAudioManager.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="18"/>
+        <TopLine Value="412"/>
+        <CursorPos X="5" Y="439"/>
+        <UsageCount Value="25"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\core\uMasyairConst.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="25"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\core\uMasyairTypes.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="25"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\core\uSnapshotJSON.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="25"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\data\uConfigLoader.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="14"/>
+        <TopLine Value="205"/>
+        <CursorPos X="29" Y="219"/>
+        <UsageCount Value="25"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\data\uSchemaSQLite.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="25"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uframeinspector.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameInspector"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UnitName Value="uFrameInspector"/>
+        <EditorIndex Value="19"/>
+        <TopLine Value="582"/>
+        <CursorPos X="5" Y="608"/>
+        <UsageCount Value="23"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uframedispatchlog.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameDispatchLog"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UnitName Value="uFrameDispatchLog"/>
+        <EditorIndex Value="8"/>
+        <TopLine Value="379"/>
+        <CursorPos X="5" Y="405"/>
+        <UsageCount Value="22"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uformscenarioselect.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormScenarioSelect"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="uFormScenarioSelect"/>
+        <EditorIndex Value="11"/>
+        <TopLine Value="314"/>
+        <CursorPos X="5" Y="342"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\render\utopodesertfx.pas"/>
+        <UnitName Value="uTopoDesertFX"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="621"/>
+        <CursorPos X="5" Y="648"/>
+        <UsageCount Value="22"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\data\uSnapshotJSON.pas"/>
+        <UsageCount Value="20"/>
+      </Unit>
+      <Unit>
+        <Filename Value="D:\LazarusFPC\components\cxc\source\CListView.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="1830"/>
+        <CursorPos X="59" Y="1843"/>
+        <UsageCount Value="10"/>
+      </Unit>
+      <Unit>
+        <Filename Value="D:\LazarusFPC\lcl\shellctrls.pas"/>
+        <UnitName Value="ShellCtrls"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="2000"/>
+        <CursorPos X="22" Y="2001"/>
+        <UsageCount Value="10"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uframeinspector.lfm"/>
+        <EditorIndex Value="20"/>
+        <TopLine Value="169"/>
+        <CursorPos X="4" Y="196"/>
+        <UsageCount Value="12"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uframedispatchlog.lfm"/>
+        <EditorIndex Value="9"/>
+        <TopLine Value="126"/>
+        <CursorPos X="4" Y="153"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uMainForm.lfm"/>
+        <EditorIndex Value="13"/>
+        <TopLine Value="207"/>
+        <CursorPos X="4" Y="234"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uformscenarioselect.lfm"/>
+        <EditorIndex Value="12"/>
+        <TopLine Value="400"/>
+        <CursorPos X="4" Y="427"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uframequalitychart.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameQualityChart"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UnitName Value="uFrameQualityChart"/>
+        <EditorIndex Value="6"/>
+        <TopLine Value="284"/>
+        <CursorPos X="5" Y="310"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uframequalitychart.lfm"/>
+        <EditorIndex Value="7"/>
+        <TopLine Value="130"/>
+        <CursorPos X="4" Y="157"/>
+        <UsageCount Value="10"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\data\ulogbookstore.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="uLogbookStore"/>
+        <EditorIndex Value="4"/>
+        <TopLine Value="286"/>
+        <CursorPos X="5" Y="313"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uformlogbook.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormLogbook"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="uFormLogbook"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="647"/>
+        <CursorPos X="5" Y="673"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ui\uformlogbook.lfm"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="738"/>
+        <CursorPos X="4" Y="765"/>
+        <UsageCount Value="10"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="29">
+      <Position>
+        <Filename Value="src\ui\uframedispatchlog.lfm"/>
+        <Caret Line="8" Column="51"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uframedispatchlog.lfm"/>
+        <Caret Line="153" Column="4" TopLine="126"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.lfm"/>
+        <Caret Line="15" Column="47"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="1042" Column="22" TopLine="1034"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uformscenarioselect.pas"/>
+        <Caret Line="342" Column="5" TopLine="316"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uformscenarioselect.lfm"/>
+        <Caret Line="8" Column="59"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uformscenarioselect.lfm"/>
+        <Caret Line="427" Column="4" TopLine="400"/>
+      </Position>
+      <Position>
+        <Filename Value="MasyairOps.lpr"/>
+        <Caret Line="27" TopLine="2"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.lfm"/>
+        <Caret Line="213" Column="41" TopLine="198"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="1340" Column="31" TopLine="1333"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.lfm"/>
+        <Caret Line="208" Column="40" TopLine="204"/>
+      </Position>
+      <Position>
+        <Filename Value="src\render\uThemePalette.pas"/>
+        <Caret Line="365" Column="66" TopLine="365"/>
+      </Position>
+      <Position>
+        <Filename Value="src\render\uTopoRenderer.pas"/>
+        <Caret Line="245" Column="65" TopLine="240"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uframequalitychart.pas"/>
+        <Caret Line="310" Column="5" TopLine="284"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uframequalitychart.lfm"/>
+        <Caret Line="8" Column="55"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uframequalitychart.lfm"/>
+        <Caret Line="157" Column="4" TopLine="130"/>
+      </Position>
+      <Position>
+        <Filename Value="MasyairOps.lpr"/>
+        <Caret Line="27" TopLine="2"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uframequalitychart.pas"/>
+        <Caret Line="310" Column="5" TopLine="284"/>
+      </Position>
+      <Position>
+        <Filename Value="MasyairOps.lpr"/>
+        <Caret Line="28" TopLine="2"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="1429" Column="37" TopLine="1427"/>
+      </Position>
+      <Position>
+        <Filename Value="src\data\ulogbookstore.pas"/>
+        <Caret Line="313" Column="5" TopLine="286"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uformlogbook.pas"/>
+        <Caret Line="673" Column="5" TopLine="647"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uformlogbook.lfm"/>
+        <Caret Line="8" Column="50"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uformlogbook.lfm"/>
+        <Caret Line="765" Column="4" TopLine="738"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="1456" Column="34" TopLine="1449"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.lfm"/>
+        <Caret Line="216" Column="37" TopLine="204"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.lfm"/>
+        <Caret Line="204" Column="40" TopLine="197"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.lfm"/>
+        <Caret Line="234" Column="4" TopLine="207"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="499" Column="63" TopLine="497"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="1546" Column="5" TopLine="1520"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

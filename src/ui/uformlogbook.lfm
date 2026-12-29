@@ -1,0 +1,779 @@
+object FormLogbook: TFormLogbook
+  Left = 250
+  Height = 540
+  Top = 140
+  Width = 780
+  BorderStyle = bsDialog
+  Caption = 'Buku Catatan Operasi & Rekor Terbaik'
+  ClientHeight = 540
+  ClientWidth = 780
+  Color = 14872565
+  KeyPreview = True
+  Position = poOwnerFormCenter
+  LCLVersion = '4.8.0.0'
+  OnKeyDown = FormKeyDown
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 62
+    Top = 0
+    Width = 780
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 62
+    ClientWidth = 780
+    Color = 16251900
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblHeaderTitle: TLabel
+      Left = 16
+      Height = 20
+      Top = 12
+      Width = 317
+      Caption = 'BUKU CATATAN OPERASI & REKOR TERBAIK'
+      Font.Color = 2762531
+      Font.Height = -15
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      ShowAccelChar = False
+    end
+    object lblHeaderSub: TLabel
+      Left = 16
+      Height = 15
+      Top = 36
+      Width = 748
+      AutoSize = False
+      Caption = 'Total sesi tercatat: 0'
+      Font.Color = 6446679
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      ParentColor = False
+      ParentFont = False
+      ShowAccelChar = False
+    end
+  end
+  object shpHeaderBot: TShape
+    Left = 0
+    Height = 1
+    Top = 62
+    Width = 780
+    Align = alTop
+    Brush.Color = 11978962
+    Pen.Color = 11978962
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Height = 428
+    Top = 63
+    Width = 780
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 428
+    ClientWidth = 780
+    Color = 14872565
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblBestTitle: TLabel
+      Left = 16
+      Height = 13
+      Top = 10
+      Width = 174
+      Caption = 'REKOR TERTINGGI PER SKENARIO'
+      Font.Color = 6446679
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      ShowAccelChar = False
+    end
+    object pnlBestBorder0: TPanel
+      Left = 16
+      Height = 82
+      Top = 29
+      Width = 241
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 82
+      ClientWidth = 241
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlBestCard0: TPanel
+        Left = 1
+        Height = 80
+        Top = 1
+        Width = 239
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 80
+        ClientWidth = 239
+        Color = 16251900
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object pnlBestAccent0: TPanel
+          Left = 0
+          Height = 80
+          Top = 0
+          Width = 5
+          Align = alLeft
+          BevelOuter = bvNone
+          Color = 7773277
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+        end
+        object lblBestName0: TLabel
+          Left = 12
+          Height = 17
+          Top = 8
+          Width = 152
+          AutoSize = False
+          Caption = '1. Operasi Standar'
+          Font.Color = 2762531
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+        end
+        object lblBestScore0: TLabel
+          Left = 166
+          Height = 24
+          Top = 6
+          Width = 64
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '--'
+          Font.Color = 8947071
+          Font.Height = -18
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblBestOutcome0: TLabel
+          Left = 12
+          Height = 15
+          Top = 29
+          Width = 150
+          AutoSize = False
+          Caption = 'BELUM ADA'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblBestStats0: TLabel
+          Left = 12
+          Height = 16
+          Top = 52
+          Width = 218
+          AutoSize = False
+          Caption = 'Belum ada catatan rekor'
+          Font.Color = 6446679
+          Font.Height = -11
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+    end
+    object pnlBestBorder1: TPanel
+      Left = 269
+      Height = 82
+      Top = 29
+      Width = 241
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 82
+      ClientWidth = 241
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object pnlBestCard1: TPanel
+        Left = 1
+        Height = 80
+        Top = 1
+        Width = 239
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 80
+        ClientWidth = 239
+        Color = 16251900
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object pnlBestAccent1: TPanel
+          Left = 0
+          Height = 80
+          Top = 0
+          Width = 5
+          Align = alLeft
+          BevelOuter = bvNone
+          Color = 4157137
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+        end
+        object lblBestName1: TLabel
+          Left = 12
+          Height = 17
+          Top = 8
+          Width = 152
+          AutoSize = False
+          Caption = '2. Cuaca Ekstrem'
+          Font.Color = 2762531
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+        end
+        object lblBestScore1: TLabel
+          Left = 166
+          Height = 24
+          Top = 6
+          Width = 64
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '--'
+          Font.Color = 8947071
+          Font.Height = -18
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblBestOutcome1: TLabel
+          Left = 12
+          Height = 15
+          Top = 29
+          Width = 150
+          AutoSize = False
+          Caption = 'BELUM ADA'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblBestStats1: TLabel
+          Left = 12
+          Height = 16
+          Top = 52
+          Width = 218
+          AutoSize = False
+          Caption = 'Belum ada catatan rekor'
+          Font.Color = 6446679
+          Font.Height = -11
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+    end
+    object pnlBestBorder2: TPanel
+      Left = 522
+      Height = 82
+      Top = 29
+      Width = 241
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 82
+      ClientWidth = 241
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object pnlBestCard2: TPanel
+        Left = 1
+        Height = 80
+        Top = 1
+        Width = 239
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 80
+        ClientWidth = 239
+        Color = 16251900
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object pnlBestAccent2: TPanel
+          Left = 0
+          Height = 80
+          Top = 0
+          Width = 5
+          Align = alLeft
+          BevelOuter = bvNone
+          Color = 4539829
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+        end
+        object lblBestName2: TLabel
+          Left = 12
+          Height = 17
+          Top = 8
+          Width = 152
+          AutoSize = False
+          Caption = '3. Krisis Armada'
+          Font.Color = 2762531
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+        end
+        object lblBestScore2: TLabel
+          Left = 166
+          Height = 24
+          Top = 6
+          Width = 64
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '--'
+          Font.Color = 8947071
+          Font.Height = -18
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblBestOutcome2: TLabel
+          Left = 12
+          Height = 15
+          Top = 29
+          Width = 150
+          AutoSize = False
+          Caption = 'BELUM ADA'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblBestStats2: TLabel
+          Left = 12
+          Height = 16
+          Top = 52
+          Width = 218
+          AutoSize = False
+          Caption = 'Belum ada catatan rekor'
+          Font.Color = 6446679
+          Font.Height = -11
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+    end
+    object lblBadgesTitle: TLabel
+      Left = 16
+      Height = 13
+      Top = 122
+      Width = 186
+      Caption = 'LENCANA PENCAPAIAN OPERATOR'
+      Font.Color = 6446679
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      ShowAccelChar = False
+    end
+    object pnlBadgeBorder0: TPanel
+      Left = 16
+      Height = 42
+      Top = 141
+      Width = 143
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 42
+      ClientWidth = 143
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 3
+      object pnlBadge0: TPanel
+        Left = 1
+        Height = 40
+        Top = 1
+        Width = 141
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 40
+        ClientWidth = 141
+        Color = 14872565
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object shpBadgeDot0: TShape
+          Left = 8
+          Height = 10
+          Top = 15
+          Width = 10
+          Shape = stCircle
+        end
+        object lblBadgeText0: TLabel
+          Left = 24
+          Height = 32
+          Top = 4
+          Width = 110
+          AutoSize = False
+          Caption = 'Zero Missed Wukuf'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+          WordWrap = True
+        end
+      end
+    end
+    object pnlBadgeBorder1: TPanel
+      Left = 167
+      Height = 42
+      Top = 141
+      Width = 143
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 42
+      ClientWidth = 143
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 4
+      object pnlBadge1: TPanel
+        Left = 1
+        Height = 40
+        Top = 1
+        Width = 141
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 40
+        ClientWidth = 141
+        Color = 14872565
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object shpBadgeDot1: TShape
+          Left = 8
+          Height = 10
+          Top = 15
+          Width = 10
+          Shape = stCircle
+        end
+        object lblBadgeText1: TLabel
+          Left = 24
+          Height = 32
+          Top = 4
+          Width = 110
+          AutoSize = False
+          Caption = 'Penjaga Risti'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+          WordWrap = True
+        end
+      end
+    end
+    object pnlBadgeBorder2: TPanel
+      Left = 318
+      Height = 42
+      Top = 141
+      Width = 143
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 42
+      ClientWidth = 143
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 5
+      object pnlBadge2: TPanel
+        Left = 1
+        Height = 40
+        Top = 1
+        Width = 141
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 40
+        ClientWidth = 141
+        Color = 14872565
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object shpBadgeDot2: TShape
+          Left = 8
+          Height = 10
+          Top = 15
+          Width = 10
+          Shape = stCircle
+        end
+        object lblBadgeText2: TLabel
+          Left = 24
+          Height = 32
+          Top = 4
+          Width = 110
+          AutoSize = False
+          Caption = 'Penakluk Panas'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+          WordWrap = True
+        end
+      end
+    end
+    object pnlBadgeBorder3: TPanel
+      Left = 469
+      Height = 42
+      Top = 141
+      Width = 143
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 42
+      ClientWidth = 143
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 6
+      object pnlBadge3: TPanel
+        Left = 1
+        Height = 40
+        Top = 1
+        Width = 141
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 40
+        ClientWidth = 141
+        Color = 14872565
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object shpBadgeDot3: TShape
+          Left = 8
+          Height = 10
+          Top = 15
+          Width = 10
+          Shape = stCircle
+        end
+        object lblBadgeText3: TLabel
+          Left = 24
+          Height = 32
+          Top = 4
+          Width = 110
+          AutoSize = False
+          Caption = 'Penakluk Krisis Armada'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+          WordWrap = True
+        end
+      end
+    end
+    object pnlBadgeBorder4: TPanel
+      Left = 620
+      Height = 42
+      Top = 141
+      Width = 143
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 42
+      ClientWidth = 143
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 7
+      object pnlBadge4: TPanel
+        Left = 1
+        Height = 40
+        Top = 1
+        Width = 141
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 40
+        ClientWidth = 141
+        Color = 14872565
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object shpBadgeDot4: TShape
+          Left = 8
+          Height = 10
+          Top = 15
+          Width = 10
+          Shape = stCircle
+        end
+        object lblBadgeText4: TLabel
+          Left = 24
+          Height = 32
+          Top = 4
+          Width = 110
+          AutoSize = False
+          Caption = 'Komandan Optimal'
+          Font.Color = 8947071
+          Font.Height = -10
+          Font.Name = 'Segoe UI'
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          ShowAccelChar = False
+          WordWrap = True
+        end
+      end
+    end
+    object lblHistoryTitle: TLabel
+      Left = 16
+      Height = 13
+      Top = 194
+      Width = 119
+      Caption = 'RIWAYAT SESI OPERASI'
+      Font.Color = 6446679
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      ShowAccelChar = False
+    end
+    object pnlHistoryBorder: TPanel
+      Left = 16
+      Height = 202
+      Top = 213
+      Width = 747
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 202
+      ClientWidth = 747
+      Color = 11978962
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 8
+      object lblEmptyHint: TLabel
+        Left = 1
+        Height = 200
+        Top = 1
+        Width = 745
+        Align = alClient
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'Belum ada sesi selesai yang tercatat.'
+        Color = 16251900
+        Font.Color = 8947071
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+      end
+      object sgHistory: TStringGrid
+        Left = 1
+        Height = 200
+        Top = 1
+        Width = 745
+        Align = alClient
+        AlternateColor = 14872565
+        AutoFillColumns = True
+        BorderStyle = bsNone
+        Color = 16251900
+        ColCount = 10
+        DefaultRowHeight = 24
+        FixedCols = 0
+        GridLineColor = 11978962
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect, goSmoothScroll]
+        RowCount = 2
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+        Visible = False
+        OnPrepareCanvas = sgHistoryPrepareCanvas
+        ColWidths = (
+          75
+          75
+          75
+          75
+          75
+          74
+          74
+          74
+          74
+          74
+        )
+      end
+    end
+  end
+  object shpFooterTop: TShape
+    Left = 0
+    Height = 1
+    Top = 491
+    Width = 780
+    Align = alBottom
+    Brush.Color = 11978962
+    Pen.Color = 11978962
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 48
+    Top = 492
+    Width = 780
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 48
+    ClientWidth = 780
+    Color = 14872565
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object btnClear: TButton
+      Left = 16
+      Height = 28
+      Top = 10
+      Width = 120
+      Caption = 'Hapus Riwayat'
+      TabOrder = 1
+      OnClick = btnClearClick
+    end
+    object btnClose: TButton
+      Left = 673
+      Height = 28
+      Top = 10
+      Width = 90
+      Anchors = [akTop, akRight]
+      Cancel = True
+      Caption = 'Tutup'
+      Default = True
+      TabOrder = 0
+      OnClick = btnCloseClick
+    end
+  end
+end

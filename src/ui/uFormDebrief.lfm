@@ -1,0 +1,613 @@
+object FormDebrief: TFormDebrief
+  Left = 320
+  Height = 560
+  Top = 140
+  Width = 640
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Evaluasi Operasi Armuzna'
+  ClientHeight = 560
+  ClientWidth = 640
+  Color = 15528940
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  Position = poOwnerFormCenter
+  LCLVersion = '3.4.0.0'
+  object pnlRoot: TPanel
+    Left = 0
+    Height = 560
+    Top = 0
+    Width = 640
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 640
+    Color = 15528940
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object pnlHeader: TPanel
+      Left = 0
+      Height = 84
+      Top = 0
+      Width = 640
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 84
+      ClientWidth = 640
+      Color = 16317436
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlHeaderAccent: TPanel
+        Left = 0
+        Height = 84
+        Top = 0
+        Width = 6
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 7773277
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+      end
+      object lblOutcomeBadge: TLabel
+        Left = 20
+        Height = 15
+        Top = 14
+        Width = 112
+        Caption = 'OPERASI OPTIMAL'
+        Font.Color = 7773277
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblTitle: TLabel
+        Left = 20
+        Height = 40
+        Top = 33
+        Width = 460
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = False
+        Caption = 'Seluruh Rombongan Terkendali & Ibadah Sah'
+        Font.Color = 2762531
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+      object lblFinalScoreTitle: TLabel
+        Left = 510
+        Height = 15
+        Top = 14
+        Width = 110
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'SKOR AKHIR'
+        Font.Color = 6840922
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblFinalScore: TLabel
+        Left = 510
+        Height = 36
+        Top = 32
+        Width = 110
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = '90.0'
+        Font.Color = 7773277
+        Font.Height = -28
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object shpHeaderSep: TShape
+      Left = 0
+      Height = 1
+      Top = 84
+      Width = 640
+      Align = alTop
+      Brush.Color = 12767189
+      Pen.Color = 12767189
+    end
+    object pnlScores: TPanel
+      Left = 18
+      Height = 48
+      Top = 98
+      Width = 604
+      Anchors = [akTop, akLeft, akRight]
+      BevelOuter = bvNone
+      ClientHeight = 48
+      ClientWidth = 604
+      Color = 15528940
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblWorshipTitle: TLabel
+        Left = 0
+        Height = 15
+        Top = 4
+        Width = 98
+        Caption = 'Ketepatan Ibadah'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblWorshipVal: TLabel
+        Left = 150
+        Height = 15
+        Top = 4
+        Width = 38
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '100'
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object shpWorshipBg: TShape
+        Left = 0
+        Height = 8
+        Top = 26
+        Width = 188
+        Brush.Color = 13227997
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object shpWorshipFill: TShape
+        Left = 0
+        Height = 8
+        Top = 26
+        Width = 188
+        Brush.Color = 7773277
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object lblSafetyTitle: TLabel
+        Left = 208
+        Height = 15
+        Top = 4
+        Width = 72
+        Caption = 'Keselamatan'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblSafetyVal: TLabel
+        Left = 358
+        Height = 15
+        Top = 4
+        Width = 38
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '84'
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object shpSafetyBg: TShape
+        Left = 208
+        Height = 8
+        Top = 26
+        Width = 188
+        Brush.Color = 13227997
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object shpSafetyFill: TShape
+        Left = 208
+        Height = 8
+        Top = 26
+        Width = 158
+        Brush.Color = 7773277
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object lblEfficiencyTitle: TLabel
+        Left = 416
+        Height = 15
+        Top = 4
+        Width = 44
+        Caption = 'Efisiensi'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblEfficiencyVal: TLabel
+        Left = 566
+        Height = 15
+        Top = 4
+        Width = 38
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '78'
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object shpEfficiencyBg: TShape
+        Left = 416
+        Height = 8
+        Top = 26
+        Width = 188
+        Brush.Color = 13227997
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object shpEfficiencyFill: TShape
+        Left = 416
+        Height = 8
+        Top = 26
+        Width = 146
+        Brush.Color = 3578577
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+    end
+    object pnlStatsBorder: TPanel
+      Left = 18
+      Height = 156
+      Top = 156
+      Width = 604
+      Anchors = [akTop, akLeft, akRight]
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 156
+      ClientWidth = 604
+      Color = 12767189
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object pnlStats: TPanel
+        Left = 1
+        Height = 154
+        Top = 1
+        Width = 602
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 154
+        ClientWidth = 602
+        Color = 16317436
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblStatWukufTitle: TLabel
+          Left = 14
+          Height = 15
+          Top = 14
+          Width = 130
+          Caption = 'Wukuf Sah / Terlewat'
+          Font.Color = 6840922
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatWukufVal: TLabel
+          Left = 200
+          Height = 15
+          Top = 14
+          Width = 86
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '200 / 0'
+          Font.Color = 7773277
+          Font.Height = -12
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatRistiTitle: TLabel
+          Left = 14
+          Height = 15
+          Top = 44
+          Width = 96
+          Caption = 'Risti Terlindungi'
+          Font.Color = 6840922
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatRistiVal: TLabel
+          Left = 200
+          Height = 15
+          Top = 44
+          Width = 86
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '40'
+          Font.Color = 2762531
+          Font.Height = -12
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatMedTitle: TLabel
+          Left = 14
+          Height = 15
+          Top = 74
+          Width = 156
+          Caption = 'Medis Ditangani / Tertunda'
+          Font.Color = 6840922
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatMedVal: TLabel
+          Left = 200
+          Height = 15
+          Top = 74
+          Width = 86
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '0 / 0'
+          Font.Color = 7773277
+          Font.Height = -12
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatMururTitle: TLabel
+          Left = 316
+          Height = 15
+          Top = 14
+          Width = 122
+          Caption = 'Murur / Pelanggaran'
+          Font.Color = 6840922
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatMururVal: TLabel
+          Left = 500
+          Height = 15
+          Top = 14
+          Width = 86
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '0 / 0'
+          Font.Color = 2762531
+          Font.Height = -12
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatMuzPeakTitle: TLabel
+          Left = 316
+          Height = 15
+          Top = 44
+          Width = 156
+          Caption = 'Puncak Antrean Muzdalifah'
+          Font.Color = 6840922
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatMuzPeakVal: TLabel
+          Left = 500
+          Height = 15
+          Top = 44
+          Width = 86
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '80'
+          Font.Color = 7773277
+          Font.Height = -12
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatGridlockTitle: TLabel
+          Left = 316
+          Height = 15
+          Top = 74
+          Width = 146
+          Caption = 'Total Kemacetan Koridor'
+          Font.Color = 6840922
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblStatGridlockVal: TLabel
+          Left = 500
+          Height = 15
+          Top = 74
+          Width = 86
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '0 mnt'
+          Font.Color = 2762531
+          Font.Height = -12
+          Font.Name = 'Consolas'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblTurningPointTitle: TLabel
+          Left = 14
+          Height = 15
+          Top = 112
+          Width = 104
+          Caption = 'Titik Kritis Utama'
+          Font.Color = 6840922
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblTurningPointVal: TLabel
+          Left = 140
+          Height = 20
+          Top = 110
+          Width = 446
+          Alignment = taRightJustify
+          Anchors = [akTop, akLeft, akRight]
+          AutoSize = False
+          Caption = 'Tidak ada eskalasi kritis'
+          Font.Color = 2762531
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+    end
+    object pnlChartBorder: TPanel
+      Left = 18
+      Height = 172
+      Top = 322
+      Width = 604
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      BevelOuter = bvNone
+      BorderWidth = 1
+      ClientHeight = 172
+      ClientWidth = 604
+      Color = 12767189
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 3
+      object pnlChartHost: TPanel
+        Left = 1
+        Height = 170
+        Top = 1
+        Width = 602
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 170
+        ClientWidth = 602
+        Color = 16317436
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblChartTitle: TLabel
+          Left = 12
+          Height = 15
+          Top = 8
+          Width = 280
+          Caption = 'Tren Indeks (Ibadah / Keselamatan / Efisiensi)'
+          Font.Color = 6840922
+          Font.Height = -11
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object pbTrend: TPaintBox
+          Left = 8
+          Height = 136
+          Top = 28
+          Width = 586
+          Anchors = [akTop, akLeft, akRight, akBottom]
+          OnPaint = pbTrendPaint
+        end
+      end
+    end
+    object shpFooterSep: TShape
+      Left = 0
+      Height = 1
+      Top = 507
+      Width = 640
+      Anchors = [akLeft, akRight, akBottom]
+      Brush.Color = 12767189
+      Pen.Color = 12767189
+    end
+    object pnlFooter: TPanel
+      Left = 0
+      Height = 52
+      Top = 508
+      Width = 640
+      Align = alBottom
+      BevelOuter = bvNone
+      ClientHeight = 52
+      ClientWidth = 640
+      Color = 15528940
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 4
+      object btnRewind: TSpeedButton
+        Left = 18
+        Height = 32
+        Top = 10
+        Width = 184
+        Caption = 'Ulang dari Titik Krisis'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        OnClick = btnRewindClick
+        ParentFont = False
+      end
+      object btnRestart: TSpeedButton
+        Left = 366
+        Height = 32
+        Top = 10
+        Width = 136
+        Anchors = [akTop, akRight]
+        Caption = 'Mulai Sesi Baru'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        OnClick = btnRestartClick
+        ParentFont = False
+      end
+      object btnClose: TSpeedButton
+        Left = 514
+        Height = 32
+        Top = 10
+        Width = 108
+        Anchors = [akTop, akRight]
+        Caption = 'Tutup'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        OnClick = btnCloseClick
+        ParentFont = False
+      end
+    end
+  end
+end
+

@@ -1,0 +1,512 @@
+object FormEventDialog: TFormEventDialog
+  Left = 360
+  Height = 468
+  Top = 180
+  Width = 580
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Laporan Gangguan Lapangan'
+  ClientHeight = 468
+  ClientWidth = 580
+  Color = 15528940
+  KeyPreview = True
+  Position = poOwnerFormCenter
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  object pnlRoot: TPanel
+    Left = 0
+    Height = 468
+    Top = 0
+    Width = 580
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 468
+    ClientWidth = 580
+    Color = 15528940
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object pnlHeader: TPanel
+      Left = 0
+      Height = 148
+      Top = 0
+      Width = 580
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 148
+      ClientWidth = 580
+      Color = 16317436
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlHeaderAccent: TPanel
+        Left = 0
+        Height = 148
+        Top = 0
+        Width = 6
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 4157137
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+      end
+      object lblCategory: TLabel
+        Left = 20
+        Height = 15
+        Top = 14
+        Width = 144
+        Caption = 'LALU LINTAS & KORIDOR'
+        Font.Color = 4157137
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblClockBadge: TLabel
+        Left = 418
+        Height = 15
+        Top = 14
+        Width = 144
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = '9 Zulhijjah 21:40'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblTitle: TLabel
+        Left = 20
+        Height = 24
+        Top = 34
+        Width = 542
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = False
+        Caption = 'Judul Gangguan Operasional'
+        Font.Color = 2762531
+        Font.Height = -17
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblDesc: TLabel
+        Left = 20
+        Height = 76
+        Top = 64
+        Width = 542
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        AutoSize = False
+        Caption = 'Deskripsi detail situasi gangguan operasional di lapangan.'
+        Font.Color = 6840922
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+    end
+    object shpHeaderSep: TShape
+      Left = 0
+      Height = 1
+      Top = 148
+      Width = 580
+      Align = alTop
+      Brush.Color = 12767189
+      Pen.Color = 12767189
+    end
+    object pnlChoicesHost: TPanel
+      Left = 18
+      Height = 256
+      Top = 164
+      Width = 544
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      BevelOuter = bvNone
+      ClientHeight = 256
+      ClientWidth = 544
+      Color = 15528940
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object pnlChoiceBorder0: TPanel
+        Cursor = crHandPoint
+        Left = 0
+        Height = 78
+        Top = 0
+        Width = 544
+        Anchors = [akTop, akLeft, akRight]
+        BevelOuter = bvNone
+        BorderWidth = 1
+        ClientHeight = 78
+        ClientWidth = 544
+        Color = 12767189
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = ChoiceClick
+        OnMouseEnter = ChoiceMouseEnter
+        OnMouseLeave = ChoiceMouseLeave
+        object pnlChoice0: TPanel
+          Cursor = crHandPoint
+          Left = 1
+          Height = 76
+          Top = 1
+          Width = 542
+          Align = alClient
+          BevelOuter = bvNone
+          ClientHeight = 76
+          ClientWidth = 542
+          Color = 16317436
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          OnClick = ChoiceClick
+          OnMouseEnter = ChoiceMouseEnter
+          OnMouseLeave = ChoiceMouseLeave
+          object lblChoiceKey0: TLabel
+            Cursor = crHandPoint
+            Left = 12
+            Height = 18
+            Top = 10
+            Width = 28
+            Caption = '[1]'
+            Font.Color = 6577233
+            Font.Height = -13
+            Font.Name = 'Consolas'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceTitle0: TLabel
+            Cursor = crHandPoint
+            Left = 44
+            Height = 18
+            Top = 10
+            Width = 310
+            Anchors = [akTop, akLeft, akRight]
+            AutoSize = False
+            Caption = 'Opsi Tindakan 1'
+            Font.Color = 2762531
+            Font.Height = -13
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceCost0: TLabel
+            Cursor = crHandPoint
+            Left = 360
+            Height = 16
+            Top = 11
+            Width = 168
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            AutoSize = False
+            Caption = '-15 PKO'
+            Font.Color = 4157137
+            Font.Height = -12
+            Font.Name = 'Consolas'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceDesc0: TLabel
+            Cursor = crHandPoint
+            Left = 44
+            Height = 36
+            Top = 32
+            Width = 484
+            Anchors = [akTop, akLeft, akRight, akBottom]
+            AutoSize = False
+            Caption = 'Dampak operasional dari pilihan tindakan pertama.'
+            Font.Color = 6840922
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
+            ParentColor = False
+            ParentFont = False
+            WordWrap = True
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+        end
+      end
+      object pnlChoiceBorder1: TPanel
+        Tag = 1
+        Cursor = crHandPoint
+        Left = 0
+        Height = 78
+        Top = 86
+        Width = 544
+        Anchors = [akTop, akLeft, akRight]
+        BevelOuter = bvNone
+        BorderWidth = 1
+        ClientHeight = 78
+        ClientWidth = 544
+        Color = 12767189
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        OnClick = ChoiceClick
+        OnMouseEnter = ChoiceMouseEnter
+        OnMouseLeave = ChoiceMouseLeave
+        object pnlChoice1: TPanel
+          Tag = 1
+          Cursor = crHandPoint
+          Left = 1
+          Height = 76
+          Top = 1
+          Width = 542
+          Align = alClient
+          BevelOuter = bvNone
+          ClientHeight = 76
+          ClientWidth = 542
+          Color = 16317436
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          OnClick = ChoiceClick
+          OnMouseEnter = ChoiceMouseEnter
+          OnMouseLeave = ChoiceMouseLeave
+          object lblChoiceKey1: TLabel
+            Tag = 1
+            Cursor = crHandPoint
+            Left = 12
+            Height = 18
+            Top = 10
+            Width = 28
+            Caption = '[2]'
+            Font.Color = 6577233
+            Font.Height = -13
+            Font.Name = 'Consolas'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceTitle1: TLabel
+            Tag = 1
+            Cursor = crHandPoint
+            Left = 44
+            Height = 18
+            Top = 10
+            Width = 310
+            Anchors = [akTop, akLeft, akRight]
+            AutoSize = False
+            Caption = 'Opsi Tindakan 2'
+            Font.Color = 2762531
+            Font.Height = -13
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceCost1: TLabel
+            Tag = 1
+            Cursor = crHandPoint
+            Left = 360
+            Height = 16
+            Top = 11
+            Width = 168
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            AutoSize = False
+            Caption = 'Tanpa Biaya Sumber Daya'
+            Font.Color = 7773277
+            Font.Height = -12
+            Font.Name = 'Consolas'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceDesc1: TLabel
+            Tag = 1
+            Cursor = crHandPoint
+            Left = 44
+            Height = 36
+            Top = 32
+            Width = 484
+            Anchors = [akTop, akLeft, akRight, akBottom]
+            AutoSize = False
+            Caption = 'Dampak operasional dari pilihan tindakan kedua.'
+            Font.Color = 6840922
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
+            ParentColor = False
+            ParentFont = False
+            WordWrap = True
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+        end
+      end
+      object pnlChoiceBorder2: TPanel
+        Tag = 2
+        Cursor = crHandPoint
+        Left = 0
+        Height = 78
+        Top = 172
+        Width = 544
+        Anchors = [akTop, akLeft, akRight]
+        BevelOuter = bvNone
+        BorderWidth = 1
+        ClientHeight = 78
+        ClientWidth = 544
+        Color = 12767189
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 2
+        OnClick = ChoiceClick
+        OnMouseEnter = ChoiceMouseEnter
+        OnMouseLeave = ChoiceMouseLeave
+        object pnlChoice2: TPanel
+          Tag = 2
+          Cursor = crHandPoint
+          Left = 1
+          Height = 76
+          Top = 1
+          Width = 542
+          Align = alClient
+          BevelOuter = bvNone
+          ClientHeight = 76
+          ClientWidth = 542
+          Color = 16317436
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          OnClick = ChoiceClick
+          OnMouseEnter = ChoiceMouseEnter
+          OnMouseLeave = ChoiceMouseLeave
+          object lblChoiceKey2: TLabel
+            Tag = 2
+            Cursor = crHandPoint
+            Left = 12
+            Height = 18
+            Top = 10
+            Width = 28
+            Caption = '[3]'
+            Font.Color = 6577233
+            Font.Height = -13
+            Font.Name = 'Consolas'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceTitle2: TLabel
+            Tag = 2
+            Cursor = crHandPoint
+            Left = 44
+            Height = 18
+            Top = 10
+            Width = 310
+            Anchors = [akTop, akLeft, akRight]
+            AutoSize = False
+            Caption = 'Opsi Tindakan 3'
+            Font.Color = 2762531
+            Font.Height = -13
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceCost2: TLabel
+            Tag = 2
+            Cursor = crHandPoint
+            Left = 360
+            Height = 16
+            Top = 11
+            Width = 168
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            AutoSize = False
+            Caption = 'Tanpa Biaya Sumber Daya'
+            Font.Color = 7773277
+            Font.Height = -12
+            Font.Name = 'Consolas'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+          object lblChoiceDesc2: TLabel
+            Tag = 2
+            Cursor = crHandPoint
+            Left = 44
+            Height = 36
+            Top = 32
+            Width = 484
+            Anchors = [akTop, akLeft, akRight, akBottom]
+            AutoSize = False
+            Caption = 'Dampak operasional dari pilihan tindakan ketiga.'
+            Font.Color = 6840922
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
+            ParentColor = False
+            ParentFont = False
+            WordWrap = True
+            OnClick = ChoiceClick
+            OnMouseEnter = ChoiceMouseEnter
+            OnMouseLeave = ChoiceMouseLeave
+          end
+        end
+      end
+    end
+    object shpFooterSep: TShape
+      Left = 0
+      Height = 1
+      Top = 431
+      Width = 580
+      Anchors = [akLeft, akRight, akBottom]
+      Brush.Color = 12767189
+      Pen.Color = 12767189
+    end
+    object lblFooterNote: TLabel
+      Left = 18
+      Height = 20
+      Top = 440
+      Width = 544
+      Anchors = [akLeft, akRight, akBottom]
+      AutoSize = False
+      Caption = 'Simulasi dijeda sementara. Klik salah satu tindakan atau tekan tombol 1 - 3.'
+      Font.Color = 9538693
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+end

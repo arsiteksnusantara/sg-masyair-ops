@@ -1,0 +1,427 @@
+object FormScenarioSelect: TFormScenarioSelect
+  Left = 320
+  Height = 414
+  Top = 180
+  Width = 560
+  BorderStyle = bsDialog
+  Caption = 'Pilih Skenario Operasi Armuzna'
+  ClientHeight = 414
+  ClientWidth = 560
+  Color = 14872565
+  KeyPreview = True
+  Position = poOwnerFormCenter
+  OnKeyDown = FormKeyDown
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 62
+    Top = 0
+    Width = 560
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 62
+    ClientWidth = 560
+    Color = 16251900
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblHeaderTitle: TLabel
+      Left = 18
+      Height = 20
+      Top = 12
+      Width = 240
+      Caption = 'PEMILIH SKENARIO OPERASI'
+      Font.Color = 2762531
+      Font.Height = -15
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblHeaderSub: TLabel
+      Left = 18
+      Height = 15
+      Top = 36
+      Width = 524
+      AutoSize = False
+      Caption = 'Pilih tingkat tantangan lapangan.'
+      Font.Color = 6446679
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object shpHeaderBot: TShape
+    Left = 0
+    Height = 1
+    Top = 62
+    Width = 560
+    Align = alTop
+    Brush.Color = 11978962
+    Pen.Color = 11978962
+  end
+  object pnlBorder0: TPanel
+    Tag = 0
+    Left = 18
+    Height = 86
+    Top = 78
+    Width = 524
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 86
+    ClientWidth = 524
+    Color = 11978962
+    Cursor = crHandPoint
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    OnClick = CardClick
+    OnDblClick = CardDblClick
+    object pnlCard0: TPanel
+      Tag = 0
+      Left = 1
+      Height = 84
+      Top = 1
+      Width = 522
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 84
+      ClientWidth = 522
+      Color = 16251900
+      Cursor = crHandPoint
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      OnClick = CardClick
+      OnDblClick = CardDblClick
+      object pnlAccent0: TPanel
+        Tag = 0
+        Left = 0
+        Height = 84
+        Top = 0
+        Width = 6
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 7773277
+        Cursor = crHandPoint
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblName0: TLabel
+        Tag = 0
+        Left = 18
+        Height = 18
+        Top = 10
+        Width = 390
+        AutoSize = False
+        Caption = '1. Operasi Standar Armuzna'
+        Cursor = crHandPoint
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblBadge0: TLabel
+        Tag = 0
+        Left = 420
+        Height = 16
+        Top = 12
+        Width = 88
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'NORMAL'
+        Cursor = crHandPoint
+        Font.Color = 7773277
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblDesc0: TLabel
+        Tag = 0
+        Left = 18
+        Height = 44
+        Top = 32
+        Width = 490
+        AutoSize = False
+        Caption = 'Kondisi standar.'
+        Cursor = crHandPoint
+        Font.Color = 6446679
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+    end
+  end
+  object pnlBorder1: TPanel
+    Tag = 1
+    Left = 18
+    Height = 86
+    Top = 176
+    Width = 524
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 86
+    ClientWidth = 524
+    Color = 11978962
+    Cursor = crHandPoint
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    OnClick = CardClick
+    OnDblClick = CardDblClick
+    object pnlCard1: TPanel
+      Tag = 1
+      Left = 1
+      Height = 84
+      Top = 1
+      Width = 522
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 84
+      ClientWidth = 522
+      Color = 16251900
+      Cursor = crHandPoint
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      OnClick = CardClick
+      OnDblClick = CardDblClick
+      object pnlAccent1: TPanel
+        Tag = 1
+        Left = 0
+        Height = 84
+        Top = 0
+        Width = 6
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 4157137
+        Cursor = crHandPoint
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblName1: TLabel
+        Tag = 1
+        Left = 18
+        Height = 18
+        Top = 10
+        Width = 390
+        AutoSize = False
+        Caption = '2. Cuaca Ekstrem (Gelombang Panas)'
+        Cursor = crHandPoint
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblBadge1: TLabel
+        Tag = 1
+        Left = 420
+        Height = 16
+        Top = 12
+        Width = 88
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'SULIT'
+        Cursor = crHandPoint
+        Font.Color = 4157137
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblDesc1: TLabel
+        Tag = 1
+        Left = 18
+        Height = 44
+        Top = 32
+        Width = 490
+        AutoSize = False
+        Caption = 'Cuaca panas ekstrem.'
+        Cursor = crHandPoint
+        Font.Color = 6446679
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+    end
+  end
+  object pnlBorder2: TPanel
+    Tag = 2
+    Left = 18
+    Height = 86
+    Top = 274
+    Width = 524
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 86
+    ClientWidth = 524
+    Color = 11978962
+    Cursor = crHandPoint
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    OnClick = CardClick
+    OnDblClick = CardDblClick
+    object pnlCard2: TPanel
+      Tag = 2
+      Left = 1
+      Height = 84
+      Top = 1
+      Width = 522
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 84
+      ClientWidth = 522
+      Color = 16251900
+      Cursor = crHandPoint
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      OnClick = CardClick
+      OnDblClick = CardDblClick
+      object pnlAccent2: TPanel
+        Tag = 2
+        Left = 0
+        Height = 84
+        Top = 0
+        Width = 6
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 4539829
+        Cursor = crHandPoint
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblName2: TLabel
+        Tag = 2
+        Left = 18
+        Height = 18
+        Top = 10
+        Width = 390
+        AutoSize = False
+        Caption = '3. Krisis Armada & Kepadatan'
+        Cursor = crHandPoint
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblBadge2: TLabel
+        Tag = 2
+        Left = 420
+        Height = 16
+        Top = 12
+        Width = 88
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'EKSTREM'
+        Cursor = crHandPoint
+        Font.Color = 4539829
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+      object lblDesc2: TLabel
+        Tag = 2
+        Left = 18
+        Height = 44
+        Top = 32
+        Width = 490
+        AutoSize = False
+        Caption = 'Krisis armada dan kepadatan.'
+        Cursor = crHandPoint
+        Font.Color = 6446679
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+        OnClick = CardClick
+        OnDblClick = CardDblClick
+      end
+    end
+  end
+  object shpFooterTop: TShape
+    Left = 0
+    Height = 1
+    Top = 365
+    Width = 560
+    Align = alBottom
+    Brush.Color = 11978962
+    Pen.Color = 11978962
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 48
+    Top = 366
+    Width = 560
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 48
+    ClientWidth = 560
+    Color = 14872565
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 4
+    object btnCancel: TButton
+      Left = 338
+      Height = 28
+      Top = 10
+      Width = 90
+      Cancel = True
+      Caption = 'Batal'
+      OnClick = btnCancelClick
+      TabOrder = 1
+    end
+    object btnStart: TButton
+      Left = 436
+      Height = 28
+      Top = 10
+      Width = 106
+      Caption = 'Mulai Skenario'
+      Default = True
+      OnClick = btnStartClick
+      TabOrder = 0
+    end
+  end
+end

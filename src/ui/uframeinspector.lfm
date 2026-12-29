@@ -1,0 +1,196 @@
+object FrameInspector: TFrameInspector
+  Left = 0
+  Height = 214
+  Top = 0
+  Width = 286
+  ClientHeight = 214
+  ClientWidth = 286
+  Color = 14872565
+  ParentBackground = False
+  ParentColor = False
+  TabOrder = 0
+  DesignLeft = 240
+  DesignTop = 180
+  object pnlBorder: TPanel
+    Left = 0
+    Height = 214
+    Top = 0
+    Width = 286
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 214
+    ClientWidth = 286
+    Color = 6051919
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object pnlCard: TPanel
+      Left = 1
+      Height = 212
+      Top = 1
+      Width = 284
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 212
+      ClientWidth = 284
+      Color = 16251900
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlAccent: TPanel
+        Left = 0
+        Height = 212
+        Top = 0
+        Width = 5
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 7773277
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+      end
+      object lblKindBadge: TLabel
+        Left = 14
+        Height = 13
+        Top = 9
+        Width = 140
+        Caption = 'INSPEKSI SIMPUL'
+        Font.Color = 8947071
+        Font.Height = -10
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object btnClose: TSpeedButton
+        Left = 256
+        Height = 22
+        Top = 6
+        Width = 22
+        Anchors = [akTop, akRight]
+        Caption = 'X'
+        Flat = True
+        Font.Color = 6446679
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        OnClick = btnCloseClick
+        ParentFont = False
+      end
+      object lblTitle: TLabel
+        Left = 14
+        Height = 20
+        Top = 23
+        Width = 166
+        AutoSize = False
+        Caption = 'Muzdalifah'
+        Font.Color = 2762531
+        Font.Height = -15
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblStatusBadge: TLabel
+        Left = 184
+        Height = 16
+        Top = 26
+        Width = 88
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'DARURAT'
+        Font.Color = 7773277
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object shpSep1: TShape
+        Left = 14
+        Height = 1
+        Top = 48
+        Width = 258
+        Anchors = [akTop, akLeft, akRight]
+        Brush.Color = 11978962
+        Pen.Color = 11978962
+      end
+      object lblMetrics: TLabel
+        Left = 14
+        Height = 62
+        Top = 56
+        Width = 258
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = False
+        Caption = 'Rombongan: 88 / 90 (Risti: 18)'
+        Font.Color = 6446679
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+      object pnlAdviceBorder: TPanel
+        Left = 14
+        Height = 80
+        Top = 122
+        Width = 258
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        BevelOuter = bvNone
+        BorderWidth = 1
+        ClientHeight = 80
+        ClientWidth = 258
+        Color = 11978962
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pnlAdvice: TPanel
+          Left = 1
+          Height = 78
+          Top = 1
+          Width = 256
+          Align = alClient
+          BevelOuter = bvNone
+          ClientHeight = 78
+          ClientWidth = 256
+          Color = 14872565
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblAdviceHeader: TLabel
+            Left = 8
+            Height = 14
+            Top = 6
+            Width = 240
+            Anchors = [akTop, akLeft, akRight]
+            AutoSize = False
+            Caption = 'SARAN TINDAKAN'
+            Font.Color = 2762531
+            Font.Height = -10
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentColor = False
+            ParentFont = False
+          end
+          object lblAdvice: TLabel
+            Left = 8
+            Height = 50
+            Top = 22
+            Width = 240
+            Anchors = [akTop, akLeft, akRight, akBottom]
+            AutoSize = False
+            Caption = 'Operasional lokasi terkendali.'
+            Font.Color = 6446679
+            Font.Height = -11
+            Font.Name = 'Segoe UI'
+            ParentColor = False
+            ParentFont = False
+            WordWrap = True
+          end
+        end
+      end
+    end
+  end
+end

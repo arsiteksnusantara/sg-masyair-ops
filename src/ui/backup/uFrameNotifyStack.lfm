@@ -1,0 +1,218 @@
+object FrameNotifyStack: TFrameNotifyStack
+  Left = 0
+  Height = 120
+  Top = 0
+  Width = 204
+  ClientHeight = 120
+  ClientWidth = 204
+  Color = 15397879
+  LCLVersion = '4.8.0.0'
+  ParentBackground = False
+  ParentColor = False
+  TabOrder = 0
+  DesignLeft = 240
+  DesignTop = 180
+  object pnlCardBorder0: TPanel
+    Cursor = crHandPoint
+    Left = 0
+    Height = 36
+    Top = 0
+    Width = 204
+    Anchors = [akTop, akLeft, akRight]
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 36
+    ClientWidth = 204
+    Color = 12767189
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    OnClick = CardClick
+    object pnlCard0: TPanel
+      Cursor = crHandPoint
+      Left = 1
+      Height = 34
+      Top = 1
+      Width = 202
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 202
+      Color = 16317436
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      OnClick = CardClick
+      object pnlAccent0: TPanel
+        Cursor = crHandPoint
+        Left = 0
+        Height = 34
+        Top = 0
+        Width = 5
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 4539829
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = CardClick
+      end
+      object lblText0: TLabel
+        Cursor = crHandPoint
+        Left = 13
+        Height = 34
+        Top = 0
+        Width = 183
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        AutoSize = False
+        Caption = 'Muzdalifah: Padat'
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+    end
+  end
+  object pnlCardBorder1: TPanel
+    Tag = 1
+    Cursor = crHandPoint
+    Left = 0
+    Height = 36
+    Top = 42
+    Width = 204
+    Anchors = [akTop, akLeft, akRight]
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 36
+    ClientWidth = 204
+    Color = 12767189
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    OnClick = CardClick
+    object pnlCard1: TPanel
+      Tag = 1
+      Cursor = crHandPoint
+      Left = 1
+      Height = 34
+      Top = 1
+      Width = 202
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 202
+      Color = 16317436
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      OnClick = CardClick
+      object pnlAccent1: TPanel
+        Tag = 1
+        Cursor = crHandPoint
+        Left = 0
+        Height = 34
+        Top = 0
+        Width = 5
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 4157137
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = CardClick
+      end
+      object lblText1: TLabel
+        Tag = 1
+        Cursor = crHandPoint
+        Left = 13
+        Height = 34
+        Top = 0
+        Width = 183
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        AutoSize = False
+        Caption = 'Maktab B: Risti Antre'
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+    end
+  end
+  object pnlCardBorder2: TPanel
+    Tag = 2
+    Cursor = crHandPoint
+    Left = 0
+    Height = 36
+    Top = 84
+    Width = 204
+    Anchors = [akTop, akLeft, akRight]
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 36
+    ClientWidth = 204
+    Color = 12767189
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    OnClick = CardClick
+    object pnlCard2: TPanel
+      Tag = 2
+      Cursor = crHandPoint
+      Left = 1
+      Height = 34
+      Top = 1
+      Width = 202
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 202
+      Color = 16317436
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      OnClick = CardClick
+      object pnlAccent2: TPanel
+        Tag = 2
+        Cursor = crHandPoint
+        Left = 0
+        Height = 34
+        Top = 0
+        Width = 5
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 3578577
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = CardClick
+      end
+      object lblText2: TLabel
+        Tag = 2
+        Cursor = crHandPoint
+        Left = 13
+        Height = 34
+        Top = 0
+        Width = 183
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        AutoSize = False
+        Caption = 'Z-M: Laju Turun'
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+    end
+  end
+end

@@ -1,0 +1,441 @@
+object FrameTopBar: TFrameTopBar
+  Left = 0
+  Height = 52
+  Top = 0
+  Width = 1280
+  ClientHeight = 52
+  ClientWidth = 1280
+  Color = 15528940
+  ParentBackground = False
+  ParentColor = False
+  TabOrder = 0
+  DesignLeft = 240
+  DesignTop = 180
+  object pnlRoot: TPanel
+    Left = 0
+    Height = 52
+    Top = 0
+    Width = 1280
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 52
+    ClientWidth = 1280
+    Color = 15528940
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object shpBottomLine: TShape
+      Left = 0
+      Height = 1
+      Top = 51
+      Width = 1280
+      Align = alBottom
+      Brush.Color = 12767189
+      Pen.Color = 12767189
+    end
+    object lblClock: TLabel
+      Left = 14
+      Height = 20
+      Top = 15
+      Width = 124
+      Caption = '9 Zulhijjah 19:00'
+      Font.Color = 2762531
+      Font.Height = -15
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object pnlPhaseBadge: TPanel
+      Left = 148
+      Height = 28
+      Top = 11
+      Width = 132
+      BevelColor = 12767189
+      BevelOuter = bvLowered
+      ClientHeight = 28
+      ClientWidth = 132
+      Color = 14937327
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblPhase: TLabel
+        Left = 1
+        Height = 26
+        Top = 1
+        Width = 130
+        Align = alClient
+        Alignment = taCenter
+        Caption = 'Muzdalifah - Mina'
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object btnPause: TSpeedButton
+      Left = 290
+      Height = 28
+      Top = 11
+      Width = 82
+      AllowAllUp = True
+      GroupIndex = 1
+      Caption = '|| Pause'
+      Flat = True
+      Font.Color = 2762531
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      OnClick = btnPauseClick
+      ParentFont = False
+    end
+    object pnlSpeedGroup: TPanel
+      Left = 382
+      Height = 28
+      Top = 11
+      Width = 104
+      BevelColor = 12767189
+      BevelOuter = bvLowered
+      ClientHeight = 28
+      ClientWidth = 104
+      Color = 14937327
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object btnSpeed1x: TSpeedButton
+        Tag = 1
+        Left = 2
+        Height = 24
+        Top = 2
+        Width = 32
+        GroupIndex = 2
+        Down = True
+        Caption = '1x'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        OnClick = btnSpeedClick
+        ParentFont = False
+      end
+      object btnSpeed2x: TSpeedButton
+        Tag = 2
+        Left = 36
+        Height = 24
+        Top = 2
+        Width = 32
+        GroupIndex = 2
+        Caption = '2x'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        OnClick = btnSpeedClick
+        ParentFont = False
+      end
+      object btnSpeed4x: TSpeedButton
+        Tag = 4
+        Left = 70
+        Height = 24
+        Top = 2
+        Width = 32
+        GroupIndex = 2
+        Caption = '4x'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        OnClick = btnSpeedClick
+        ParentFont = False
+      end
+    end
+    object bvlSep1: TBevel
+      Left = 496
+      Height = 30
+      Top = 10
+      Width = 2
+      Shape = bsLeftLine
+    end
+    object pnlWorship: TPanel
+      Left = 508
+      Height = 34
+      Top = 8
+      Width = 152
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 152
+      Color = 15528940
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object lblWorshipTitle: TLabel
+        Left = 0
+        Height = 15
+        Top = 2
+        Width = 98
+        Caption = 'Ketepatan Ibadah'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblWorshipVal: TLabel
+        Left = 122
+        Height = 15
+        Top = 2
+        Width = 30
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '100'
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object shpWorshipBg: TShape
+        Left = 0
+        Height = 6
+        Top = 22
+        Width = 152
+        Brush.Color = 13227997
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object shpWorshipFill: TShape
+        Left = 0
+        Height = 6
+        Top = 22
+        Width = 152
+        Brush.Color = 7773277
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+    end
+    object pnlSafety: TPanel
+      Left = 674
+      Height = 34
+      Top = 8
+      Width = 152
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 152
+      Color = 15528940
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 3
+      object lblSafetyTitle: TLabel
+        Left = 0
+        Height = 15
+        Top = 2
+        Width = 72
+        Caption = 'Keselamatan'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblSafetyVal: TLabel
+        Left = 122
+        Height = 15
+        Top = 2
+        Width = 30
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '84'
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object shpSafetyBg: TShape
+        Left = 0
+        Height = 6
+        Top = 22
+        Width = 152
+        Brush.Color = 13227997
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object shpSafetyFill: TShape
+        Left = 0
+        Height = 6
+        Top = 22
+        Width = 128
+        Brush.Color = 7773277
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+    end
+    object pnlEfficiency: TPanel
+      Left = 840
+      Height = 34
+      Top = 8
+      Width = 152
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 152
+      Color = 15528940
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 4
+      object lblEfficiencyTitle: TLabel
+        Left = 0
+        Height = 15
+        Top = 2
+        Width = 44
+        Caption = 'Efisiensi'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblEfficiencyVal: TLabel
+        Left = 122
+        Height = 15
+        Top = 2
+        Width = 30
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '78'
+        Font.Color = 2762531
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object shpEfficiencyBg: TShape
+        Left = 0
+        Height = 6
+        Top = 22
+        Width = 152
+        Brush.Color = 13227997
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object shpEfficiencyFill: TShape
+        Left = 0
+        Height = 6
+        Top = 22
+        Width = 118
+        Brush.Color = 3578577
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+    end
+    object bvlSep2: TBevel
+      Left = 1004
+      Height = 30
+      Top = 10
+      Width = 2
+      Anchors = [akTop, akRight]
+      Shape = bsLeftLine
+    end
+    object lblTemp: TLabel
+      Left = 1016
+      Height = 16
+      Top = 17
+      Width = 40
+      Anchors = [akTop, akRight]
+      Caption = '34°C'
+      Font.Color = 2762531
+      Font.Height = -13
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblWater: TLabel
+      Left = 1062
+      Height = 16
+      Top = 17
+      Width = 58
+      Anchors = [akTop, akRight]
+      Caption = 'Air: 96'
+      Font.Color = 2762531
+      Font.Height = -13
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPKO: TLabel
+      Left = 1126
+      Height = 16
+      Top = 17
+      Width = 66
+      Anchors = [akTop, akRight]
+      Caption = 'PKO: 100'
+      Font.Color = 2762531
+      Font.Height = -13
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnMute: TSpeedButton
+      Left = 1198
+      Height = 26
+      Top = 12
+      Width = 24
+      AllowAllUp = True
+      Anchors = [akTop, akRight]
+      GroupIndex = 3
+      Caption = 'A'
+      Flat = True
+      Font.Color = 2762531
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      OnClick = btnMuteClick
+      ParentFont = False
+      ShowHint = True
+    end
+    object btnLang: TSpeedButton
+      Left = 1224
+      Height = 26
+      Top = 12
+      Width = 24
+      Anchors = [akTop, akRight]
+      Caption = 'ID'
+      Flat = True
+      Font.Color = 2762531
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      OnClick = btnLangClick
+      ParentFont = False
+      ShowHint = True
+    end
+    object btnGlossary: TSpeedButton
+      Left = 1250
+      Height = 26
+      Top = 12
+      Width = 22
+      Anchors = [akTop, akRight]
+      Caption = '?'
+      Flat = True
+      Font.Color = 2762531
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      OnClick = btnGlossaryClick
+      ParentFont = False
+      ShowHint = True
+    end
+  end
+end
+

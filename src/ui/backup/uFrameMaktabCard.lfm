@@ -1,0 +1,167 @@
+object FrameMaktabCard: TFrameMaktabCard
+  Left = 0
+  Height = 120
+  Top = 0
+  Width = 203
+  ClientHeight = 120
+  ClientWidth = 203
+  Color = 15528950
+  LCLVersion = '4.8.0.0'
+  ParentBackground = False
+  ParentColor = False
+  TabOrder = 0
+  DesignLeft = 240
+  DesignTop = 180
+  object pnlBorder: TPanel
+    Left = 0
+    Height = 120
+    Top = 0
+    Width = 203
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 1
+    ClientHeight = 120
+    ClientWidth = 203
+    Color = 12767189
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    OnClick = CardClick
+    object pnlCard: TPanel
+      Left = 1
+      Height = 118
+      Top = 1
+      Width = 201
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 118
+      ClientWidth = 201
+      Color = 16317436
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      OnClick = CardClick
+      object pnlAccent: TPanel
+        Left = 0
+        Height = 118
+        Top = 0
+        Width = 5
+        Align = alLeft
+        BevelOuter = bvNone
+        Color = 11368510
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        OnClick = CardClick
+      end
+      object lblMaktabName: TLabel
+        Left = 15
+        Height = 19
+        Top = 2
+        Width = 65
+        Caption = 'Maktab A'
+        Font.Color = 2762531
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+      object lblBusCount: TLabel
+        Left = 15
+        Height = 15
+        Top = 24
+        Width = 31
+        Caption = 'Bus: 8'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+      object lblGroupProgress: TLabel
+        Left = 123
+        Height = 15
+        Top = 24
+        Width = 66
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = '42/68'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+      object lblStaminaTitle: TLabel
+        Left = 16
+        Height = 15
+        Top = 44
+        Width = 43
+        Caption = 'Stamina'
+        Font.Color = 6840922
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+      object lblStaminaVal: TLabel
+        Left = 139
+        Height = 15
+        Top = 44
+        Width = 50
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = '78%'
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        OnClick = CardClick
+      end
+      object shpStaminaBg: TShape
+        Left = 15
+        Height = 7
+        Top = 73
+        Width = 174
+        Anchors = [akTop, akLeft, akRight]
+        Brush.Color = 13227997
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object shpStaminaFill: TShape
+        Left = 15
+        Height = 7
+        Top = 72
+        Width = 136
+        Brush.Color = 7773277
+        Pen.Style = psClear
+        Shape = stRoundRect
+      end
+      object btnHighlightRisti: TSpeedButton
+        Left = 16
+        Height = 23
+        Top = 88
+        Width = 174
+        AllowAllUp = True
+        Anchors = [akTop, akLeft, akRight]
+        Caption = 'Sorot Risti'
+        Flat = True
+        Font.Color = 2762531
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        GroupIndex = 1
+        ParentFont = False
+        OnClick = btnHighlightRistiClick
+      end
+    end
+  end
+end
