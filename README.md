@@ -71,4 +71,8 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
 2. Open the project `MasyairOps.lpi` file in Lazarus IDE.
 3. Run **Run → Build** (`Shift+F9`) to compile, then **Run → Run** (`F9`) to launch the simulation.
 
+## License
+
+This project is licensed under the GNU General Public License v3.0 — see the [LICENSE](LICENSE) file for details.  
+*(Note: `BASS` audio library is subject to its own licensing terms by Un4seen Developments.)*
 
