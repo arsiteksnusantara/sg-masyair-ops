@@ -1,6 +1,6 @@
 # sg-masyair-ops
 Simulasi strategi dan manajemen krisis yang menempatkan Anda di balik meja posko komando operasi haji kawasan Arafah, Muzdalifah, dan Mina (Armuzna).
 
-<img width="943" height="499" alt="image" src="https://github.com/user-attachments/assets/a2a55288-a115-4833-8da6-75179b43656e" />
+<img width="793" height="421" alt="image" src="https://github.com/user-attachments/assets/1dccce22-9c0f-4bdc-8b09-c838f86a71c2" />
 
 
