@@ -56,8 +56,6 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
 
 ---
 
-
-
 ## How to Build
 
 ### Prerequisites
@@ -68,15 +66,7 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
 
 ### Building in Lazarus IDE
 1. Clone this repository or download the source archive.
-2. Open the project `.lpi` file in Lazarus IDE.
-3. Verify that all added units are registered under **Project → Project Inspector** (specifically `uFrameDispatchLog.pas`, `uFormScenarioSelect.pas`, `uFrameQualityChart.pas`, `uLogbookStore.pas`, and `uFormLogbook.pas`).
-4. Place the runtime configuration files (`app.ini`, scenario/event JSON files, and any localization or audio assets) in the same directory as the compiled executable, since paths are loaded relative to `ExtractFilePath(ParamStr(0))`.
-5. Run **Run → Build** (`Shift+F9`) to compile, then **Run → Run** (`F9`) to launch the simulation.
-
-### CLI Build (`lazbuild`)
-If `lazbuild` is available on your `PATH`, you can compile from a terminal by pointing it to the project's `.lpi` file (e.g., `lazbuild project_name.lpi`). The `data/logbook.json` file is created automatically next to the executable after the first completed run.
-
-### Platform Notes
-LCL color constants in `uThemePalette.pas` use the Win32 `$00BBGGRR` format, and the `TTopoRenderer` pipeline is tuned for Windows/Win32. Cross-platform builds through Lazarus/LCL are generally possible with additional verification of fonts, audio, and double buffering.
+2. Open the project `MasyairOps.lpi` file in Lazarus IDE.
+3. Run **Run → Build** (`Shift+F9`) to compile, then **Run → Run** (`F9`) to launch the simulation.
 
 
