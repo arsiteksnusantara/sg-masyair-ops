@@ -45,8 +45,8 @@ type
   // Renderer Peta Topologis Armuzna Berbasis BGRABitmap (Optimasi Win32)
   // Memisahkan layer statis (latar topografi Tanah Suci + koridor dasar yang
   // di-cache saat Resize/ganti bahasa) dari layer dinamis (atmosfer waktu,
-  // cuaca pasir, koridor, simpul, armada, linimasa fase) agar tetap ringan
-  // pada 30 FPS tanpa alokasi heap berulang.
+  // cuaca pasir, koridor, simpul, armada, legenda, linimasa fase) agar tetap
+  // ringan pada 30 FPS tanpa alokasi heap berulang.
   // =========================================================================
   TTopoRenderer = class
   private
@@ -107,21 +107,24 @@ type
     procedure DrawJabalRahmahLandmark(ABmp: TBGRABitmap; ACx, ABaseY, AScale: Single);
     procedure DrawHolyLandBackground(ABmp: TBGRABitmap);
 
-    // Layer atmosfer siang-malam & cuaca gurun dinamis
-    procedure DrawAtmosphereLayer(const AState: TSimState; AAnimTimeSec: Double);
+    // Layer atmosfer siang-malam (dark mode malam) & cuaca gurun dinamis
+    procedure DrawAtmosphereLayer(const AState: TSimState; AAnimTimeSec: Double;
+      ANightFactor: Single);
     procedure DrawSandWeatherLayer(const AState: TSimState; ADeltaSec,
-      AAnimTimeSec: Single);
+      AAnimTimeSec, ANightFactor: Single);
 
     procedure BuildStaticLayer(const AScenario: TScenarioConfig);
-    procedure DrawDynamicCorridors(const AState: TSimState; APulse01: Single);
+    procedure DrawDynamicCorridors(const AState: TSimState;
+      const AScenario: TScenarioConfig; APulse01, ANightFactor: Single);
     procedure DrawMururLane(const AState: TSimState; APulse01: Single);
     procedure DrawNodes(const AState: TSimState; const AScenario: TScenarioConfig;
-      APulse01: Single);
+      APulse01, ANightFactor: Single);
     procedure DrawTentBlocks(ANode: TNodeID; const AState: TSimState;
       const AScenario: TScenarioConfig);
     procedure DrawMuzdalifahQueue(const AState: TSimState; APulse01: Single);
-    procedure DrawBuses(const AState: TSimState);
+    procedure DrawBuses(const AState: TSimState; ANightFactor: Single);
     procedure DrawAmbulance(const AState: TSimState; APulse01: Single);
+    procedure DrawLegend;
     procedure DrawPhaseTimeline(const AState: TSimState; APulse01: Single);
     procedure DrawPerfOverlay(AFPS: Single; APaused: Boolean);
   public
@@ -688,7 +691,6 @@ begin
     PointF(W * 0.98, H * 0.82), 1.1 * Sc, ColContour);
 
   // 3. Gugusan Pegunungan & Perbukitan Batu Armuzna (efek relief 3D)
-  // Gugusan Utara Mina - Muzdalifah (punggungan utama di belakang lembah)
   DrawMountainPeak(ABmp, W * 0.43, H * 0.24, 58 * Sc, 56 * Sc, -0.10, 170);
   DrawMountainPeak(ABmp, W * 0.54, H * 0.23, 66 * Sc, 68 * Sc,  0.08, 185);
   DrawMountainPeak(ABmp, W * 0.63, H * 0.25, 48 * Sc, 44 * Sc,  0.14, 165);
@@ -709,27 +711,18 @@ begin
   DrawMountainPeak(ABmp, W * 0.85, H * 0.80, 36 * Sc, 28 * Sc,  0.12, 145);
 
   // 4. Landmark Ikonik Tanah Suci (proporsional & tidak menghalangi simpul)
-  // Ka'bah di sisi atas-kiri Hotel Makkah
   DrawKabahLandmark(ABmp, RMakkah.Left + 24.0 * Sc, RMakkah.Top - 16.0 * Sc, Sc);
-
-  // Masjid Al-Khaif di dekat sisi atas-kiri Mina
   DrawMosqueLandmark(ABmp, RMina.Left + 22.0 * Sc, RMina.Top - 14.0 * Sc, Sc * 0.92);
-
-  // Masjid Al-Mash'ar Al-Haram di dekat sisi atas Muzdalifah
   DrawMosqueLandmark(ABmp, RMuz.Left + 26.0 * Sc, RMuz.Top - 14.0 * Sc, Sc * 0.88);
-
-  // Jabal Rahmah + Tugu Putih di sisi atas-kanan Arafah
   DrawJabalRahmahLandmark(ABmp, RArafah.Right - 28.0 * Sc, RArafah.Top - 12.0 * Sc, Sc * 0.95);
-
-  // Masjid Namirah di sisi bawah-kiri Arafah
   DrawMosqueLandmark(ABmp, RArafah.Left + 18.0 * Sc, RArafah.Bottom + 24.0 * Sc, Sc * 0.88);
 end;
 
 procedure TTopoRenderer.DrawAtmosphereLayer(const AState: TSimState;
-  AAnimTimeSec: Double);
+  AAnimTimeSec: Double; ANightFactor: Single);
 var
-  W, H, Sc, NightStrength, Twinkle, BandH: Single;
-  TimeTint, HeatTint, TopGlow, StarCol: TBGRAPixel;
+  W, H, Sc, Twinkle, BandH, MoonX, MoonY, MoonR: Single;
+  TimeTint, HeatTint, TopGlow, SkyCol, StarCol: TBGRAPixel;
   M, I: Integer;
 begin
   W := FLayout.Width;
@@ -740,63 +733,80 @@ begin
   if M < 0 then
     Inc(M, 1440);
 
-  // 1. Pencahayaan ambien siklus waktu (Malam Mabit, Fajar, Siang, Senja)
+  // 1. Pencahayaan ambien siklus waktu (Siang terang -> Senja -> Malam Dark Mode)
   TimeTint := ComputeTimeTintBGRA(M);
   if TimeTint.alpha > 0 then
     FFrameBuffer.FillRect(0, 0, FLayout.Width, FLayout.Height,
       TimeTint, dmDrawWithTransparency);
 
-  // 2. Semburat langit horizon saat fajar / senja
+  // 2. Gradasi langit malam lebih pekat di bagian atas saat Dark Mode malam aktif
+  if ANightFactor > 0.02 then
+  begin
+    BandH := H * 0.52;
+    SkyCol := WithAlpha(ThemeBGRA.AmbientNightSky,
+      Round(ThemeBGRA.AmbientNightSky.alpha * ANightFactor));
+    FFrameBuffer.GradientFill(0, 0, FLayout.Width, Round(BandH),
+      SkyCol, BGRA(SkyCol.red, SkyCol.green, SkyCol.blue, 0),
+      gtLinear, PointF(0, 0), PointF(0, BandH), dmDrawWithTransparency);
+  end;
+
+  // 3. Semburat langit horizon saat fajar / senja
   if ((M >= 290) and (M <= 420)) or ((M >= 1005) and (M <= 1155)) then
   begin
     BandH := H * 0.34;
-    TopGlow := WithAlpha(TimeTint, Min(48, Round(TimeTint.alpha * 1.35)));
+    TopGlow := WithAlpha(TimeTint, Min(72, Round(TimeTint.alpha * 1.15)));
     FFrameBuffer.GradientFill(0, 0, FLayout.Width, Round(BandH),
       TopGlow, BGRA(TopGlow.red, TopGlow.green, TopGlow.blue, 0),
       gtLinear, PointF(0, 0), PointF(0, BandH), dmDrawWithTransparency);
   end;
 
-  // 3. Langit malam mabit: bintang halus di atas cakrawala pegunungan utara
-  if (M < 310) or (M >= 1140) then
+  // 4. Bintang & bulan sabit halus di langit utara saat malam mabit
+  if ANightFactor > 0.08 then
   begin
-    if M >= 1140 then
-      NightStrength := Min(1.0, (M - 1140) / 45.0)
-    else if M > 265 then
-      NightStrength := Max(0.0, (310 - M) / 45.0)
-    else
-      NightStrength := 1.0;
-
-    if NightStrength > 0.05 then
+    for I := 0 to NIGHT_STAR_COUNT - 1 do
     begin
-      for I := 0 to NIGHT_STAR_COUNT - 1 do
-      begin
-        Twinkle := 0.55 + 0.45 * Sin(AAnimTimeSec * 2.2 + FNightStars[I].Phase);
-        StarCol := BGRA(255, 248, 224, Round(145 * NightStrength * Twinkle));
-        FFrameBuffer.FillEllipseAntialias(
-          FNightStars[I].X * W,
-          FNightStars[I].Y * H,
-          FNightStars[I].Size * Sc,
-          FNightStars[I].Size * Sc,
-          StarCol);
-      end;
+      Twinkle := 0.55 + 0.45 * Sin(AAnimTimeSec * 2.2 + FNightStars[I].Phase);
+      StarCol := BGRA(255, 248, 224, Round(215 * ANightFactor * Twinkle));
+      FFrameBuffer.FillEllipseAntialias(
+        FNightStars[I].X * W,
+        FNightStars[I].Y * H,
+        FNightStars[I].Size * Sc,
+        FNightStars[I].Size * Sc,
+        StarCol);
     end;
+
+    // Bulan sabit halus di langit utara (bebas dari linimasa & notifikasi)
+    MoonX := W * 0.72;
+    MoonY := H * 0.105;
+    MoonR := 9.0 * Sc;
+    FFrameBuffer.FillEllipseAntialias(MoonX, MoonY, MoonR * 1.8, MoonR * 1.8,
+      BGRA(242, 232, 198, Round(26 * ANightFactor)));
+    FFrameBuffer.FillEllipseAntialias(MoonX, MoonY, MoonR, MoonR,
+      BGRA(250, 242, 214, Round(210 * ANightFactor)));
+    FFrameBuffer.FillEllipseAntialias(MoonX + MoonR * 0.38, MoonY - MoonR * 0.14,
+      MoonR * 0.88, MoonR * 0.88,
+      BGRA(14, 22, 38, Round(220 * ANightFactor)));
   end;
 
-  // 4. Bias panas gurun (Heat Haze) saat suhu tinggi (>= 36.5°C)
-  HeatTint := ComputeHeatTintBGRA(AState.CurrentTempC);
-  if HeatTint.alpha > 0 then
+  // 5. Bias panas gurun (Heat Haze) saat suhu tinggi di siang hari (>= 36.5°C)
+  if ANightFactor < 0.75 then
   begin
-    FFrameBuffer.GradientFill(0, 0, FLayout.Width, FLayout.Height,
-      BGRA(HeatTint.red, HeatTint.green, HeatTint.blue, Round(HeatTint.alpha * 0.25)),
-      HeatTint,
-      gtLinear, PointF(0, 0), PointF(0, H), dmDrawWithTransparency);
+    HeatTint := ComputeHeatTintBGRA(AState.CurrentTempC);
+    if HeatTint.alpha > 0 then
+    begin
+      HeatTint.alpha := Round(HeatTint.alpha * (1.0 - ANightFactor));
+      FFrameBuffer.GradientFill(0, 0, FLayout.Width, FLayout.Height,
+        BGRA(HeatTint.red, HeatTint.green, HeatTint.blue, Round(HeatTint.alpha * 0.25)),
+        HeatTint,
+        gtLinear, PointF(0, 0), PointF(0, H), dmDrawWithTransparency);
+    end;
   end;
 end;
 
 procedure TTopoRenderer.DrawSandWeatherLayer(const AState: TSimState;
-  ADeltaSec, AAnimTimeSec: Single);
+  ADeltaSec, AAnimTimeSec, ANightFactor: Single);
 var
-  WindFactor, W, H, Sc, Px, Py, Rad, StreakLen: Single;
+  WindFactor, NightDim, W, H, Sc, Px, Py, Rad, StreakLen: Single;
   I: Integer;
   BaseCol, Col: TBGRAPixel;
 begin
@@ -811,6 +821,9 @@ begin
   if not AState.Paused then
     UpdateSandParticles(ADeltaSec, WindFactor);
 
+  // Redupkan partikel pasir saat malam agar tidak terlalu kontras di atas latar gelap
+  NightDim := 1.0 - (ANightFactor * 0.55);
+
   W := FLayout.Width;
   H := FLayout.Height;
   Sc := FLayout.Scale;
@@ -824,7 +837,8 @@ begin
       BaseCol := ThemeBGRA.SandParticleWarm;
     end;
 
-    Col := WithAlpha(BaseCol, Round(BaseCol.alpha * (0.28 + WindFactor * 0.72)));
+    Col := WithAlpha(BaseCol,
+      Round(BaseCol.alpha * (0.28 + WindFactor * 0.72) * NightDim));
     Px := FSandParticles[I].X * W;
     Py := FSandParticles[I].Y * H +
           Sin(AAnimTimeSec * 1.8 + FSandParticles[I].Phase) * (3.5 * Sc);
@@ -832,7 +846,6 @@ begin
 
     if WindFactor >= 0.55 then
     begin
-      // Saat terik ekstrem, partikel membentuk sapuan debu angin gurun yang halus
       StreakLen := (5.0 + WindFactor * 9.0) * Sc;
       FFrameBuffer.DrawLineAntialias(Px - StreakLen, Py + 1.0 * Sc, Px, Py,
         WithAlpha(Col, Round(Col.alpha * 0.65)), Max(1.0, Rad * 0.65));
@@ -845,9 +858,8 @@ end;
 procedure TTopoRenderer.BuildStaticLayer(const AScenario: TScenarioConfig);
 var
   Cr: TCorridorID;
-  Sc, TrackW, Y: Single;
+  Sc, TrackW: Single;
   Pos, Tan: TPointF;
-  LR: TRectF;
 begin
   Sc := FLayout.Scale;
 
@@ -874,72 +886,26 @@ begin
     Tan := SampleCorridorTangent(FLayout, Cr, 0.50, False);
     DrawChevron(FStaticCache, Pos, Tan, 4.5 * Sc,
       WithAlpha(ThemeBGRA.CorridorArrow, 170));
-
-    if FShowCorridorLabels then
-    begin
-      SetFont(FStaticCache, 11.0 * Sc, True, False);
-      FStaticCache.TextOut(
-        FLayout.Corridors[Cr].LabelPos.X,
-        FLayout.Corridors[Cr].LabelPos.Y - 6.0 * Sc,
-        TrSafe(AScenario.Corridors[Cr].LabelKey, UpperCase(CorridorIDToStr(Cr))),
-        ThemeBGRA.TextPrimary, taCenter);
-    end;
-  end;
-
-  // Kotak Legenda Minimalis di Pojok Kiri Bawah
-  if FShowLegend then
-  begin
-    LR := FLayout.LegendRect;
-    FStaticCache.FillRoundRectAntialias(LR.Left + 2.0 * Sc, LR.Top + 3.0 * Sc,
-      LR.Right + 2.0 * Sc, LR.Bottom + 3.0 * Sc, 6.0 * Sc, 6.0 * Sc,
-      BGRA(120, 105, 86, 38));
-    FStaticCache.FillRoundRectAntialias(LR.Left, LR.Top, LR.Right, LR.Bottom,
-      6.0 * Sc, 6.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 238));
-    FStaticCache.RoundRectAntialias(LR.Left, LR.Top, LR.Right, LR.Bottom,
-      6.0 * Sc, 6.0 * Sc, ThemeBGRA.LegendBorder, 1.0);
-
-    SetFont(FStaticCache, 10.5 * Sc, False, False);
-
-    // Baris 1: Reguler (Pil) & Risti (Berlian)
-    Y := LR.Top + 16.0 * Sc;
-    FStaticCache.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 3.5 * Sc,
-      LR.Left + 22.0 * Sc, Y + 3.5 * Sc, 3.0 * Sc, 3.0 * Sc, ThemeBGRA.MaktabSolid[mkA]);
-    FStaticCache.TextOut(LR.Left + 28.0 * Sc, Y - 6.5 * Sc,
-      TrSafe('map.legend_regular', 'Reguler'), ThemeBGRA.TextSecondary, taLeftJustify);
-
-    DrawDiamond(FStaticCache, LR.Left + 114.0 * Sc, Y, 4.8 * Sc,
-      ThemeBGRA.MaktabSolid[mkB], ThemeBGRA.RistiDiamondBorder, 1.0);
-    FStaticCache.TextOut(LR.Left + 124.0 * Sc, Y - 6.5 * Sc,
-      TrSafe('map.legend_risti', 'Risti'), ThemeBGRA.TextSecondary, taLeftJustify);
-
-    // Baris 2: Bus & Jalur Murur
-    Y := LR.Top + 37.0 * Sc;
-    FStaticCache.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 4.0 * Sc,
-      LR.Left + 24.0 * Sc, Y + 4.0 * Sc, 2.5 * Sc, 2.5 * Sc, ThemeBGRA.MaktabSolid[mkC]);
-    FStaticCache.TextOut(LR.Left + 28.0 * Sc, Y - 6.5 * Sc,
-      TrSafe('map.legend_bus', 'Bus'), ThemeBGRA.TextSecondary, taLeftJustify);
-
-    FStaticCache.DrawLineAntialias(LR.Left + 106.0 * Sc, Y,
-      LR.Left + 120.0 * Sc, Y, ThemeBGRA.MururLane, 2.5 * Sc);
-    FStaticCache.TextOut(LR.Left + 124.0 * Sc, Y - 6.5 * Sc,
-      TrSafe('map.legend_murur', 'Murur'), ThemeBGRA.TextSecondary, taLeftJustify);
   end;
 
   FStaticDirty := False;
 end;
 
 procedure TTopoRenderer.DrawDynamicCorridors(const AState: TSimState;
-  APulse01: Single);
+  const AScenario: TScenarioConfig; APulse01, ANightFactor: Single);
 var
   Cr: TCorridorID;
   Sc, TrackW, InnerW: Single;
-  Col: TBGRAPixel;
+  Col, LabelCol: TBGRAPixel;
   IsSelected, IsHovered: Boolean;
   CapStr: string;
 begin
   Sc := FLayout.Scale;
   FFrameBuffer.LineCap := pecRound;
   FFrameBuffer.JoinStyle := pjsRound;
+
+  // Warna label koridor otomatis cerah saat malam agar tetap kontras di atas latar gelap
+  LabelCol := LerpBGRA(ThemeBGRA.TextPrimary, BGRA(238, 234, 224, 255), ANightFactor);
 
   for Cr := Low(TCorridorID) to High(TCorridorID) do
   begin
@@ -954,26 +920,37 @@ begin
     if IsSelected or IsHovered then
     begin
       if IsSelected then
-        Col := ThemeBGRA.NodeFocusBorder
+        Col := LerpBGRA(ThemeBGRA.NodeFocusBorder, BGRA(220, 214, 198, 255), ANightFactor * 0.7)
       else
-        Col := WithAlpha(ThemeBGRA.NodeFocusBorder, 130);
+        Col := WithAlpha(LerpBGRA(ThemeBGRA.NodeFocusBorder, BGRA(220, 214, 198, 255), ANightFactor * 0.7), 140);
       FFrameBuffer.DrawPolyLineAntialias(FCorridorPts[Cr], Col, TrackW + 5.0 * Sc, False);
       FFrameBuffer.DrawPolyLineAntialias(FCorridorPts[Cr], ThemeBGRA.CorridorTrack, TrackW, False);
     end;
 
-    // Lapisan warna kepadatan koridor / Jalur Prioritas
+    // Lapisan warna kepadatan koridor / Jalur Prioritas (tetap terang di atas malam)
     if AState.Corridors[Cr].PriorityLaneTimerMin > 0.0 then
     begin
-      Col := WithAlpha(ThemeBGRA.PriorityLane, 190);
+      Col := WithAlpha(ThemeBGRA.PriorityLane, 215);
       FFrameBuffer.DrawPolyLineAntialias(FCorridorPts[Cr], Col, TrackW * 0.65, False);
     end
     else if AState.Corridors[Cr].ActiveBusCount > 0 then
     begin
-      Col := StatusToBGRA(AState.Corridors[Cr].StatusLevel, 175);
+      Col := StatusToBGRA(AState.Corridors[Cr].StatusLevel, 200);
       if AState.Corridors[Cr].StatusLevel = slEmergency then
-        Col.alpha := Round(140 + 85 * APulse01);
+        Col.alpha := Round(160 + 85 * APulse01);
       InnerW := TrackW * Min(0.82, 0.30 + AState.Corridors[Cr].Density01 * 0.45);
       FFrameBuffer.DrawPolyLineAntialias(FCorridorPts[Cr], Col, InnerW, False);
+    end;
+
+    // Label koridor (dirender di atas lapisan malam agar selalu tajam)
+    if FShowCorridorLabels then
+    begin
+      SetFont(FFrameBuffer, 11.0 * Sc, True, False);
+      FFrameBuffer.TextOut(
+        FLayout.Corridors[Cr].LabelPos.X,
+        FLayout.Corridors[Cr].LabelPos.Y - 6.0 * Sc,
+        TrSafe(AScenario.Corridors[Cr].LabelKey, UpperCase(CorridorIDToStr(Cr))),
+        LabelCol, taCenter);
     end;
 
     // Badge kepadatan atau penutupan lajur di koridor Z-M / A-Z saat aktif
@@ -988,7 +965,7 @@ begin
       else if AState.Corridors[Cr].PriorityLaneTimerMin > 0.0 then
         Col := ThemeBGRA.PriorityLane
       else
-        Col := StatusToBGRA(AState.Corridors[Cr].StatusLevel, 230);
+        Col := StatusToBGRA(AState.Corridors[Cr].StatusLevel, 235);
 
       DrawBadgePill(FFrameBuffer,
         FLayout.Corridors[Cr].LabelPos.X,
@@ -1040,7 +1017,7 @@ begin
   else
   begin
     // Garis putus-putus halus ketika Murur belum diaktifkan (zero allocation)
-    Col := WithAlpha(ThemeBGRA.MururLane, Round(95 + 35 * APulse01));
+    Col := WithAlpha(ThemeBGRA.MururLane, Round(120 + 40 * APulse01));
     I := 0;
     while I < MURUR_ARC_STEPS do
     begin
@@ -1190,7 +1167,7 @@ begin
 end;
 
 procedure TTopoRenderer.DrawNodes(const AState: TSimState;
-  const AScenario: TScenarioConfig; APulse01: Single);
+  const AScenario: TScenarioConfig; APulse01, ANightFactor: Single);
 var
   Nd: TNodeID;
   R: TRectF;
@@ -1211,12 +1188,22 @@ begin
     IsHovered  := (FHoveredHit.Kind in [htNode, htTentBlock]) and (FHoveredHit.Node = Nd);
     StatusCol  := StatusToBGRA(AState.Nodes[Nd].StatusLevel, 255);
 
-    // Bayangan halus di bawah kartu simpul agar kontras dengan latar gurun
+    // Pendar cahaya hangat di sekitar posko saat malam (agar objek tetap menonjol)
+    if ANightFactor > 0.15 then
+    begin
+      FFrameBuffer.FillRoundRectAntialias(
+        R.Left - 5.0 * Sc, R.Top - 5.0 * Sc,
+        R.Right + 5.0 * Sc, R.Bottom + 5.0 * Sc,
+        FLayout.NodeCornerRad + 4.0 * Sc, FLayout.NodeCornerRad + 4.0 * Sc,
+        BGRA(255, 236, 194, Round(38 * ANightFactor)));
+    end;
+
+    // Bayangan halus di bawah kartu simpul
     FFrameBuffer.FillRoundRectAntialias(
       R.Left + 2.5 * Sc, R.Top + 3.5 * Sc,
       R.Right + 2.5 * Sc, R.Bottom + 3.5 * Sc,
       FLayout.NodeCornerRad, FLayout.NodeCornerRad,
-      BGRA(112, 98, 80, 42));
+      BGRA(16, 18, 26, Round(42 + 48 * ANightFactor)));
 
     // Denyut aura darurat halus saat simpul berada pada status Emergency
     if AState.Nodes[Nd].StatusLevel = slEmergency then
@@ -1225,11 +1212,11 @@ begin
         R.Left - 3.5 * Sc, R.Top - 3.5 * Sc,
         R.Right + 3.5 * Sc, R.Bottom + 3.5 * Sc,
         FLayout.NodeCornerRad + 3.0 * Sc, FLayout.NodeCornerRad + 3.0 * Sc,
-        WithAlpha(ThemeBGRA.Status[slEmergency], Round(70 + 115 * APulse01)),
+        WithAlpha(ThemeBGRA.Status[slEmergency], Round(90 + 125 * APulse01)),
         3.0 * Sc);
     end;
 
-    // Isi kartu simpul
+    // Isi kartu simpul (tetap terang & bersih meskipun malam Dark Mode)
     FFrameBuffer.FillRoundRectAntialias(R.Left, R.Top, R.Right, R.Bottom,
       FLayout.NodeCornerRad, FLayout.NodeCornerRad, ThemeBGRA.NodeFill);
 
@@ -1287,7 +1274,7 @@ begin
         end;
     end;
 
-    // Lencana Unit Pendukung di tepi atas-kanan simpul (Pengarah Alur, Medis, Hidrasi, Insiden)
+    // Lencana Unit Pendukung di tepi atas-kanan simpul
     BadgeX := R.Right - 14.0 * Sc;
     BadgeY := R.Top - 2.0 * Sc;
 
@@ -1330,7 +1317,7 @@ begin
   end;
 end;
 
-procedure TTopoRenderer.DrawBuses(const AState: TSimState);
+procedure TTopoRenderer.DrawBuses(const AState: TSimState; ANightFactor: Single);
 var
   I: Integer;
   Sc, BusW, BusH, OffsetY: Single;
@@ -1360,6 +1347,11 @@ begin
     OffsetY := ((I mod 3) - 1) * (3.2 * Sc);
     Pos.Y := Pos.Y + OffsetY;
 
+    // Pendar lampu kendaraan lembut saat malam agar bus langsung terlihat jelas
+    if ANightFactor > 0.25 then
+      FFrameBuffer.FillEllipseAntialias(Pos.X, Pos.Y, BusW * 0.85, BusH * 1.05,
+        BGRA(255, 240, 192, Round(62 * ANightFactor)));
+
     if AState.Buses[I].State = bsBreakdown then
     begin
       FillCol := ThemeBGRA.BreakdownBadge;
@@ -1367,13 +1359,13 @@ begin
     end
     else if IsReverse then
     begin
-      FillCol := MaktabToSoftBGRA(AState.Buses[I].Maktab, 170);
-      BorderCol := MaktabToBGRA(AState.Buses[I].Maktab, 220);
+      FillCol := MaktabToSoftBGRA(AState.Buses[I].Maktab, 190);
+      BorderCol := MaktabToBGRA(AState.Buses[I].Maktab, 235);
     end
     else
     begin
       FillCol := MaktabToBGRA(AState.Buses[I].Maktab, 255);
-      BorderCol := BGRA(255, 255, 255, 210);
+      BorderCol := BGRA(255, 255, 255, 225);
     end;
 
     FFrameBuffer.FillRoundRectAntialias(
@@ -1421,6 +1413,52 @@ begin
     ThemeBGRA.AmbulanceCross, 2.2 * Sc);
 end;
 
+procedure TTopoRenderer.DrawLegend;
+var
+  Sc, Y: Single;
+  LR: TRectF;
+begin
+  if not FShowLegend then
+    Exit;
+
+  Sc := FLayout.Scale;
+  LR := FLayout.LegendRect;
+
+  FFrameBuffer.FillRoundRectAntialias(LR.Left + 2.0 * Sc, LR.Top + 3.0 * Sc,
+    LR.Right + 2.0 * Sc, LR.Bottom + 3.0 * Sc, 6.0 * Sc, 6.0 * Sc,
+    BGRA(16, 18, 26, 48));
+  FFrameBuffer.FillRoundRectAntialias(LR.Left, LR.Top, LR.Right, LR.Bottom,
+    6.0 * Sc, 6.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 242));
+  FFrameBuffer.RoundRectAntialias(LR.Left, LR.Top, LR.Right, LR.Bottom,
+    6.0 * Sc, 6.0 * Sc, ThemeBGRA.LegendBorder, 1.0);
+
+  SetFont(FFrameBuffer, 10.5 * Sc, False, False);
+
+  // Baris 1: Reguler (Pil) & Risti (Berlian)
+  Y := LR.Top + 16.0 * Sc;
+  FFrameBuffer.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 3.5 * Sc,
+    LR.Left + 22.0 * Sc, Y + 3.5 * Sc, 3.0 * Sc, 3.0 * Sc, ThemeBGRA.MaktabSolid[mkA]);
+  FFrameBuffer.TextOut(LR.Left + 28.0 * Sc, Y - 6.5 * Sc,
+    TrSafe('map.legend_regular', 'Reguler'), ThemeBGRA.TextSecondary, taLeftJustify);
+
+  DrawDiamond(FFrameBuffer, LR.Left + 114.0 * Sc, Y, 4.8 * Sc,
+    ThemeBGRA.MaktabSolid[mkB], ThemeBGRA.RistiDiamondBorder, 1.0);
+  FFrameBuffer.TextOut(LR.Left + 124.0 * Sc, Y - 6.5 * Sc,
+    TrSafe('map.legend_risti', 'Risti'), ThemeBGRA.TextSecondary, taLeftJustify);
+
+  // Baris 2: Bus & Jalur Murur
+  Y := LR.Top + 37.0 * Sc;
+  FFrameBuffer.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 4.0 * Sc,
+    LR.Left + 24.0 * Sc, Y + 4.0 * Sc, 2.5 * Sc, 2.5 * Sc, ThemeBGRA.MaktabSolid[mkC]);
+  FFrameBuffer.TextOut(LR.Left + 28.0 * Sc, Y - 6.5 * Sc,
+    TrSafe('map.legend_bus', 'Bus'), ThemeBGRA.TextSecondary, taLeftJustify);
+
+  FFrameBuffer.DrawLineAntialias(LR.Left + 106.0 * Sc, Y,
+    LR.Left + 120.0 * Sc, Y, ThemeBGRA.MururLane, 2.5 * Sc);
+  FFrameBuffer.TextOut(LR.Left + 124.0 * Sc, Y - 6.5 * Sc,
+    TrSafe('map.legend_murur', 'Murur'), ThemeBGRA.TextSecondary, taLeftJustify);
+end;
+
 procedure TTopoRenderer.DrawPhaseTimeline(const AState: TSimState;
   APulse01: Single);
 var
@@ -1435,7 +1473,6 @@ begin
   Prog01 := ComputeTimelineProgress01(AState);
   TrackTimelineMarkers(AState, Prog01);
 
-  // Sisakan ruang kanan untuk tumpukan notifikasi (204px + margin) & kiri untuk FPS overlay
   if FShowPerfOverlay then
     BarL := 140.0 * Sc
   else
@@ -1445,19 +1482,18 @@ begin
   if (BarR - BarL) < 260.0 * Sc then
     Exit;
 
-  // Batasi lebar maksimum agar tetap proporsional di layar lebar
   if (BarR - BarL) > 560.0 * Sc then
     BarR := BarL + 560.0 * Sc;
 
   BarT := 12.0 * Sc;
   BarB := BarT + 38.0 * Sc;
 
-  // Bayangan lembut + kartu bilah linimasa semi-transparan
+  // Bayangan lembut + kartu bilah linimasa (tetap terang di atas malam)
   FFrameBuffer.FillRoundRectAntialias(BarL + 2.0 * Sc, BarT + 2.5 * Sc,
     BarR + 2.0 * Sc, BarB + 2.5 * Sc, 7.0 * Sc, 7.0 * Sc,
-    BGRA(112, 98, 80, 34));
+    BGRA(16, 18, 26, 44));
   FFrameBuffer.FillRoundRectAntialias(BarL, BarT, BarR, BarB,
-    7.0 * Sc, 7.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 228));
+    7.0 * Sc, 7.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 238));
   FFrameBuffer.RoundRectAntialias(BarL, BarT, BarR, BarB,
     7.0 * Sc, 7.0 * Sc, ThemeBGRA.LegendBorder, 1.0);
 
@@ -1493,11 +1529,9 @@ begin
     SegL := TrackL + Idx * SegW + 1.5 * Sc;
     SegR := TrackL + (Idx + 1) * SegW - 1.5 * Sc;
 
-    // Latar segmen
     FFrameBuffer.FillRoundRectAntialias(SegL, TrackY - TrackH * 0.5,
       SegR, TrackY + TrackH * 0.5, 2.5 * Sc, 2.5 * Sc, ThemeBGRA.MaktabEmptyTent);
 
-    // Isian progres segmen (selesai vs fase aktif)
     if AState.IsFinished or (Ord(Ph) < Ord(AState.CurrentPhase)) then
     begin
       FFrameBuffer.FillRoundRectAntialias(SegL, TrackY - TrackH * 0.5,
@@ -1514,7 +1548,6 @@ begin
         SegFillR, TrackY + TrackH * 0.5, 2.5 * Sc, 2.5 * Sc, FillCol);
     end;
 
-    // Label singkat fase di bawah segmen
     PhName := TrSafe('phase.' + SimPhaseToStr(Ph), SimPhaseToStr(Ph));
     if Length(PhName) > 13 then
       PhName := Copy(PhName, 1, 12) + '.';
@@ -1533,7 +1566,6 @@ begin
     end;
   end;
 
-  // Garis pemisah cutoff antar fase
   for I := 1 to PhaseCount - 1 do
   begin
     MkX := TrackL + I * SegW;
@@ -1541,7 +1573,6 @@ begin
       ThemeBGRA.NodeBorder, 1.2 * Sc);
   end;
 
-  // Penanda titik krisis / gangguan yang pernah terjadi pada sesi ini
   for I := 0 to FTimelineMarkerCount - 1 do
   begin
     MkX := TrackL + TrackW * EnsureRange(FTimelineMarkers[I].Pos01, 0.0, 1.0);
@@ -1550,7 +1581,6 @@ begin
       BGRA(255, 255, 255, 230), 0.8);
   end;
 
-  // Kursor posisi waktu saat ini (berdenyut lembut saat simulasi berjalan)
   if not AState.Paused then
     FFrameBuffer.FillEllipseAntialias(CurX, TrackY, (5.5 + 1.5 * APulse01) * Sc,
       (5.5 + 1.5 * APulse01) * Sc, WithAlpha(ThemeBGRA.GoldValid, Round(65 + 75 * APulse01)));
@@ -1581,7 +1611,7 @@ end;
 procedure TTopoRenderer.Render(const AState: TSimState;
   const AScenario: TScenarioConfig; AAnimTimeSec: Double; AFPS: Single);
 var
-  Pulse01, DeltaSec: Single;
+  Pulse01, DeltaSec, NightFactor: Single;
 begin
   if FStaticDirty then
     BuildStaticLayer(AScenario);
@@ -1594,18 +1624,23 @@ begin
   // Salin cepat layer statis (memory blit langsung)
   FFrameBuffer.PutImage(0, 0, FStaticCache, dmSet);
 
-  // Layer atmosfer siang-malam & partikel pasir (tepat di atas latar, di bawah kartu)
-  DrawAtmosphereLayer(AState, AAnimTimeSec);
-  DrawSandWeatherLayer(AState, DeltaSec, AAnimTimeSec);
+  // Hitung faktor malam (0.0 siang -> 1.0 malam Dark Mode)
+  NightFactor := ComputeNightFactor(AState.MinuteOfDay);
+
+  // Layer atmosfer siang-malam & partikel pasir (hanya menggelapkan latar, BUKAN objek)
+  DrawAtmosphereLayer(AState, AAnimTimeSec, NightFactor);
+  DrawSandWeatherLayer(AState, DeltaSec, AAnimTimeSec, NightFactor);
 
   // Gelombang sinus 0..1 untuk denyut halus status darurat (1.5 Hz)
   Pulse01 := 0.5 + 0.5 * Sin(AAnimTimeSec * 4.712389);
 
-  DrawDynamicCorridors(AState, Pulse01);
+  // Seluruh objek operasional dirender terang & tajam di atas lapisan malam
+  DrawDynamicCorridors(AState, AScenario, Pulse01, NightFactor);
   DrawMururLane(AState, Pulse01);
-  DrawNodes(AState, AScenario, Pulse01);
-  DrawBuses(AState);
+  DrawNodes(AState, AScenario, Pulse01, NightFactor);
+  DrawBuses(AState, NightFactor);
   DrawAmbulance(AState, Pulse01);
+  DrawLegend;
   DrawPhaseTimeline(AState, Pulse01);
   DrawPerfOverlay(AFPS, AState.Paused);
 end;

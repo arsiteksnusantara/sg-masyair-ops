@@ -88,6 +88,7 @@ type
     procedure UpdateSandParticles(ADeltaSec, AWindFactor: Single);
     function ComputeTimelineProgress01(const AState: TSimState): Single;
     function GetDayPeriodLabel(AMinuteOfDay: Integer; ATempC: Double): string;
+    function GetShortPhaseLabel(APhase: TSimPhase; ACompact: Boolean): string;
     procedure TrackTimelineMarkers(const AState: TSimState; AProgress01: Single);
 
     procedure DrawChevron(ABmp: TBGRABitmap; const APos, ATan: TPointF;
@@ -116,7 +117,8 @@ type
     procedure BuildStaticLayer(const AScenario: TScenarioConfig);
     procedure DrawDynamicCorridors(const AState: TSimState;
       const AScenario: TScenarioConfig; APulse01, ANightFactor: Single);
-    procedure DrawMururLane(const AState: TSimState; APulse01: Single);
+    procedure DrawMururLane(const AState: TSimState; APulse01,
+      ANightFactor: Single);
     procedure DrawNodes(const AState: TSimState; const AScenario: TScenarioConfig;
       APulse01, ANightFactor: Single);
     procedure DrawTentBlocks(ANode: TNodeID; const AState: TSimState;
@@ -208,7 +210,7 @@ begin
   else
     ABmp.FontName := FFontName;
 
-  ABmp.FontHeight := Max(9, Round(ASizePx));
+  ABmp.FontHeight := Max(11, Round(ASizePx));
   if ABold then
     ABmp.FontStyle := [fsBold]
   else
@@ -354,6 +356,41 @@ begin
   end;
 end;
 
+function TTopoRenderer.GetShortPhaseLabel(APhase: TSimPhase;
+  ACompact: Boolean): string;
+begin
+  if IsID then
+  begin
+    case APhase of
+      phTarwiyah:       if ACompact then Result := 'Tarw.'    else Result := 'Tarwiyah';
+      phArafah:         Result := 'Arafah';
+      phMuzdalifahMina: if ACompact then Result := 'Muz-Min'  else Result := 'Muzd-Mina';
+      phNahar:          Result := 'Nahar';
+      phTasyrik1:       if ACompact then Result := 'Tasy. 1'  else Result := 'Tasyrik 1';
+      phTasyrik2:       if ACompact then Result := 'Tasy. 2'  else Result := 'Tasyrik 2';
+      phTasyrik3:       if ACompact then Result := 'Tasy. 3'  else Result := 'Tasyrik 3';
+      phCompleted:      Result := 'Selesai';
+    else
+      Result := SimPhaseToStr(APhase);
+    end;
+  end
+  else
+  begin
+    case APhase of
+      phTarwiyah:       if ACompact then Result := 'Tarw.'    else Result := 'Tarwiyah';
+      phArafah:         Result := 'Arafah';
+      phMuzdalifahMina: if ACompact then Result := 'Muz-Min'  else Result := 'Muzd-Mina';
+      phNahar:          Result := 'Nahar';
+      phTasyrik1:       if ACompact then Result := 'Tash. 1'  else Result := 'Tashriq 1';
+      phTasyrik2:       if ACompact then Result := 'Tash. 2'  else Result := 'Tashriq 2';
+      phTasyrik3:       if ACompact then Result := 'Tash. 3'  else Result := 'Tashriq 3';
+      phCompleted:      Result := 'Done';
+    else
+      Result := SimPhaseToStr(APhase);
+    end;
+  end;
+end;
+
 procedure TTopoRenderer.TrackTimelineMarkers(const AState: TSimState;
   AProgress01: Single);
 var
@@ -489,7 +526,7 @@ begin
   ABmp.FillRoundRectAntialias(ACx - AW * 0.5, ACy - AH * 0.5,
     ACx + AW * 0.5, ACy + AH * 0.5, Rad, Rad, ABg);
   SetFont(ABmp, AFontPx, True, False);
-  ABmp.TextOut(ACx, ACy - (AFontPx * 0.55), AText, ATextCol, taCenter);
+  ABmp.TextOut(ACx, ACy - (ABmp.FontHeight * 0.53), AText, ATextCol, taCenter);
 end;
 
 procedure TTopoRenderer.DrawDesertCurve(ABmp: TBGRABitmap;
@@ -895,17 +932,14 @@ procedure TTopoRenderer.DrawDynamicCorridors(const AState: TSimState;
   const AScenario: TScenarioConfig; APulse01, ANightFactor: Single);
 var
   Cr: TCorridorID;
-  Sc, TrackW, InnerW: Single;
+  Sc, TrackW, InnerW, LblW: Single;
   Col, LabelCol: TBGRAPixel;
   IsSelected, IsHovered: Boolean;
-  CapStr: string;
+  CapStr, LblStr: string;
 begin
   Sc := FLayout.Scale;
   FFrameBuffer.LineCap := pecRound;
   FFrameBuffer.JoinStyle := pjsRound;
-
-  // Warna label koridor otomatis cerah saat malam agar tetap kontras di atas latar gelap
-  LabelCol := LerpBGRA(ThemeBGRA.TextPrimary, BGRA(238, 234, 224, 255), ANightFactor);
 
   for Cr := Low(TCorridorID) to High(TCorridorID) do
   begin
@@ -942,15 +976,30 @@ begin
       FFrameBuffer.DrawPolyLineAntialias(FCorridorPts[Cr], Col, InnerW, False);
     end;
 
-    // Label koridor (dirender di atas lapisan malam agar selalu tajam)
+    // Label koridor (lebih besar + latar tipis saat senja/malam agar kontras)
     if FShowCorridorLabels then
     begin
-      SetFont(FFrameBuffer, 11.0 * Sc, True, False);
+      LblStr := TrSafe(AScenario.Corridors[Cr].LabelKey, UpperCase(CorridorIDToStr(Cr)));
+      SetFont(FFrameBuffer, 15.0 * Sc, True, False);
+      if ANightFactor >= 0.25 then
+      begin
+        LabelCol := BGRA(248, 244, 236, 255);
+        LblW := Max(36.0 * Sc, FFrameBuffer.TextSize(LblStr).cx + 10.0 * Sc);
+        FFrameBuffer.FillRoundRectAntialias(
+          FLayout.Corridors[Cr].LabelPos.X - LblW * 0.5,
+          FLayout.Corridors[Cr].LabelPos.Y - 10.5 * Sc,
+          FLayout.Corridors[Cr].LabelPos.X + LblW * 0.5,
+          FLayout.Corridors[Cr].LabelPos.Y + 8.5 * Sc,
+          4.0 * Sc, 4.0 * Sc,
+          BGRA(18, 24, 38, Round(145 * Min(1.0, ANightFactor * 1.4))));
+      end
+      else
+        LabelCol := ThemeBGRA.TextPrimary;
+
       FFrameBuffer.TextOut(
         FLayout.Corridors[Cr].LabelPos.X,
-        FLayout.Corridors[Cr].LabelPos.Y - 6.0 * Sc,
-        TrSafe(AScenario.Corridors[Cr].LabelKey, UpperCase(CorridorIDToStr(Cr))),
-        LabelCol, taCenter);
+        FLayout.Corridors[Cr].LabelPos.Y - 8.5 * Sc,
+        LblStr, LabelCol, taCenter);
     end;
 
     // Badge kepadatan atau penutupan lajur di koridor Z-M / A-Z saat aktif
@@ -969,13 +1018,14 @@ begin
 
       DrawBadgePill(FFrameBuffer,
         FLayout.Corridors[Cr].LabelPos.X,
-        FLayout.Corridors[Cr].LabelPos.Y + 12.0 * Sc,
-        36.0 * Sc, 14.0 * Sc, CapStr, Col, BGRA(255, 255, 255, 255), 9.5 * Sc);
+        FLayout.Corridors[Cr].LabelPos.Y + 19.5 * Sc,
+        48.0 * Sc, 19.0 * Sc, CapStr, Col, BGRA(255, 255, 255, 255), 13.0 * Sc);
     end;
   end;
 end;
 
-procedure TTopoRenderer.DrawMururLane(const AState: TSimState; APulse01: Single);
+procedure TTopoRenderer.DrawMururLane(const AState: TSimState; APulse01,
+  ANightFactor: Single);
 var
   I: Integer;
   Sc, Len: Single;
@@ -988,7 +1038,7 @@ begin
 
   if AState.MururEnabled then
   begin
-    Col := ThemeBGRA.MururLane;
+    Col := LerpBGRA(ThemeBGRA.MururLane, BGRA(112, 214, 208, 255), ANightFactor * 0.85);
     if FHoveredHit.Kind = htMururLane then
       FFrameBuffer.DrawPolyLineAntialias(FMururPts, WithAlpha(Col, 90), 9.0 * Sc, False);
 
@@ -1007,11 +1057,11 @@ begin
     begin
       Tan.X := Tan.X / Len;
       Tan.Y := Tan.Y / Len;
-      DrawChevron(FFrameBuffer, Pos, Tan, 4.5 * Sc, Col);
+      DrawChevron(FFrameBuffer, Pos, Tan, 4.8 * Sc, Col);
     end;
 
-    SetFont(FFrameBuffer, 10.5 * Sc, True, False);
-    FFrameBuffer.TextOut(FLayout.Murur.LabelPos.X, FLayout.Murur.LabelPos.Y - 6.0 * Sc,
+    SetFont(FFrameBuffer, 14.5 * Sc, True, False);
+    FFrameBuffer.TextOut(FLayout.Murur.LabelPos.X, FLayout.Murur.LabelPos.Y - 8.0 * Sc,
       TrSafe('map.murur_lane', 'Jalur Murur (Risti)'), Col, taCenter);
   end
   else
@@ -1084,11 +1134,11 @@ begin
     FFrameBuffer.RoundRectAntialias(R.Left, R.Top, R.Right, R.Bottom,
       FLayout.TentCornerRad, FLayout.TentCornerRad, BorderCol, 1.5 * Sc);
 
-    // Label huruf maktab & angka rombongan
-    SetFont(FFrameBuffer, 9.5 * Sc, True, True);
-    FFrameBuffer.TextOut((R.Left + R.Right) * 0.5, R.Top + 3.0 * Sc,
+    // Label huruf maktab & angka rombongan (diperbesar agar jelas)
+    SetFont(FFrameBuffer, 14.5 * Sc, True, True);
+    FFrameBuffer.TextOut((R.Left + R.Right) * 0.5, R.Top + 4.0 * Sc,
       MaktabIDToStr(Mk), ThemeBGRA.TextPrimary, taCenter);
-    FFrameBuffer.TextOut((R.Left + R.Right) * 0.5, R.Bottom - 13.0 * Sc,
+    FFrameBuffer.TextOut((R.Left + R.Right) * 0.5, R.Bottom - 19.0 * Sc,
       IntToStr(Cnt), ThemeBGRA.TextPrimary, taCenter);
   end;
 end;
@@ -1248,16 +1298,16 @@ begin
     FFrameBuffer.RoundRectAntialias(R.Left, R.Top, R.Right, R.Bottom,
       FLayout.NodeCornerRad, FLayout.NodeCornerRad, BorderCol, BorderW);
 
-    // Nama Simpul
+    // Nama Simpul (diperbesar agar tajam)
     TitleStr := TrSafe(AScenario.Nodes[Nd].NameKey, UpperCase(NodeIDToStr(Nd)));
-    SetFont(FFrameBuffer, 12.5 * Sc, True, False);
-    FFrameBuffer.TextOut(Cx, R.Top + 11.0 * Sc, TitleStr, ThemeBGRA.TextPrimary, taCenter);
+    SetFont(FFrameBuffer, 16.5 * Sc, True, False);
+    FFrameBuffer.TextOut(Cx, R.Top + 7.5 * Sc, TitleStr, ThemeBGRA.TextPrimary, taCenter);
 
     // Angka Rombongan & Kapasitas Nyaman
     CountStr := Format('%d / %d', [AState.Nodes[Nd].GroupCount,
       AScenario.Nodes[Nd].ComfortCap]);
-    SetFont(FFrameBuffer, 11.0 * Sc, True, True);
-    FFrameBuffer.TextOut(Cx, R.Top + 28.0 * Sc, CountStr, StatusCol, taCenter);
+    SetFont(FFrameBuffer, 15.0 * Sc, True, True);
+    FFrameBuffer.TextOut(Cx, R.Top + 25.0 * Sc, CountStr, StatusCol, taCenter);
 
     // Konten internal khusus tiap simpul
     case Nd of
@@ -1267,38 +1317,38 @@ begin
         DrawMuzdalifahQueue(AState, APulse01);
       ndHotelMakkah:
         begin
-          SetFont(FFrameBuffer, 9.5 * Sc, False, False);
-          FFrameBuffer.TextOut(Cx, R.Bottom - 19.0 * Sc,
+          SetFont(FFrameBuffer, 13.5 * Sc, False, False);
+          FFrameBuffer.TextOut(Cx, R.Bottom - 23.0 * Sc,
             TrSafe('node.hotel_makkah_sub', 'Hotel / Selesai'),
-            ThemeBGRA.TextMuted, taCenter);
+            ThemeBGRA.TextSecondary, taCenter);
         end;
     end;
 
     // Lencana Unit Pendukung di tepi atas-kanan simpul
-    BadgeX := R.Right - 14.0 * Sc;
-    BadgeY := R.Top - 2.0 * Sc;
+    BadgeX := R.Right - 17.0 * Sc;
+    BadgeY := R.Top - 3.0 * Sc;
 
     if AState.Nodes[Nd].MarshalCount > 0 then
     begin
-      DrawBadgePill(FFrameBuffer, BadgeX, BadgeY, 26.0 * Sc, 14.0 * Sc,
+      DrawBadgePill(FFrameBuffer, BadgeX, BadgeY, 34.0 * Sc, 20.0 * Sc,
         'P' + IntToStr(AState.Nodes[Nd].MarshalCount),
-        ThemeBGRA.PriorityLane, BGRA(255, 255, 255, 255), 9.0 * Sc);
-      BadgeX := BadgeX - 28.0 * Sc;
+        ThemeBGRA.PriorityLane, BGRA(255, 255, 255, 255), 13.0 * Sc);
+      BadgeX := BadgeX - 37.0 * Sc;
     end;
 
     if AState.Nodes[Nd].MedicalTeamCount > 0 then
     begin
-      DrawBadgePill(FFrameBuffer, BadgeX, BadgeY, 26.0 * Sc, 14.0 * Sc,
+      DrawBadgePill(FFrameBuffer, BadgeX, BadgeY, 34.0 * Sc, 20.0 * Sc,
         'M' + IntToStr(AState.Nodes[Nd].MedicalTeamCount),
-        ThemeBGRA.Status[slSafe], BGRA(255, 255, 255, 255), 9.0 * Sc);
-      BadgeX := BadgeX - 28.0 * Sc;
+        ThemeBGRA.Status[slSafe], BGRA(255, 255, 255, 255), 13.0 * Sc);
+      BadgeX := BadgeX - 37.0 * Sc;
     end;
 
     if AState.Nodes[Nd].HydrationActiveMin > 0.0 then
     begin
-      DrawBadgePill(FFrameBuffer, BadgeX, BadgeY, 24.0 * Sc, 14.0 * Sc,
-        'H2O', ThemeBGRA.MururLane, BGRA(255, 255, 255, 255), 8.5 * Sc);
-      BadgeX := BadgeX - 26.0 * Sc;
+      DrawBadgePill(FFrameBuffer, BadgeX, BadgeY, 38.0 * Sc, 20.0 * Sc,
+        'H2O', ThemeBGRA.MururLane, BGRA(255, 255, 255, 255), 12.5 * Sc);
+      BadgeX := BadgeX - 41.0 * Sc;
     end;
 
     // Hitung insiden medis aktif di simpul ini
@@ -1310,9 +1360,9 @@ begin
 
     if ActiveMed > 0 then
     begin
-      DrawBadgePill(FFrameBuffer, R.Left + 16.0 * Sc, R.Top - 2.0 * Sc,
-        28.0 * Sc, 15.0 * Sc, '+' + IntToStr(ActiveMed),
-        ThemeBGRA.AmbulanceCross, BGRA(255, 255, 255, 255), 9.5 * Sc);
+      DrawBadgePill(FFrameBuffer, R.Left + 18.0 * Sc, R.Top - 3.0 * Sc,
+        34.0 * Sc, 20.0 * Sc, '+' + IntToStr(ActiveMed),
+        ThemeBGRA.AmbulanceCross, BGRA(255, 255, 255, 255), 13.5 * Sc);
     end;
   end;
 end;
@@ -1423,77 +1473,82 @@ begin
 
   Sc := FLayout.Scale;
   LR := FLayout.LegendRect;
+  if (LR.Right - LR.Left) < 206.0 * Sc then
+    LR.Right := LR.Left + 206.0 * Sc;
+  if (LR.Bottom - LR.Top) < 56.0 * Sc then
+    LR.Top := LR.Bottom - 56.0 * Sc;
 
   FFrameBuffer.FillRoundRectAntialias(LR.Left + 2.0 * Sc, LR.Top + 3.0 * Sc,
     LR.Right + 2.0 * Sc, LR.Bottom + 3.0 * Sc, 6.0 * Sc, 6.0 * Sc,
     BGRA(16, 18, 26, 48));
   FFrameBuffer.FillRoundRectAntialias(LR.Left, LR.Top, LR.Right, LR.Bottom,
-    6.0 * Sc, 6.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 242));
+    6.0 * Sc, 6.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 244));
   FFrameBuffer.RoundRectAntialias(LR.Left, LR.Top, LR.Right, LR.Bottom,
     6.0 * Sc, 6.0 * Sc, ThemeBGRA.LegendBorder, 1.0);
 
-  SetFont(FFrameBuffer, 10.5 * Sc, False, False);
+  SetFont(FFrameBuffer, 14.5 * Sc, False, False);
 
   // Baris 1: Reguler (Pil) & Risti (Berlian)
-  Y := LR.Top + 16.0 * Sc;
-  FFrameBuffer.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 3.5 * Sc,
-    LR.Left + 22.0 * Sc, Y + 3.5 * Sc, 3.0 * Sc, 3.0 * Sc, ThemeBGRA.MaktabSolid[mkA]);
-  FFrameBuffer.TextOut(LR.Left + 28.0 * Sc, Y - 6.5 * Sc,
-    TrSafe('map.legend_regular', 'Reguler'), ThemeBGRA.TextSecondary, taLeftJustify);
+  Y := LR.Top + 17.0 * Sc;
+  FFrameBuffer.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 4.0 * Sc,
+    LR.Left + 25.0 * Sc, Y + 4.0 * Sc, 3.5 * Sc, 3.5 * Sc, ThemeBGRA.MaktabSolid[mkA]);
+  FFrameBuffer.TextOut(LR.Left + 32.0 * Sc, Y - 8.5 * Sc,
+    TrSafe('map.legend_regular', 'Reguler'), ThemeBGRA.TextPrimary, taLeftJustify);
 
-  DrawDiamond(FFrameBuffer, LR.Left + 114.0 * Sc, Y, 4.8 * Sc,
+  DrawDiamond(FFrameBuffer, LR.Left + 120.0 * Sc, Y, 5.2 * Sc,
     ThemeBGRA.MaktabSolid[mkB], ThemeBGRA.RistiDiamondBorder, 1.0);
-  FFrameBuffer.TextOut(LR.Left + 124.0 * Sc, Y - 6.5 * Sc,
-    TrSafe('map.legend_risti', 'Risti'), ThemeBGRA.TextSecondary, taLeftJustify);
+  FFrameBuffer.TextOut(LR.Left + 132.0 * Sc, Y - 8.5 * Sc,
+    TrSafe('map.legend_risti', 'Risti'), ThemeBGRA.TextPrimary, taLeftJustify);
 
   // Baris 2: Bus & Jalur Murur
-  Y := LR.Top + 37.0 * Sc;
-  FFrameBuffer.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 4.0 * Sc,
-    LR.Left + 24.0 * Sc, Y + 4.0 * Sc, 2.5 * Sc, 2.5 * Sc, ThemeBGRA.MaktabSolid[mkC]);
-  FFrameBuffer.TextOut(LR.Left + 28.0 * Sc, Y - 6.5 * Sc,
-    TrSafe('map.legend_bus', 'Bus'), ThemeBGRA.TextSecondary, taLeftJustify);
+  Y := LR.Top + 39.0 * Sc;
+  FFrameBuffer.FillRoundRectAntialias(LR.Left + 10.0 * Sc, Y - 4.5 * Sc,
+    LR.Left + 26.0 * Sc, Y + 4.5 * Sc, 2.5 * Sc, 2.5 * Sc, ThemeBGRA.MaktabSolid[mkC]);
+  FFrameBuffer.TextOut(LR.Left + 32.0 * Sc, Y - 8.5 * Sc,
+    TrSafe('map.legend_bus', 'Bus'), ThemeBGRA.TextPrimary, taLeftJustify);
 
-  FFrameBuffer.DrawLineAntialias(LR.Left + 106.0 * Sc, Y,
-    LR.Left + 120.0 * Sc, Y, ThemeBGRA.MururLane, 2.5 * Sc);
-  FFrameBuffer.TextOut(LR.Left + 124.0 * Sc, Y - 6.5 * Sc,
-    TrSafe('map.legend_murur', 'Murur'), ThemeBGRA.TextSecondary, taLeftJustify);
+  FFrameBuffer.DrawLineAntialias(LR.Left + 112.0 * Sc, Y,
+    LR.Left + 126.0 * Sc, Y, ThemeBGRA.MururLane, 2.8 * Sc);
+  FFrameBuffer.TextOut(LR.Left + 132.0 * Sc, Y - 8.5 * Sc,
+    TrSafe('map.legend_murur', 'Murur'), ThemeBGRA.TextPrimary, taLeftJustify);
 end;
 
 procedure TTopoRenderer.DrawPhaseTimeline(const AState: TSimState;
   APulse01: Single);
 var
   Sc, BarL, BarR, BarT, BarB, TrackL, TrackR, TrackY, TrackW, TrackH: Single;
-  Prog01, CurX, SegW, SegL, SegR, SegFillR, MkX: Single;
+  Prog01, CurX, SegW, SegL, SegR, SegFillR, MkX, LblFontPx: Single;
   PhaseCount, Idx, I: Integer;
   Ph: TSimPhase;
   PhName, PeriodTxt: string;
   FillCol, DotCol, PeriodBg: TBGRAPixel;
+  CompactLabels: Boolean;
 begin
   Sc := FLayout.Scale;
   Prog01 := ComputeTimelineProgress01(AState);
   TrackTimelineMarkers(AState, Prog01);
 
   if FShowPerfOverlay then
-    BarL := 140.0 * Sc
+    BarL := 162.0 * Sc
   else
     BarL := 14.0 * Sc;
-  BarR := FLayout.Width - 230.0 * Sc;
+  BarR := FLayout.Width - 226.0 * Sc;
 
-  if (BarR - BarL) < 260.0 * Sc then
+  if (BarR - BarL) < 280.0 * Sc then
     Exit;
 
-  if (BarR - BarL) > 560.0 * Sc then
-    BarR := BarL + 560.0 * Sc;
+  if (BarR - BarL) > 780.0 * Sc then
+    BarR := BarL + 780.0 * Sc;
 
   BarT := 12.0 * Sc;
-  BarB := BarT + 38.0 * Sc;
+  BarB := BarT + 50.0 * Sc;
 
   // Bayangan lembut + kartu bilah linimasa (tetap terang di atas malam)
   FFrameBuffer.FillRoundRectAntialias(BarL + 2.0 * Sc, BarT + 2.5 * Sc,
     BarR + 2.0 * Sc, BarB + 2.5 * Sc, 7.0 * Sc, 7.0 * Sc,
     BGRA(16, 18, 26, 44));
   FFrameBuffer.FillRoundRectAntialias(BarL, BarT, BarR, BarB,
-    7.0 * Sc, 7.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 238));
+    7.0 * Sc, 7.0 * Sc, WithAlpha(ThemeBGRA.LegendBg, 242));
   FFrameBuffer.RoundRectAntialias(BarL, BarT, BarR, BarB,
     7.0 * Sc, 7.0 * Sc, ThemeBGRA.LegendBorder, 1.0);
 
@@ -1506,15 +1561,15 @@ begin
   else
     PeriodBg := ThemeBGRA.MururLane;
 
-  DrawBadgePill(FFrameBuffer, BarR - 46.0 * Sc, (BarT + BarB) * 0.5,
-    76.0 * Sc, 18.0 * Sc, PeriodTxt, PeriodBg, BGRA(255, 255, 255, 255), 9.0 * Sc);
+  DrawBadgePill(FFrameBuffer, BarR - 56.0 * Sc, (BarT + BarB) * 0.5,
+    96.0 * Sc, 25.0 * Sc, PeriodTxt, PeriodBg, BGRA(255, 255, 255, 255), 13.0 * Sc);
 
   // Area trek bersegmen tiap fase Armuzna
-  TrackL := BarL + 12.0 * Sc;
-  TrackR := BarR - 92.0 * Sc;
+  TrackL := BarL + 14.0 * Sc;
+  TrackR := BarR - 114.0 * Sc;
   TrackW := TrackR - TrackL;
-  TrackY := BarT + 13.0 * Sc;
-  TrackH := 6.0 * Sc;
+  TrackY := BarT + 15.0 * Sc;
+  TrackH := 7.0 * Sc;
 
   PhaseCount := Ord(High(TSimPhase)) - Ord(Low(TSimPhase)) + 1;
   if PhaseCount <= 0 then
@@ -1522,20 +1577,25 @@ begin
 
   SegW := TrackW / PhaseCount;
   CurX := TrackL + TrackW * Prog01;
+  CompactLabels := SegW < (64.0 * Sc);
+  if CompactLabels then
+    LblFontPx := 11.5 * Sc
+  else
+    LblFontPx := 13.0 * Sc;
 
   for Ph := Low(TSimPhase) to High(TSimPhase) do
   begin
     Idx := Ord(Ph) - Ord(Low(TSimPhase));
-    SegL := TrackL + Idx * SegW + 1.5 * Sc;
-    SegR := TrackL + (Idx + 1) * SegW - 1.5 * Sc;
+    SegL := TrackL + Idx * SegW + 2.0 * Sc;
+    SegR := TrackL + (Idx + 1) * SegW - 2.0 * Sc;
 
     FFrameBuffer.FillRoundRectAntialias(SegL, TrackY - TrackH * 0.5,
-      SegR, TrackY + TrackH * 0.5, 2.5 * Sc, 2.5 * Sc, ThemeBGRA.MaktabEmptyTent);
+      SegR, TrackY + TrackH * 0.5, 3.0 * Sc, 3.0 * Sc, ThemeBGRA.MaktabEmptyTent);
 
     if AState.IsFinished or (Ord(Ph) < Ord(AState.CurrentPhase)) then
     begin
       FFrameBuffer.FillRoundRectAntialias(SegL, TrackY - TrackH * 0.5,
-        SegR, TrackY + TrackH * 0.5, 2.5 * Sc, 2.5 * Sc, ThemeBGRA.Status[slSafe]);
+        SegR, TrackY + TrackH * 0.5, 3.0 * Sc, 3.0 * Sc, ThemeBGRA.Status[slSafe]);
     end
     else if Ph = AState.CurrentPhase then
     begin
@@ -1545,31 +1605,28 @@ begin
       else
         FillCol := ThemeBGRA.GoldValid;
       FFrameBuffer.FillRoundRectAntialias(SegL, TrackY - TrackH * 0.5,
-        SegFillR, TrackY + TrackH * 0.5, 2.5 * Sc, 2.5 * Sc, FillCol);
+        SegFillR, TrackY + TrackH * 0.5, 3.0 * Sc, 3.0 * Sc, FillCol);
     end;
 
-    PhName := TrSafe('phase.' + SimPhaseToStr(Ph), SimPhaseToStr(Ph));
-    if Length(PhName) > 13 then
-      PhName := Copy(PhName, 1, 12) + '.';
-
+    PhName := GetShortPhaseLabel(Ph, CompactLabels);
     if Ph = AState.CurrentPhase then
     begin
-      SetFont(FFrameBuffer, 9.5 * Sc, True, False);
-      FFrameBuffer.TextOut((SegL + SegR) * 0.5, TrackY + 6.0 * Sc,
+      SetFont(FFrameBuffer, LblFontPx + 0.5 * Sc, True, False);
+      FFrameBuffer.TextOut((SegL + SegR) * 0.5, TrackY + 9.0 * Sc,
         PhName, ThemeBGRA.TextPrimary, taCenter);
     end
     else
     begin
-      SetFont(FFrameBuffer, 9.0 * Sc, False, False);
-      FFrameBuffer.TextOut((SegL + SegR) * 0.5, TrackY + 6.5 * Sc,
-        PhName, ThemeBGRA.TextMuted, taCenter);
+      SetFont(FFrameBuffer, LblFontPx, False, False);
+      FFrameBuffer.TextOut((SegL + SegR) * 0.5, TrackY + 9.5 * Sc,
+        PhName, ThemeBGRA.TextSecondary, taCenter);
     end;
   end;
 
   for I := 1 to PhaseCount - 1 do
   begin
     MkX := TrackL + I * SegW;
-    FFrameBuffer.DrawLineAntialias(MkX, TrackY - 5.0 * Sc, MkX, TrackY + 5.0 * Sc,
+    FFrameBuffer.DrawLineAntialias(MkX, TrackY - 5.5 * Sc, MkX, TrackY + 5.5 * Sc,
       ThemeBGRA.NodeBorder, 1.2 * Sc);
   end;
 
@@ -1577,18 +1634,18 @@ begin
   begin
     MkX := TrackL + TrackW * EnsureRange(FTimelineMarkers[I].Pos01, 0.0, 1.0);
     DotCol := StatusToBGRA(FTimelineMarkers[I].Severity, 235);
-    DrawDiamond(FFrameBuffer, MkX, TrackY, 3.0 * Sc, DotCol,
-      BGRA(255, 255, 255, 230), 0.8);
+    DrawDiamond(FFrameBuffer, MkX, TrackY, 3.5 * Sc, DotCol,
+      BGRA(255, 255, 255, 230), 0.9);
   end;
 
   if not AState.Paused then
-    FFrameBuffer.FillEllipseAntialias(CurX, TrackY, (5.5 + 1.5 * APulse01) * Sc,
-      (5.5 + 1.5 * APulse01) * Sc, WithAlpha(ThemeBGRA.GoldValid, Round(65 + 75 * APulse01)));
+    FFrameBuffer.FillEllipseAntialias(CurX, TrackY, (6.0 + 1.5 * APulse01) * Sc,
+      (6.0 + 1.5 * APulse01) * Sc, WithAlpha(ThemeBGRA.GoldValid, Round(65 + 75 * APulse01)));
 
-  FFrameBuffer.FillEllipseAntialias(CurX, TrackY, 4.0 * Sc, 4.0 * Sc,
+  FFrameBuffer.FillEllipseAntialias(CurX, TrackY, 4.5 * Sc, 4.5 * Sc,
     ThemeBGRA.NodeFocusBorder);
-  FFrameBuffer.EllipseAntialias(CurX, TrackY, 4.0 * Sc, 4.0 * Sc,
-    BGRA(255, 255, 255, 240), 1.3 * Sc);
+  FFrameBuffer.EllipseAntialias(CurX, TrackY, 4.5 * Sc, 4.5 * Sc,
+    BGRA(255, 255, 255, 240), 1.4 * Sc);
 end;
 
 procedure TTopoRenderer.DrawPerfOverlay(AFPS: Single; APaused: Boolean);
@@ -1603,9 +1660,9 @@ begin
   else
     Txt := Format('%.1f FPS', [AFPS]);
 
-  FFrameBuffer.FillRoundRectAntialias(8, 8, 128, 28, 4, 4, BGRA(35, 39, 42, 190));
-  SetFont(FFrameBuffer, 11, True, True);
-  FFrameBuffer.TextOut(14, 12, Txt, BGRA(240, 240, 240, 255), taLeftJustify);
+  FFrameBuffer.FillRoundRectAntialias(8, 8, 152, 34, 5, 5, BGRA(35, 39, 42, 195));
+  SetFont(FFrameBuffer, 14, True, True);
+  FFrameBuffer.TextOut(14, 13, Txt, BGRA(240, 240, 240, 255), taLeftJustify);
 end;
 
 procedure TTopoRenderer.Render(const AState: TSimState;
@@ -1636,7 +1693,7 @@ begin
 
   // Seluruh objek operasional dirender terang & tajam di atas lapisan malam
   DrawDynamicCorridors(AState, AScenario, Pulse01, NightFactor);
-  DrawMururLane(AState, Pulse01);
+  DrawMururLane(AState, Pulse01, NightFactor);
   DrawNodes(AState, AScenario, Pulse01, NightFactor);
   DrawBuses(AState, NightFactor);
   DrawAmbulance(AState, Pulse01);
