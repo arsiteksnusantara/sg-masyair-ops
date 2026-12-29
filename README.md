@@ -3,7 +3,6 @@
 ![FPC Supported](https://img.shields.io/badge/FPC-Supported-yellow.svg)
 ![BGRABitmap](https://img.shields.io/badge/Dependency-BGRABitmap-brightgreen.svg)
 
-# Masyair Ops: Armuzna Operator Simulation
 
 A desktop simulation application modeling Hajj operational logistics across the **Armuzna** area (Arafah – Muzdalifah – Mina). Players act as command-post operators managing pilgrim movement across 4 core nodes (**Hotel Makkah**, **Arafah**, **Muzdalifah**, and **Mina**) and 3 maktabs (**A**, **B**, **C**) while balancing **Worship Accuracy** (45%), **Safety** (35%), and **Efficiency** (20%).
 
