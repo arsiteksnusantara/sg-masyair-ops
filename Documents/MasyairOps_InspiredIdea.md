@@ -1,5 +1,3 @@
-Ketiga ide ini mengangkat DNA utama **Masyair Ops**—peta topologis *node-corridor*, prioritas kelompok rentan, jalur pintas (*bypass*), atmosfer siklus waktu/cuaca dinamis, serta evaluasi tiga indeks—ke tema baru yang tidak kalah tegang sekaligus cocok dijalankan di atas fondasi Lazarus/Free Pascal + `BGRABitmap` yang sudah kamu bangun.
-
 ### 1. **Mudik Ops: Arus Lintas Nusantara**
 
 Simulasi ruang kendali arus mudik dan arus balik Lebaran dari kota besar menuju pelabuhan hingga kota tujuan.
