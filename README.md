@@ -54,7 +54,7 @@ Three difficulty presets accessible from **Application → Select Scenario...**:
 - **2D Graphics Engine:** `BGRABitmap` (`BGRABitmap`, `BGRABitmapTypes`) separating a cached static background layer from the dynamic frame buffer (targeting `~30 FPS`)
 - **Data & Configuration:** `fpjson` & `jsonparser` (scenarios, event director, and `data/logbook.json`), `app.ini` configuration, and bilingual ID/EN localization (`uLocaleManager`)
 
----
+
 
 ## How to Build
 
