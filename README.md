@@ -4,7 +4,8 @@
 ![BGRABitmap](https://img.shields.io/badge/Dependency-BGRABitmap-brightgreen.svg)
 
 
-<img width="128" height="128" alt="background-removed" src="https://github.com/user-attachments/assets/0053200e-d274-4b2a-9f0c-a1e0286cf3a7" />
+<img width="128" height="128" alt="background-removed" src="https://github.com/user-attachments/assets/7307f7d8-aa7d-4e0d-97bb-77d83555b062" />
+
 
 
 
