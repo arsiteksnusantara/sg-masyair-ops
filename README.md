@@ -4,7 +4,8 @@
 ![BGRABitmap](https://img.shields.io/badge/Dependency-BGRABitmap-brightgreen.svg)
 
 
-<img width="75" height="75" alt="image" src="https://github.com/user-attachments/assets/c52740f1-e968-4d84-840c-3fed39b6ea4d" />
+<img width="128" height="128" alt="Icon128" src="https://github.com/user-attachments/assets/cdbb7dd7-7e73-4a0b-9b3f-b6f632bc53cb" />
+
 
 A desktop simulation application modeling Hajj operational logistics across the **Armuzna** area (Arafah – Muzdalifah – Mina). Players act as command-post operators managing pilgrim movement across 4 core nodes (**Hotel Makkah**, **Arafah**, **Muzdalifah**, and **Mina**) and 3 maktabs (**A**, **B**, **C**) while balancing **Worship Accuracy** (45%), **Safety** (35%), and **Efficiency** (20%).
 
