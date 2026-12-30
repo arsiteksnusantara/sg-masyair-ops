@@ -3,9 +3,7 @@
 ![FPC Supported](https://img.shields.io/badge/FPC-Supported-yellow.svg)
 ![BGRABitmap](https://img.shields.io/badge/Dependency-BGRABitmap-brightgreen.svg)
 
-
-<img width="128" height="128" alt="background-removed" src="https://github.com/user-attachments/assets/7307f7d8-aa7d-4e0d-97bb-77d83555b062" />
-
+<img width="113" height="115" alt="image" src="https://github.com/user-attachments/assets/51cb9110-d629-418f-9ead-da1ea722657f" />
 
 
 
